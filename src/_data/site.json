@@ -1,0 +1,17 @@
+{
+  "nom": "[Nom de l'entreprise ou du consultant]",
+  "accroche": "Conseil et audit en accessibilité numérique (RGAA)",
+  "langue": "fr",
+  "url": "https://exemple.fr",
+  "navigation": [
+    { "url": "/", "libelle": "Accueil" },
+    { "url": "/offre/", "libelle": "Offre" },
+    { "url": "/methode/", "libelle": "Méthode d'audit" },
+    { "url": "/contact/", "libelle": "Contact" }
+  ],
+  "piedDePage": [
+    { "url": "/accessibilite/", "libelle": "Accessibilité : non conforme (audit à réaliser)" },
+    { "url": "/mentions-legales/", "libelle": "Mentions légales" },
+    { "url": "/plan-du-site/", "libelle": "Plan du site" }
+  ]
+}
