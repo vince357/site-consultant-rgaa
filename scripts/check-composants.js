@@ -166,18 +166,32 @@ await test("Formulaire de contact : erreurs liées aux champs, récapitulatif, f
   verifier((await attr(page, "#nom", "aria-invalid")) === null, "l'erreur doit disparaître une fois corrigée");
 });
 
-await test("Formulaire de contact : envoi réussi (serveur simulé), confirmation focalisée", grand, async (page) => {
-  await page.route("**/contact.php", (route) =>
-    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) })
-  );
+await test("Formulaire de contact : envoi HTML classique (POST) vers le service, champs attendus", grand, async (page) => {
+  let requete = null;
+  await page.route("https://forms.formward.eu/**", async (route) => {
+    requete = route.request();
+    await route.fulfill({ status: 302, headers: { Location: base + "/contact/merci/" } });
+  });
   await page.goto(base + "/contact/");
   await page.locator("#nom").fill("Camille Test");
   await page.locator("#courriel").fill("camille@example.org");
   await page.locator("#message").fill("Bonjour, ceci est un test.");
   await page.locator("form [type='submit']").click();
-  await page.locator(".message-succes h2").waitFor();
-  verifier((await focusSur(page)) === "Message envoyé", "le focus doit aller sur le message de confirmation");
-  await axe(page, "confirmation d'envoi");
+  await page.waitForURL("**/contact/merci/");
+  verifier(requete?.method() === "POST", "un POST classique est attendu");
+  const donnees = new URLSearchParams(requete.postData());
+  for (const [cle, valeur] of [["nom", "Camille Test"], ["email", "camille@example.org"], ["_gotcha", ""]]) {
+    verifier(donnees.get(cle) === valeur, `champ ${cle} : « ${donnees.get(cle)} » au lieu de « ${valeur} »`);
+  }
+  verifier(donnees.get("_redirect")?.endsWith("/contact/merci/"), "champ _redirect attendu");
+  await axe(page, "page de confirmation");
+});
+
+await test("Formulaire de contact : fonctionne sans JavaScript (validation native)", { ...grand, javaScriptEnabled: false }, async (page) => {
+  await page.goto(base + "/contact/");
+  const valide = await page.locator("form").evaluate((f) => f.checkValidity());
+  verifier(!valide, "le formulaire vide doit être bloqué par la validation native");
+  verifier(await page.locator("#menu-principal").isVisible(), "le menu doit rester visible sans JavaScript");
 });
 
 await navigateur.close();

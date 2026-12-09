@@ -32,7 +32,6 @@ Cette déclaration a été établie le {% todo "date" %}.
 - CSS
 - JavaScript (amélioration progressive : tout le contenu reste accessible sans JavaScript)
 - WAI-ARIA
-- PHP (traitement du formulaire de contact)
 
 ### Environnement de test
 

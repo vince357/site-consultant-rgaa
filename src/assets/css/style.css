@@ -765,8 +765,15 @@ legend {
   color: var(--erreur);
 }
 
+/* Champ piège anti-robots : placé hors écran (le service l'exige, plutôt que
+   display:none que certains robots détectent) ; aria-hidden + tabindex="-1"
+   le rendent inaccessible au clavier et aux technologies d'assistance. */
 .champ-piege {
-  display: none;
+  position: absolute;
+  left: -100vw;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 .recapitulatif-erreurs {
@@ -795,16 +802,6 @@ legend {
 
 .message-succes h2 {
   margin-top: 0;
-}
-
-.statut-envoi:not(:empty) {
-  margin-bottom: 1rem;
-  font-weight: 700;
-}
-
-.bouton:disabled {
-  cursor: wait;
-  opacity: 0.75;
 }
 
 /* --- Préférences utilisateur --------------------------------------------- */

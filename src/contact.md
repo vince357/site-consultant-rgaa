@@ -10,9 +10,9 @@ permalink: /contact/
 
 ## Formulaire de contact
 
-<div role="status" class="statut-envoi" data-statut-envoi></div>
-
-<form class="formulaire" action="/contact.php" method="post" data-formulaire-contact>
+<form class="formulaire" action="{{ site.formulaireContact.action }}" method="post" data-formulaire-contact>
+  <input type="hidden" name="_redirect" value="{{ site.url }}/contact/merci/">
+  <input type="hidden" name="_subject" value="Nouveau message depuis le site">
   <div class="recapitulatif-erreurs" data-recapitulatif-erreurs hidden>
     <h2 tabindex="-1">Le formulaire contient des erreurs</h2>
     <ul></ul>
@@ -26,7 +26,7 @@ permalink: /contact/
   <div class="champ">
     <label for="courriel" data-libelle="Adresse électronique">Adresse électronique <span class="obligatoire" aria-hidden="true">*</span></label>
     <p id="courriel-aide" class="champ__aide">Format attendu : nom@domaine.fr</p>
-    <input type="email" id="courriel" name="courriel" autocomplete="email" required maxlength="200" aria-describedby="courriel-aide courriel-erreur">
+    <input type="email" id="courriel" name="email" autocomplete="email" required maxlength="200" aria-describedby="courriel-aide courriel-erreur">
     <p id="courriel-erreur" class="champ__erreur" hidden></p>
   </div>
   <div class="champ">
@@ -48,10 +48,9 @@ permalink: /contact/
     <p id="message-erreur" class="champ__erreur" hidden></p>
   </div>
   <div class="champ-piege" aria-hidden="true">
-    <label for="site_web">Ne pas remplir ce champ</label>
-    <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
+    <label for="gotcha">Ne pas remplir ce champ</label>
+    <input type="text" id="gotcha" name="_gotcha" tabindex="-1" autocomplete="off">
   </div>
-  <input type="hidden" name="horodatage" value="">
   <p><button type="submit" class="bouton">Envoyer le message</button></p>
 </form>
 

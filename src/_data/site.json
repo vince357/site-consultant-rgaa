@@ -4,14 +4,39 @@
   "langue": "fr",
   "url": "https://exemple.fr",
   "navigation": [
-    { "url": "/", "libelle": "Accueil" },
-    { "url": "/offre/", "libelle": "Offre" },
-    { "url": "/methode/", "libelle": "Méthode d'audit" },
-    { "url": "/contact/", "libelle": "Contact" }
+    {
+      "url": "/",
+      "libelle": "Accueil"
+    },
+    {
+      "url": "/offre/",
+      "libelle": "Offre"
+    },
+    {
+      "url": "/methode/",
+      "libelle": "Méthode d'audit"
+    },
+    {
+      "url": "/contact/",
+      "libelle": "Contact"
+    }
   ],
   "piedDePage": [
-    { "url": "/accessibilite/", "libelle": "Accessibilité : non conforme (audit à réaliser)" },
-    { "url": "/mentions-legales/", "libelle": "Mentions légales" },
-    { "url": "/plan-du-site/", "libelle": "Plan du site" }
-  ]
+    {
+      "url": "/accessibilite/",
+      "libelle": "Accessibilité : non conforme (audit à réaliser)"
+    },
+    {
+      "url": "/mentions-legales/",
+      "libelle": "Mentions légales"
+    },
+    {
+      "url": "/plan-du-site/",
+      "libelle": "Plan du site"
+    }
+  ],
+  "formulaireContact": {
+    "_commentaire": "Formulaire traité par un service externe (Formward, données hébergées en Suède). Remplacer FORM_ID par l'identifiant du formulaire créé sur formward.eu, et déclarer l'adresse du site (url ci-dessus) dans ses origines autorisées.",
+    "action": "https://forms.formward.eu/f/FORM_ID"
+  }
 }
