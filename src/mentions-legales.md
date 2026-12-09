@@ -19,11 +19,11 @@ permalink: /mentions-legales/
 
 {% todo "nom, adresse et téléphone de l'hébergeur" %}
 
-## Données personnelles
+<h2 id="donnees-personnelles">Données personnelles</h2>
 
-Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. {% todo "vérifier et adapter si un outil de statistiques ou un formulaire est ajouté" %}
+Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Vos préférences d'affichage (thème, taille et espacement du texte) sont enregistrées uniquement dans votre navigateur (stockage local) et ne sont jamais transmises. {% todo "vérifier et adapter si un outil de statistiques est ajouté" %}
 
-Les informations que vous transmettez par courriel sont utilisées uniquement pour répondre à votre demande et ne sont pas cédées à des tiers. Conformément au Règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de rectification et d'effacement de vos données, que vous pouvez exercer en écrivant à {% todo "adresse électronique" %}.
+Les informations saisies dans le formulaire de contact sont transmises par courriel au responsable du site et ne sont pas conservées sur le serveur. Comme celles que vous envoyez directement par courriel, elles servent uniquement à répondre à votre demande et ne sont pas cédées à des tiers. Conformément au Règlement général sur la protection des données (RGPD), vous disposez d'un droit d'accès, de rectification et d'effacement de vos données, que vous pouvez exercer en écrivant à {% todo "adresse électronique" %}.
 
 ## Propriété intellectuelle
 

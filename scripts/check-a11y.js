@@ -3,31 +3,17 @@
 // - absence de défilement horizontal à 320 px de large (critère RGAA 10.11).
 // Ces tests ne remplacent pas un audit manuel : ils détectent seulement
 // une partie des non-conformités.
-import { createServer } from "node:http";
 import { readFile, readdir } from "node:fs/promises";
 import { createRequire } from "node:module";
-import { extname, join, relative, sep } from "node:path";
+import { join, relative, sep } from "node:path";
 import { chromium } from "playwright";
+import { demarrerServeur } from "./serveur.js";
 
 const require = createRequire(import.meta.url);
 const axeSource = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
 const racine = new URL("../_site/", import.meta.url).pathname;
 
-const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg" };
-
-const serveur = createServer(async (req, res) => {
-  let chemin = decodeURIComponent(new URL(req.url, "http://x").pathname);
-  if (chemin.endsWith("/")) chemin += "index.html";
-  try {
-    const corps = await readFile(join(racine, chemin));
-    res.writeHead(200, { "Content-Type": types[extname(chemin)] ?? "application/octet-stream" });
-    res.end(corps);
-  } catch {
-    res.writeHead(404).end("Introuvable");
-  }
-});
-await new Promise((ok) => serveur.listen(0, "127.0.0.1", ok));
-const base = `http://127.0.0.1:${serveur.address().port}`;
+const { base, fermer } = await demarrerServeur(racine);
 
 async function pagesHtml(dossier) {
   const entrees = await readdir(dossier, { withFileTypes: true, recursive: true });
@@ -67,7 +53,7 @@ for (const theme of ["light", "dark"]) {
 }
 
 await navigateur.close();
-serveur.close();
+fermer();
 
 if (erreurs) {
   console.error(`\n${erreurs} problème(s) détecté(s).`);

@@ -1,0 +1,190 @@
+// Tests de comportement des composants (clavier, états ARIA), au navigateur.
+// Chaque test vérifie un point du motif APG correspondant, puis axe-core est
+// relancé sur l'état ouvert (modale ouverte, erreurs affichées…).
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { chromium } from "playwright";
+import { demarrerServeur } from "./serveur.js";
+
+const require = createRequire(import.meta.url);
+const axeSource = await readFile(require.resolve("axe-core/axe.min.js"), "utf8");
+const { base, fermer } = await demarrerServeur(new URL("../_site/", import.meta.url).pathname);
+const navigateur = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
+
+let echecs = 0;
+async function test(nom, options, corps) {
+  const contexte = await navigateur.newContext(options);
+  const page = await contexte.newPage();
+  const erreursJs = [];
+  page.on("pageerror", (e) => erreursJs.push(e.message));
+  try {
+    await corps(page);
+    if (erreursJs.length) throw new Error(`erreur JavaScript : ${erreursJs.join(" | ")}`);
+    console.log(`✓ ${nom}`);
+  } catch (e) {
+    echecs++;
+    console.error(`✗ ${nom}\n    ${e.message}`);
+  } finally {
+    await contexte.close();
+  }
+}
+
+function verifier(condition, message) {
+  if (!condition) throw new Error(message);
+}
+
+async function axe(page, contexte) {
+  await page.addScriptTag({ content: axeSource });
+  const { violations } = await page.evaluate(() =>
+    window.axe.run(document, { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"] })
+  );
+  verifier(!violations.length, `axe (${contexte}) : ${violations.map((v) => `${v.id} ${v.nodes.map((n) => n.target).join(", ")}`).join(" ; ")}`);
+}
+
+const attr = (page, selecteur, nom) => page.locator(selecteur).first().getAttribute(nom);
+const focusSur = (page) => page.evaluate(() => document.activeElement?.id || document.activeElement?.textContent.trim().slice(0, 40));
+
+const grand = { viewport: { width: 1280, height: 900 } };
+const mobile = { viewport: { width: 375, height: 800 } };
+
+await test("Switch de thème : suit le système, puis le choix explicite (mémorisé)", { ...grand, colorScheme: "dark" }, async (page) => {
+  await page.goto(base + "/");
+  const sw = page.locator("[data-interrupteur-theme]");
+  verifier((await sw.getAttribute("role")) === "switch", "role=switch attendu");
+  verifier((await sw.getAttribute("aria-checked")) === "true", "système sombre : aria-checked doit valoir true");
+  await sw.focus();
+  await page.keyboard.press("Space");
+  verifier((await sw.getAttribute("aria-checked")) === "false", "après Espace : aria-checked=false");
+  verifier((await page.evaluate(() => document.documentElement.dataset.theme)) === "clair", "data-theme=clair attendu");
+  await page.reload();
+  verifier((await sw.getAttribute("aria-checked")) === "false", "le choix doit être conservé après rechargement");
+  await page.keyboard.press("Tab");
+  await sw.focus();
+  await page.keyboard.press("Enter");
+  verifier((await sw.getAttribute("aria-checked")) === "true", "après Entrée : aria-checked=true");
+  await axe(page, "thème sombre choisi");
+});
+
+await test("Modale « Paramètres d'affichage » : ouverture, focus, Échap, retour du focus", grand, async (page) => {
+  await page.goto(base + "/");
+  const declencheur = page.locator("[data-ouvre-dialogue]");
+  await declencheur.focus();
+  await page.keyboard.press("Enter");
+  verifier(await page.locator("#parametres-affichage").evaluate((d) => d.open && d.matches(":modal")), "la fenêtre doit être ouverte en modale");
+  verifier((await focusSur(page)) === "parametres-affichage-titre", "le focus doit être sur le titre de la fenêtre");
+  await axe(page, "modale ouverte");
+  // Le focus reste piégé dans la fenêtre : 10 tabulations ne doivent jamais en sortir.
+  for (let i = 0; i < 10; i++) {
+    await page.keyboard.press("Tab");
+    const dedans = await page.evaluate(() => !document.activeElement || document.activeElement === document.body || !!document.activeElement.closest("dialog"));
+    verifier(dedans, "le focus est sorti de la modale");
+  }
+  await page.locator("#taille-grande").check();
+  verifier((await page.evaluate(() => document.documentElement.dataset.taille)) === "grande", "taille de texte non appliquée");
+  await page.keyboard.press("Escape");
+  verifier(!(await page.locator("#parametres-affichage").evaluate((d) => d.open)), "Échap doit fermer la fenêtre");
+  verifier(await declencheur.evaluate((b) => b === document.activeElement), "le focus doit revenir sur le bouton d'ouverture");
+});
+
+await test("Menu mobile (disclosure) : bouton, aria-expanded, Échap", mobile, async (page) => {
+  await page.goto(base + "/offre/");
+  const bouton = page.locator(".navigation__bouton");
+  verifier(await bouton.isVisible(), "le bouton Menu doit être visible sur mobile");
+  verifier((await bouton.getAttribute("aria-expanded")) === "false", "menu fermé au chargement");
+  verifier(!(await page.locator("#menu-principal").isVisible()), "liste masquée au chargement");
+  await bouton.focus();
+  await page.keyboard.press("Enter");
+  verifier((await bouton.getAttribute("aria-expanded")) === "true", "aria-expanded=true après activation");
+  verifier(await page.locator("#menu-principal").isVisible(), "liste visible après activation");
+  await axe(page, "menu mobile ouvert");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Escape");
+  verifier((await bouton.getAttribute("aria-expanded")) === "false", "Échap doit refermer le menu");
+  verifier(await bouton.evaluate((b) => b === document.activeElement), "le focus doit revenir sur le bouton Menu");
+});
+
+await test("Menu sur grand écran : toujours visible, pas de bouton", grand, async (page) => {
+  await page.goto(base + "/");
+  verifier(!(await page.locator(".navigation__bouton").isVisible()), "le bouton Menu ne doit pas être visible");
+  verifier(await page.locator("#menu-principal").isVisible(), "la liste doit être visible");
+});
+
+await test("Onglets : flèches, Début/Fin, un seul arrêt de tabulation", grand, async (page) => {
+  await page.goto(base + "/offre/");
+  const onglets = page.locator("[role='tab']");
+  verifier((await onglets.count()) === 4, "4 onglets attendus");
+  await onglets.first().focus();
+  await page.keyboard.press("ArrowRight");
+  verifier((await onglets.nth(1).getAttribute("aria-selected")) === "true", "→ doit sélectionner l'onglet 2");
+  verifier(await page.locator("[role='tabpanel']").nth(1).isVisible(), "le panneau 2 doit être visible");
+  verifier(!(await page.locator("[role='tabpanel']").first().isVisible()), "le panneau 1 doit être masqué");
+  await page.keyboard.press("End");
+  verifier((await onglets.nth(3).getAttribute("aria-selected")) === "true", "Fin doit sélectionner le dernier onglet");
+  await page.keyboard.press("ArrowRight");
+  verifier((await onglets.nth(0).getAttribute("aria-selected")) === "true", "→ sur le dernier doit revenir au premier");
+  await page.keyboard.press("ArrowLeft");
+  verifier((await onglets.nth(3).getAttribute("aria-selected")) === "true", "← sur le premier doit aller au dernier");
+  await page.keyboard.press("Home");
+  verifier((await onglets.nth(0).getAttribute("aria-selected")) === "true", "Début doit sélectionner le premier onglet");
+  verifier((await onglets.evaluateAll((els) => els.filter((e) => e.tabIndex === 0).length)) === 1, "un seul onglet tabulable");
+  await page.keyboard.press("Tab");
+  verifier((await page.evaluate(() => document.activeElement.getAttribute("role"))) === "tabpanel", "Tab doit mener au panneau actif");
+  await axe(page, "onglets");
+});
+
+await test("Accordéon : boutons dans les titres, aria-expanded, panneaux", grand, async (page) => {
+  await page.goto(base + "/offre/");
+  const boutons = page.locator(".accordeon h3 > button[aria-expanded]");
+  verifier((await boutons.count()) === 4, "4 boutons d'accordéon attendus");
+  verifier(!(await page.locator(".accordeon__panneau").first().isVisible()), "panneaux fermés au chargement");
+  await boutons.first().focus();
+  await page.keyboard.press("Enter");
+  verifier((await boutons.first().getAttribute("aria-expanded")) === "true", "aria-expanded=true après Entrée");
+  verifier(await page.locator(".accordeon__panneau").first().isVisible(), "panneau visible après Entrée");
+  await page.keyboard.press("Space");
+  verifier((await boutons.first().getAttribute("aria-expanded")) === "false", "Espace doit refermer");
+  await boutons.nth(1).click();
+  await axe(page, "accordéon ouvert");
+});
+
+await test("Formulaire de contact : erreurs liées aux champs, récapitulatif, focus", grand, async (page) => {
+  await page.goto(base + "/contact/");
+  await page.locator("#courriel").fill("pas-une-adresse");
+  await page.locator("form [type='submit']").click();
+  const recap = page.locator("[data-recapitulatif-erreurs]");
+  verifier(await recap.isVisible(), "le récapitulatif des erreurs doit s'afficher");
+  verifier((await recap.locator("li").count()) === 3, "3 erreurs attendues (nom, courriel, message)");
+  verifier(await page.evaluate(() => document.activeElement.closest("[data-recapitulatif-erreurs]") !== null), "le focus doit aller au récapitulatif");
+  verifier((await attr(page, "#courriel", "aria-invalid")) === "true", "aria-invalid sur le champ courriel");
+  const description = await page.locator("#courriel").evaluate((c) => c.getAttribute("aria-describedby"));
+  verifier(description.includes("courriel-erreur"), "le message d'erreur doit être relié au champ");
+  verifier((await page.locator("#courriel-erreur").textContent()).includes("valide"), "message d'erreur explicite attendu");
+  await axe(page, "erreurs affichées");
+  await recap.locator("a").first().click();
+  verifier((await focusSur(page)) === "nom", "le lien du récapitulatif doit placer le focus dans le champ");
+  await page.locator("#nom").fill("Test");
+  verifier((await attr(page, "#nom", "aria-invalid")) === null, "l'erreur doit disparaître une fois corrigée");
+});
+
+await test("Formulaire de contact : envoi réussi (serveur simulé), confirmation focalisée", grand, async (page) => {
+  await page.route("**/contact.php", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) })
+  );
+  await page.goto(base + "/contact/");
+  await page.locator("#nom").fill("Camille Test");
+  await page.locator("#courriel").fill("camille@example.org");
+  await page.locator("#message").fill("Bonjour, ceci est un test.");
+  await page.locator("form [type='submit']").click();
+  await page.locator(".message-succes h2").waitFor();
+  verifier((await focusSur(page)) === "Message envoyé", "le focus doit aller sur le message de confirmation");
+  await axe(page, "confirmation d'envoi");
+});
+
+await navigateur.close();
+fermer();
+
+if (echecs) {
+  console.error(`\n${echecs} test(s) de composant en échec.`);
+  process.exit(1);
+}
+console.log("✓ Tous les tests de composants passent.");

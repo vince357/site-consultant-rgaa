@@ -1,0 +1,36 @@
+{#- Motif APG « Dialog (Modal) », sur l'élément natif <dialog> ouvert avec showModal() :
+    le reste de la page devient inerte, Échap ferme la fenêtre, le focus est
+    placé sur le titre à l'ouverture puis rendu au bouton d'origine à la fermeture.
+    Les réglages s'appliquent immédiatement et sont mémorisés dans le navigateur. -#}
+<dialog id="parametres-affichage" class="dialogue" aria-labelledby="parametres-affichage-titre" aria-describedby="parametres-affichage-desc">
+  <div class="dialogue__entete">
+    <h2 id="parametres-affichage-titre" tabindex="-1">Paramètres d'affichage</h2>
+    <button type="button" class="dialogue__fermer" data-ferme-dialogue>
+      <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2"/></svg>
+      Fermer
+    </button>
+  </div>
+  <p id="parametres-affichage-desc">Personnalisez l'apparence du site. Vos choix sont appliqués immédiatement et conservés sur cet appareil.</p>
+
+  <div class="dialogue__formulaire" data-formulaire-parametres>
+    <fieldset>
+      <legend>Thème</legend>
+      <div class="choix"><input type="radio" id="theme-systeme" name="theme" value="systeme"><label for="theme-systeme">Identique au système</label></div>
+      <div class="choix"><input type="radio" id="theme-clair" name="theme" value="clair"><label for="theme-clair">Clair</label></div>
+      <div class="choix"><input type="radio" id="theme-sombre" name="theme" value="sombre"><label for="theme-sombre">Sombre</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Taille du texte</legend>
+      <div class="choix"><input type="radio" id="taille-normale" name="taille" value=""><label for="taille-normale">Normale</label></div>
+      <div class="choix"><input type="radio" id="taille-grande" name="taille" value="grande"><label for="taille-grande">Grande</label></div>
+      <div class="choix"><input type="radio" id="taille-tres-grande" name="taille" value="tres-grande"><label for="taille-tres-grande">Très grande</label></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Espacement du texte</legend>
+      <div class="choix"><input type="radio" id="espacement-normal" name="espacement" value=""><label for="espacement-normal">Normal</label></div>
+      <div class="choix"><input type="radio" id="espacement-augmente" name="espacement" value="augmente"><label for="espacement-augmente">Augmenté (interlignage, espacement des lettres et des mots)</label></div>
+    </fieldset>
+  </div>
+</dialog>

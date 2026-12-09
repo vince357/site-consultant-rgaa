@@ -14,6 +14,8 @@
   --primaire-fonce: #142a63;
   --bordure: #6b7280;          /* 4.8:1 sur blanc : bordures des composants */
   --focus: #b3005e;            /* 6.7:1 sur blanc */
+  --erreur: #b3261e;            /* 6.4:1 sur blanc */
+  --succes: #1e6b34;            /* 6.6:1 sur blanc */
   --a-completer-fond: #fff1b8;
   --a-completer-texte: #4a3700;
   --largeur-max: 70rem;
@@ -21,8 +23,26 @@
   color-scheme: light dark;
 }
 
+/* Thème sombre : choix explicite (data-theme="sombre", posé par le switch ou
+   les paramètres d'affichage) ou, à défaut de choix, réglage du système. */
+:root[data-theme="sombre"] {
+  --fond: #121418;
+  --fond-alt: #1c2027;
+  --texte: #eef0f4;
+  --texte-doux: #c3c9d4;
+  --primaire: #a9c4ff;
+  --primaire-fonce: #d3e0ff;
+  --bordure: #8d96a5;
+  --focus: #ff8cc6;
+  --erreur: #ff9b9b;
+  --succes: #8fdc9f;
+  --a-completer-fond: #4a3700;
+  --a-completer-texte: #fff1b8;
+  color-scheme: dark;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="clair"]) {
     --fond: #121418;
     --fond-alt: #1c2027;
     --texte: #eef0f4;
@@ -31,15 +51,59 @@
     --primaire-fonce: #d3e0ff;
     --bordure: #8d96a5;
     --focus: #ff8cc6;
+    --erreur: #ff9b9b;
+    --succes: #8fdc9f;
     --a-completer-fond: #4a3700;
     --a-completer-texte: #fff1b8;
+    color-scheme: dark;
   }
+}
+
+:root[data-theme="clair"] {
+  color-scheme: light;
+}
+
+/* Paramètres d'affichage : taille et espacement du texte (critère RGAA 10.12). */
+:root[data-taille="grande"] {
+  font-size: 118.75%;
+}
+
+:root[data-taille="tres-grande"] {
+  font-size: 137.5%;
+}
+
+:root[data-espacement="augmente"] body {
+  line-height: 1.8;
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+}
+
+:root[data-espacement="augmente"] p {
+  margin-block-end: 2em;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+/* L'attribut hidden doit toujours l'emporter sur les display des composants. */
+[hidden] {
+  display: none !important;
+}
+
+/* Masqué visuellement, mais lu par les technologies d'assistance. */
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }
 
 html {
@@ -366,6 +430,383 @@ dl.coordonnees dd {
   color: var(--texte-doux);
 }
 
+/* --- Menu principal (disclosure, petit écran) ---------------------------- */
+
+.navigation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.navigation__bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 2px solid var(--primaire);
+  border-radius: 0.375rem;
+  background: var(--fond);
+  color: var(--primaire);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.navigation__bouton[aria-expanded="true"] {
+  background: var(--primaire);
+  color: var(--fond);
+}
+
+@media (max-width: 47.99em) {
+  /* Sur petit écran, une seule colonne dont l'ordre visuel suit l'ordre du
+     code (logo, menu, interrupteur de thème) : ordre de tabulation cohérent. */
+  .entete__interieur {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .js .navigation__liste {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 0.5rem;
+  }
+}
+
+/* --- Interrupteur de thème (switch) -------------------------------------- */
+
+.interrupteur {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--texte);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.interrupteur__piste {
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 2px solid var(--bordure);
+  border-radius: 1rem;
+  background: var(--fond-alt);
+}
+
+.interrupteur__curseur {
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--bordure);
+  transition: transform 0.15s ease;
+}
+
+/* État « activé » : position du curseur ET couleur, pas la couleur seule. */
+.interrupteur[aria-checked="true"] .interrupteur__piste {
+  border-color: var(--primaire);
+  background: var(--primaire);
+}
+
+.interrupteur[aria-checked="true"] .interrupteur__curseur {
+  background: var(--fond);
+  transform: translateX(1.25rem);
+}
+
+.interrupteur:hover .interrupteur__libelle {
+  text-decoration: underline;
+}
+
+/* --- Bouton à l'apparence de lien (pied de page) ------------------------- */
+
+.lien-bouton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primaire);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.lien-bouton:hover {
+  color: var(--primaire-fonce);
+  text-decoration-thickness: 0.16em;
+}
+
+/* --- Fenêtre modale ------------------------------------------------------ */
+
+.dialogue {
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: 1.5rem;
+  border: 2px solid var(--bordure);
+  border-radius: 0.5rem;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+.dialogue::backdrop {
+  background: rgb(0 0 0 / 0.6);
+}
+
+.dialogue__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dialogue__entete h2 {
+  margin: 0;
+}
+
+.dialogue__fermer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 2px solid var(--primaire);
+  border-radius: 0.375rem;
+  background: var(--fond);
+  color: var(--primaire);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dialogue__fermer:hover {
+  background: var(--fond-alt);
+  text-decoration: underline;
+}
+
+/* --- Champs, groupes de boutons radio ------------------------------------ */
+
+fieldset {
+  margin: 0 0 1.25rem;
+  padding: 0.75rem 1rem 0.5rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.375rem;
+}
+
+legend {
+  padding-inline: 0.25rem;
+  font-weight: 700;
+}
+
+.choix {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.choix input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  accent-color: var(--primaire);
+}
+
+/* --- Onglets ------------------------------------------------------------- */
+
+.onglets__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 2px solid var(--bordure);
+}
+
+.onglets__onglet {
+  margin-bottom: -2px;
+  padding: 0.625rem 1rem;
+  border: 2px solid transparent;
+  border-bottom: 0;
+  border-radius: 0.375rem 0.375rem 0 0;
+  background: none;
+  color: var(--primaire);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.onglets__onglet:hover {
+  text-decoration: underline;
+}
+
+/* Onglet sélectionné : cadre, fond et graisse, pas la couleur seule. */
+.onglets__onglet[aria-selected="true"] {
+  border-color: var(--bordure);
+  background: var(--fond);
+  color: var(--texte);
+  font-weight: 700;
+  box-shadow: inset 0 4px 0 var(--primaire);
+}
+
+.onglets__panneau {
+  max-width: var(--largeur-texte);
+  padding: 0.5rem 0.25rem;
+}
+
+/* --- Accordéon ----------------------------------------------------------- */
+
+.accordeon {
+  max-width: var(--largeur-texte);
+  border-top: 1px solid var(--bordure);
+}
+
+.accordeon--actif > h3 {
+  margin: 0;
+  border-bottom: 1px solid var(--bordure);
+  font-size: 1.0625rem;
+}
+
+.accordeon__bouton {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 0.25rem;
+  border: 0;
+  background: none;
+  color: var(--texte);
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+
+.accordeon__bouton:hover {
+  color: var(--primaire);
+  text-decoration: underline;
+}
+
+.accordeon__icone {
+  flex: none;
+  transition: transform 0.15s ease;
+}
+
+.accordeon__bouton[aria-expanded="true"] .accordeon__icone {
+  transform: rotate(180deg);
+}
+
+.accordeon__panneau {
+  padding: 0.25rem 0.25rem 0.75rem;
+  border-bottom: 1px solid var(--bordure);
+}
+
+/* --- Formulaire de contact ----------------------------------------------- */
+
+.formulaire {
+  max-width: var(--largeur-texte);
+}
+
+.champ {
+  margin-bottom: 1.25rem;
+}
+
+.champ label {
+  display: block;
+  font-weight: 700;
+}
+
+.champ__aide {
+  margin: 0.125rem 0 0.25rem;
+  color: var(--texte-doux);
+  font-size: 0.9375rem;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.625rem 0.75rem;
+  border: 2px solid var(--bordure);
+  border-radius: 0.375rem;
+  background: var(--fond);
+  color: var(--texte);
+  font: inherit;
+}
+
+.champ [aria-invalid="true"] {
+  border-color: var(--erreur);
+  border-width: 3px;
+}
+
+.champ__erreur {
+  margin: 0.375rem 0 0;
+  color: var(--erreur);
+  font-weight: 700;
+}
+
+/* Préfixe textuel : l'erreur n'est pas signalée par la couleur seule. */
+.champ__erreur::before {
+  content: "Erreur : ";
+}
+
+.obligatoire {
+  color: var(--erreur);
+}
+
+.champ-piege {
+  display: none;
+}
+
+.recapitulatif-erreurs {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 3px solid var(--erreur);
+  border-radius: 0.375rem;
+}
+
+.recapitulatif-erreurs h2 {
+  margin-top: 0;
+  font-size: 1.1875rem;
+}
+
+.recapitulatif-erreurs a {
+  color: var(--erreur);
+  font-weight: 700;
+}
+
+.message-succes {
+  max-width: var(--largeur-texte);
+  padding: 1rem 1.25rem;
+  border: 3px solid var(--succes);
+  border-radius: 0.375rem;
+}
+
+.message-succes h2 {
+  margin-top: 0;
+}
+
+.statut-envoi:not(:empty) {
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.bouton:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}
+
 /* --- Préférences utilisateur --------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
@@ -384,6 +825,22 @@ dl.coordonnees dd {
     border-bottom-color: LinkText;
   }
 
+  .interrupteur__piste {
+    border-color: ButtonText;
+  }
+
+  .interrupteur__curseur {
+    background: ButtonText;
+  }
+
+  .interrupteur[aria-checked="true"] .interrupteur__piste {
+    background: Highlight;
+  }
+
+  .onglets__onglet[aria-selected="true"] {
+    border-color: Highlight;
+  }
+
   .bouton {
     border-color: ButtonText;
   }
@@ -392,7 +849,9 @@ dl.coordonnees dd {
 @media print {
   .liens-evitement,
   .navigation,
-  .pied nav {
+  .interrupteur,
+  .pied nav,
+  .onglets__liste {
     display: none;
   }
 

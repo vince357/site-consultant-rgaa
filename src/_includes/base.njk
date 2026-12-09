@@ -5,7 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.url == "/" %}{{ site.nom }} – {{ site.accroche }}{% else %}{{ title }} – {{ site.nom }}{% endif %}</title>
   <meta name="description" content="{{ description }}">
+  {#- Script bloquant volontairement : applique les préférences d'affichage avant le rendu (pas de flash). -#}
+  <script src="/assets/js/preferences-init.js"></script>
   <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="module" src="/assets/js/main.js"></script>
 </head>
 <body>
   <nav class="liens-evitement" aria-label="Accès rapide">
@@ -23,13 +26,27 @@
           <span class="logo__accroche">{{ site.accroche }}</span>
         </a>
       </p>
+
       <nav id="navigation" class="navigation" aria-label="Menu principal">
-        <ul>
+        {#- Motif APG « Disclosure Navigation Menu » : le bouton n'est affiché
+            qu'avec JavaScript et sur petit écran ; sans JS, le menu reste visible. -#}
+        <button type="button" class="navigation__bouton" aria-expanded="false" aria-controls="menu-principal" hidden>
+          <svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          Menu
+        </button>
+        <ul id="menu-principal" class="navigation__liste">
           {%- for lien in site.navigation %}
           <li><a href="{{ lien.url }}"{% if page.url == lien.url %} aria-current="page"{% endif %}>{{ lien.libelle }}</a></li>
           {%- endfor %}
         </ul>
       </nav>
+
+      {#- Motif APG « Switch » : le thème suit le réglage du système tant que
+          la personne n'a pas fait de choix explicite. -#}
+      <button type="button" class="interrupteur" role="switch" aria-checked="false" data-interrupteur-theme hidden>
+        <span class="interrupteur__libelle">Thème sombre</span>
+        <span class="interrupteur__piste" aria-hidden="true"><span class="interrupteur__curseur"></span></span>
+      </button>
     </div>
   </header>
 
@@ -38,6 +55,9 @@
     <nav class="fil-ariane" aria-label="Fil d'Ariane">
       <ol>
         <li><a href="/">Accueil</a></li>
+        {%- if parent %}
+        <li><a href="{{ parent.url }}">{{ parent.titre }}</a></li>
+        {%- endif %}
         <li><a href="{{ page.url }}" aria-current="page">{{ title }}</a></li>
       </ol>
     </nav>
@@ -52,10 +72,13 @@
           {%- for lien in site.piedDePage %}
           <li><a href="{{ lien.url }}"{% if page.url == lien.url %} aria-current="page"{% endif %}>{{ lien.libelle }}</a></li>
           {%- endfor %}
+          <li><button type="button" class="lien-bouton" data-ouvre-dialogue="parametres-affichage" aria-haspopup="dialog" hidden>Paramètres d'affichage</button></li>
         </ul>
       </nav>
       <p>© {{ "" | annee }} {{ site.nom }}</p>
     </div>
   </footer>
+
+  {% include "parametres-affichage.njk" %}
 </body>
 </html>
