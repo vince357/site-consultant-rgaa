@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if page.url == "/" %}{{ site.nom }} – {{ site.accroche }}{% else %}{{ title }} – {{ site.nom }}{% endif %}</title>
   <meta name="description" content="{{ description }}">
+  {#- GitHub Pages ne permet pas d'en-têtes HTTP personnalisés : la politique de sécurité est déclarée ici. -#}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self' {{ site.formulaireContact.action | origine }}; base-uri 'self'">
   {#- Script bloquant volontairement : applique les préférences d'affichage avant le rendu (pas de flash). -#}
   <script src="/assets/js/preferences-init.js"></script>
   <link rel="stylesheet" href="/assets/css/style.css">

@@ -2,7 +2,6 @@
   "nom": "[Nom de l'entreprise ou du consultant]",
   "accroche": "Conseil et audit en accessibilité numérique (RGAA)",
   "langue": "fr",
-  "url": "https://exemple.fr",
   "navigation": [
     {
       "url": "/",
@@ -36,7 +35,7 @@
     }
   ],
   "formulaireContact": {
-    "_commentaire": "Formulaire traité par un service externe (Formward, données hébergées en Suède). Remplacer FORM_ID par l'identifiant du formulaire créé sur formward.eu, et déclarer l'adresse du site (url ci-dessus) dans ses origines autorisées.",
+    "_commentaire": "Formulaire traité par un service externe (Formward, données hébergées en Suède). Remplacer FORM_ID par l'identifiant du formulaire créé sur formward.eu, et déclarer l'adresse publique du site dans ses origines autorisées.",
     "action": "https://forms.formward.eu/f/FORM_ID"
   }
 }

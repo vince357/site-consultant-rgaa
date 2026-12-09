@@ -2,7 +2,7 @@
 
 Site professionnel d'un consultant et auditeur en accessibilité numérique (RGAA).
 
-Site 100 % statique généré avec [Eleventy](https://www.11ty.dev/) : le résultat n'est que du HTML, du CSS et un peu de JavaScript en amélioration progressive, sans cookie ni outil de mesure d'audience. Aucun code ne s'exécute sur le serveur : le site s'héberge partout (OVH, o2switch, GitHub Pages…). Le formulaire de contact est un formulaire HTML classique dont l'envoi est traité par un service externe (voir plus bas).
+Site 100 % statique généré avec [Eleventy](https://www.11ty.dev/) : le résultat n'est que du HTML, du CSS et un peu de JavaScript en amélioration progressive, sans cookie ni outil de mesure d'audience. Aucun code ne s'exécute sur le serveur : le site est publié sur GitHub Pages, et pourrait l'être sur n'importe quel hébergement. Le formulaire de contact est un formulaire HTML classique dont l'envoi est traité par un service externe (voir plus bas).
 
 ## Pages
 
@@ -41,8 +41,8 @@ Le formulaire fonctionne « à l'ancienne » : envoi HTML classique en `POST`, r
 Mise en service :
 
 1. Créer un compte et un formulaire sur formward.eu, avec l'adresse de réception des messages.
-2. Dans ses réglages, déclarer l'adresse du site dans les origines autorisées (sinon la redirection vers `/contact/merci/` est refusée).
-3. Dans `src/_data/site.json`, remplacer `FORM_ID` dans `formulaireContact.action`, et `url` par l'adresse réelle du site.
+2. Dans ses réglages, déclarer l'adresse publique du site dans les origines autorisées (`https://vince357.github.io`, puis le nom de domaine), sinon la redirection vers `/contact/merci/` est refusée.
+3. Dans `src/_data/site.json`, remplacer `FORM_ID` dans `formulaireContact.action`.
 
 Champs spéciaux utilisés : `email` (adresse de réponse), `_subject` (objet du courriel), `_redirect` (page de confirmation), `_gotcha` (champ piège anti-robots, placé hors écran). Pour changer de service, il suffit de modifier l'adresse `action` et ces noms de champs.
 
@@ -74,7 +74,7 @@ npm run check      # build + validation HTML + tests d'accessibilité + tests de
 - **axe-core** sur chaque page, en thème clair et sombre (règles WCAG A et AA), et absence de défilement horizontal à 320 px ;
 - **tests des composants** au clavier : rôles et états ARIA, flèches/Début/Fin des onglets, Échap et retour du focus de la modale et du menu, erreurs du formulaire, envoi en POST classique, fonctionnement sans JavaScript, puis axe-core sur chaque état ouvert.
 
-Les mêmes vérifications tournent à chaque envoi sur `master` (GitHub Actions). Elles ne remplacent pas un audit manuel RGAA.
+Les mêmes vérifications tournent à chaque envoi sur `master` (GitHub Actions), avant la publication. Elles ne remplacent pas un audit manuel RGAA.
 
 ## Choix d'accessibilité
 
@@ -86,6 +86,11 @@ Les mêmes vérifications tournent à chaque envoi sur `master` (GitHub Actions)
 - Unités relatives, recomposition sans défilement horizontal à 320 px, respect de `prefers-reduced-motion`.
 - Paramètres d'affichage : taille du texte et espacement du texte (critère RGAA 10.12).
 
-## Mise en ligne
+## Mise en ligne (GitHub Pages)
 
-Déposer le contenu de `_site/` (y compris `.htaccess`, qui ajoute des en-têtes de sécurité sur les hébergements Apache comme OVH ou o2switch) à la racine web de l'hébergement (`www/` chez OVH, `public_html/` chez o2switch).
+Chaque envoi sur `master` lance `.github/workflows/deploiement.yml` : vérifications, puis publication si tout passe.
+
+- **Activation (une seule fois)** : Settings › Pages › Build and deployment › Source : **GitHub Actions**.
+- Adresse sans domaine : https://vince357.github.io/site-consultant-rgaa/ (le préfixe de chemin est géré automatiquement).
+- **Nom de domaine personnalisé** : le saisir dans Settings › Pages › Custom domain, puis chez le registraire créer les enregistrements DNS indiqués par la [documentation GitHub](https://docs.github.com/fr/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) (un `CNAME` `www` vers `vince357.github.io`, et pour le domaine nu les enregistrements `A`/`AAAA` de GitHub). Cocher ensuite « Enforce HTTPS ». Les liens du site s'adaptent seuls au nouveau domaine au déploiement suivant ; penser à ajouter le domaine dans les origines autorisées de Formward.
+- GitHub Pages n'accepte pas d'en-têtes HTTP personnalisés : la politique de sécurité du contenu (CSP) est déclarée dans une balise `<meta>` de `src/_includes/base.njk`.

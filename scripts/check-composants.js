@@ -13,7 +13,8 @@ const navigateur = await chromium.launch(process.env.CHROMIUM_PATH ? { executabl
 
 let echecs = 0;
 async function test(nom, options, corps) {
-  const contexte = await navigateur.newContext(options);
+  // bypassCSP : la CSP du site interdit les scripts en ligne, dont l'injection d'axe-core.
+  const contexte = await navigateur.newContext({ ...options, bypassCSP: true });
   const page = await contexte.newPage();
   const erreursJs = [];
   page.on("pageerror", (e) => erreursJs.push(e.message));

@@ -27,7 +27,7 @@ const navigateur = await chromium.launch(process.env.CHROMIUM_PATH ? { executabl
 let erreurs = 0;
 
 for (const theme of ["light", "dark"]) {
-  const contexte = await navigateur.newContext({ colorScheme: theme });
+  const contexte = await navigateur.newContext({ colorScheme: theme, bypassCSP: true });
   const page = await contexte.newPage();
   for (const url of pages) {
     await page.setViewportSize({ width: 1280, height: 800 });

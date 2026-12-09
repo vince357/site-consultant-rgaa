@@ -11,7 +11,7 @@ permalink: /contact/
 ## Formulaire de contact
 
 <form class="formulaire" action="{{ site.formulaireContact.action }}" method="post" data-formulaire-contact>
-  <input type="hidden" name="_redirect" value="{{ site.url }}/contact/merci/">
+  <input type="hidden" name="_redirect" value="{{ urlSite }}/contact/merci/">
   <input type="hidden" name="_subject" value="Nouveau message depuis le site">
   <div class="recapitulatif-erreurs" data-recapitulatif-erreurs hidden>
     <h2 tabindex="-1">Le formulaire contient des erreurs</h2>
