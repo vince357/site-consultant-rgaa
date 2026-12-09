@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="{{ site.langue }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}{{ site.nom }} – {{ site.accroche }}{% else %}{{ title }} – {{ site.nom }}{% endif %}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+  <nav class="liens-evitement" aria-label="Accès rapide">
+    <ul>
+      <li><a href="#contenu">Aller au contenu</a></li>
+      <li><a href="#navigation">Aller au menu</a></li>
+    </ul>
+  </nav>
+
+  <header class="entete">
+    <div class="conteneur entete__interieur">
+      <p class="logo">
+        <a href="/">
+          <span class="logo__nom">{{ site.nom }}</span>
+          <span class="logo__accroche">{{ site.accroche }}</span>
+        </a>
+      </p>
+      <nav id="navigation" class="navigation" aria-label="Menu principal">
+        <ul>
+          {%- for lien in site.navigation %}
+          <li><a href="{{ lien.url }}"{% if page.url == lien.url %} aria-current="page"{% endif %}>{{ lien.libelle }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu" class="conteneur contenu" tabindex="-1">
+    {%- if page.url != "/" %}
+    <nav class="fil-ariane" aria-label="Fil d'Ariane">
+      <ol>
+        <li><a href="/">Accueil</a></li>
+        <li><a href="{{ page.url }}" aria-current="page">{{ title }}</a></li>
+      </ol>
+    </nav>
+    {%- endif %}
+    {{ content | safe }}
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <nav aria-label="Liens de pied de page">
+        <ul>
+          {%- for lien in site.piedDePage %}
+          <li><a href="{{ lien.url }}"{% if page.url == lien.url %} aria-current="page"{% endif %}>{{ lien.libelle }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <p>© {{ "" | annee }} {{ site.nom }}</p>
+    </div>
+  </footer>
+</body>
+</html>

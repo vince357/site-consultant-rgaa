@@ -1,0 +1,23 @@
+{
+  "name": "site-consultant-rgaa",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site professionnel d'un consultant et auditeur en accessibilité numérique (RGAA).",
+  "type": "module",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "lint:html": "html-validate \"_site/**/*.html\"",
+    "test:a11y": "node scripts/check-a11y.js",
+    "check": "npm run build && npm run lint:html && npm run test:a11y"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "axe-core": "4.14.1",
+    "html-validate": "11.27.0",
+    "playwright": "1.63.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,14 @@
+---
+title: Plan du site
+description: Liste de toutes les pages du site.
+permalink: /plan-du-site/
+---
+
+# Plan du site
+
+- [Accueil](/)
+- [Offre](/offre/)
+- [Méthode d'audit](/methode/)
+- [Contact](/contact/)
+- [Mentions légales](/mentions-legales/)
+- [Déclaration d'accessibilité](/accessibilite/)
