@@ -69,7 +69,7 @@ Les informations saisies servent uniquement à répondre à votre demande. Voir 
   <dt>{% include "icones/linkedin.svg" %}LinkedIn</dt>
   <dd><a href="{{ site.liens.linkedin }}">Profil LinkedIn de {{ site.nom }}</a></dd>
   <dt>{% include "icones/cv.svg" %}CV</dt>
-  <dd><a href="{{ site.liens.cv }}" type="application/pdf">CV de {{ site.nom }} (PDF, consultable sur GitHub)</a></dd>
+  <dd><a href="{{ site.liens.cv }}">CV de {{ site.nom }}</a></dd>
 </dl>
 
 ## <span class="icone-titre">{% include "icones/euro.svg" %}</span>Pour une demande de devis

@@ -52,7 +52,7 @@ Je suis {{ site.nom }}, consultant et auditeur en accessibilité numérique. {% 
 
 <ul class="liens-profil">
   <li><a class="avec-icone" href="{{ site.liens.linkedin }}">{% include "icones/linkedin.svg" %}<span>Mon profil LinkedIn</span></a></li>
-  <li><a class="avec-icone" href="{{ site.liens.cv }}" type="application/pdf">{% include "icones/cv.svg" %}<span>Mon CV (PDF, consultable sur GitHub)</span></a></li>
+  <li><a class="avec-icone" href="{{ site.liens.cv }}">{% include "icones/cv.svg" %}<span>Mon CV</span></a></li>
 </ul>
 
 ## <span class="icone-titre">{% include "icones/declaration.svg" %}</span>Ils m'ont fait confiance
