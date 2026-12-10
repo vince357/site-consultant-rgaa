@@ -1,12 +1,12 @@
 ---
 title: Contact
-description: Contacter le consultant pour un audit RGAA, un accompagnement ou une formation en accessibilité numérique.
+description: Contacter le consultant pour un audit RGAA ou un accompagnement en accessibilité numérique.
 permalink: /contact/
 ---
 
 # Contact
 
-<p class="chapo">Un projet d'audit, une question sur vos obligations ou un besoin de formation ? Écrivez-moi, je vous réponds sous {% todo "délai de réponse" %}.</p>
+<p class="chapo">Un projet d'audit, une question sur vos obligations ou un besoin d'accompagnement ? Écrivez-moi, je vous réponds sous {% todo "délai de réponse" %}.</p>
 
 ## Formulaire de contact
 
@@ -38,7 +38,6 @@ permalink: /contact/
     <select id="objet" name="objet">
       <option value="Audit RGAA">Audit RGAA</option>
       <option value="Accompagnement">Accompagnement</option>
-      <option value="Formation ou sensibilisation">Formation ou sensibilisation</option>
       <option value="Autre demande">Autre demande</option>
     </select>
   </div>

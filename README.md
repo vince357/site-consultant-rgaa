@@ -11,6 +11,7 @@ Site 100 % statique généré avec [Eleventy](https://www.11ty.dev/) : le résul
 | Accueil | `src/index.md` |
 | Offre (onglets + FAQ en accordéon) | `src/offre.md` |
 | Méthode d'audit | `src/methode.md` |
+| Exemples de livrables (société fictive ACME) | `src/exemples/` |
 | Contact (formulaire) | `src/contact.md`, `src/contact/merci.md` |
 | Mentions légales | `src/mentions-legales.md` |
 | Déclaration d'accessibilité | `src/accessibilite.md` |
@@ -26,10 +27,10 @@ Chaque composant est fonctionnel sans JavaScript (contenu visible, formulaire en
 | Composant | Motif APG | Où | Fichier |
 | --- | --- | --- | --- |
 | Interrupteur de thème sombre | [Switch](https://www.w3.org/WAI/ARIA/apg/patterns/switch/) | en-tête | `preferences.js` |
-| Paramètres d'affichage (thème, taille et espacement du texte) | [Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | pied de page | `dialogue.js`, `preferences.js` |
+| Paramètres d'affichage (thème, taille et espacement du texte) | [Dialog (Modal)](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) | liens d'évitement et pied de page | `dialogue.js`, `preferences.js` |
 | Menu principal sur petit écran | [Disclosure Navigation Menu](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/examples/disclosure-navigation/) | en-tête | `menu.js` |
 | Prestations | [Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/) (activation automatique) | Offre | `onglets.js` |
-| Questions fréquentes | [Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) | Offre | `accordeon.js` |
+| Questions fréquentes, résultats de la grille | [Accordion](https://www.w3.org/WAI/ARIA/apg/patterns/accordion/) | Offre, exemple de grille | `accordeon.js` |
 | Formulaire de contact (erreurs liées aux champs, récapitulatif avec liens) | — (RGAA thème 11) | Contact | `formulaire-contact.js` |
 
 Thème : sans choix explicite, le site suit le réglage du système (`prefers-color-scheme`), y compris s'il change pendant la visite. Un choix fait avec l'interrupteur ou dans les paramètres d'affichage est mémorisé dans le navigateur (`localStorage`) ; « Identique au système » dans les paramètres annule ce choix.
@@ -45,6 +46,19 @@ Mise en service :
 3. Dans `src/_data/site.json`, remplacer `FORM_ID` dans `formulaireContact.action`.
 
 Champs spéciaux utilisés : `email` (adresse de réponse), `_subject` (objet du courriel), `_redirect` (page de confirmation), `_gotcha` (champ piège anti-robots, placé hors écran). Pour changer de service, il suffit de modifier l'adresse `action` et ces noms de champs.
+
+## Exemples de livrables (ACME, société fictive)
+
+- Grille d'audit : page `src/exemples/grille-audit.njk` (version accessible) et fichier `src/exemples/fichiers/grille-audit-acme.xlsx`.
+- Schéma pluriannuel : texte dans `src/_includes/schema-pluriannuel-acme.md`, affiché par `src/exemples/schema-pluriannuel.md` et converti en DOCX et ODT.
+- Tout est généré par `python3 scripts/generer-exemples.py` (nécessite `openpyxl` et `pandoc`) à partir des intitulés officiels des critères (`scripts/donnees/criteres-rgaa-4.1.2.json`, Licence Ouverte) et des résultats fictifs décrits dans le script. À relancer après toute modification, puis versionner les fichiers produits.
+
+## Typographie et charte
+
+- Police [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/) (licence SIL OFL), auto-hébergée dans `src/assets/fonts/` : aucun appel à un service externe.
+- Espaces insécables ajoutées automatiquement à la génération (avant « : ; ! ? » et dans les guillemets), par `scripts/espaces-insecables.js` : inutile de les saisir.
+- Les tableaux sont placés automatiquement dans une zone défilante accessible au clavier, pour éviter le défilement horizontal de la page sur petit écran.
+- Icônes et illustrations en SVG décoratif (`aria-hidden="true"`). Pour un émoji porteur de sens, prévoir une alternative (critère RGAA 13.5) : `<span role="img" aria-label="…">…</span>`.
 
 ## Contenu à compléter
 

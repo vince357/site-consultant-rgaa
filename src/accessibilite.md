@@ -46,6 +46,8 @@ Cette déclaration a été établie le {% todo "date" %}.
 - [Accueil](/)
 - [Offre](/offre/)
 - [Méthode d'audit](/methode/)
+- [Exemples de livrables](/exemples/)
+- [Grille d'audit RGAA (exemple)](/exemples/grille-audit/)
 - [Contact](/contact/)
 - [Mentions légales](/mentions-legales/)
 - [Déclaration d'accessibilité](/accessibilite/)

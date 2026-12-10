@@ -12,11 +12,12 @@
   <link rel="stylesheet" href="/assets/css/style.css">
   <script type="module" src="/assets/js/main.js"></script>
 </head>
-<body>
+<body class="page">
   <nav class="liens-evitement" aria-label="Accès rapide">
     <ul>
       <li><a href="#contenu">Aller au contenu</a></li>
       <li><a href="#navigation">Aller au menu</a></li>
+      <li><button type="button" data-ouvre-dialogue="parametres-affichage" aria-haspopup="dialog" hidden>Paramètres d'affichage</button></li>
     </ul>
   </nav>
 
@@ -24,6 +25,7 @@
     <div class="conteneur entete__interieur">
       <p class="logo">
         <a href="/">
+          {%- include "logo.svg.njk" %}
           <span class="logo__nom">{{ site.nom }}</span>
           <span class="logo__accroche">{{ site.accroche }}</span>
         </a>
@@ -60,7 +62,7 @@
         {%- if parent %}
         <li><a href="{{ parent.url }}">{{ parent.titre }}</a></li>
         {%- endif %}
-        <li><a href="{{ page.url }}" aria-current="page">{{ title }}</a></li>
+        <li><a href="{{ page.url }}" aria-current="page">{{ titreCourt or title }}</a></li>
       </ol>
     </nav>
     {%- endif %}

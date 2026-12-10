@@ -1,6 +1,6 @@
 ---
 title: Offre
-description: Audit RGAA, accompagnement à la mise en conformité, formation et sensibilisation à l'accessibilité numérique.
+description: Audit RGAA, audit de contrôle et accompagnement à la mise en conformité en accessibilité numérique.
 permalink: /offre/
 ---
 
@@ -20,6 +20,7 @@ permalink: /offre/
     <li>un rapport présentant les non-conformités, leur impact pour les utilisateurs et des recommandations de correction priorisées ;</li>
     <li>un projet de déclaration d'accessibilité, prêt à être publié.</li>
   </ul>
+  <p><a href="/exemples/grille-audit/">Voir un exemple de grille d'audit</a> (société fictive).</p>
   <p>Durée indicative : {% todo "durée selon le périmètre" %}</p>
 </section>
 <section>
@@ -33,14 +34,7 @@ permalink: /offre/
     <li>Assistance aux équipes de développement pendant les corrections.</li>
     <li>Aide à la rédaction du schéma pluriannuel et des plans d'action annuels.</li>
   </ul>
-</section>
-<section>
-  <h3>Formation</h3>
-  <ul>
-    <li>Sensibilisation générale à l'accessibilité numérique, pour tous les profils.</li>
-    <li>Formations ciblées : développement, conception graphique, contribution éditoriale, documents bureautiques.</li>
-  </ul>
-  <p>{% todo "format des formations (présentiel, distanciel, durée), éventuel organisme de formation" %}</p>
+  <p><a href="/exemples/schema-pluriannuel/">Voir un exemple de schéma pluriannuel</a> (société fictive).</p>
 </section>
 </div>
 

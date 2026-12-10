@@ -1,0 +1,21 @@
+<svg class="hero__illustration" aria-hidden="true" focusable="false" viewBox="0 0 320 260">
+  <circle cx="230" cy="70" r="62" fill="var(--deco-2)"/>
+  <circle cx="70" cy="200" r="46" fill="var(--deco-1)"/>
+  <circle cx="268" cy="214" r="22" fill="none" stroke="var(--accent)" stroke-width="8" opacity="0.6"/>
+  <rect x="40" y="40" width="220" height="170" rx="14" fill="var(--fond)" stroke="var(--primaire)" stroke-width="4"/>
+  <path d="M40 74h220" stroke="var(--primaire)" stroke-width="4"/>
+  <circle cx="60" cy="57" r="5" fill="var(--primaire)"/>
+  <circle cx="76" cy="57" r="5" fill="var(--primaire)" opacity="0.6"/>
+  <circle cx="92" cy="57" r="5" fill="var(--primaire)" opacity="0.3"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M66 104l8 8 14-16" fill="none" stroke="var(--primaire)" stroke-width="6"/>
+    <path d="M104 104h120" stroke="var(--bordure)" stroke-width="8" opacity="0.5"/>
+    <path d="M66 140l8 8 14-16" fill="none" stroke="var(--primaire)" stroke-width="6"/>
+    <path d="M104 140h96" stroke="var(--bordure)" stroke-width="8" opacity="0.5"/>
+    <path d="M66 176l8 8 14-16" fill="none" stroke="var(--primaire)" stroke-width="6"/>
+    <path d="M104 176h108" stroke="var(--bordure)" stroke-width="8" opacity="0.5"/>
+  </g>
+  <circle cx="246" cy="180" r="30" fill="var(--primaire)"/>
+  <circle cx="246" cy="167" r="5" fill="var(--fond)"/>
+  <path d="M232 176h28M246 176v14m0 0l-8 10m8-10l8 10" stroke="var(--fond)" stroke-width="4" stroke-linecap="round" fill="none"/>
+</svg>

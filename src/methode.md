@@ -27,7 +27,7 @@ La version 5 du RGAA, alignée sur les WCAG 2.2, a été annoncée par la DINUM 
   </li>
   <li>
     <h3>Rapport</h3>
-    <p>Calcul du taux de conformité, description de chaque non-conformité, de son impact pour les utilisateurs et de la correction recommandée, avec une priorisation.</p>
+    <p>Calcul du taux de conformité, description de chaque non-conformité, de son impact pour les utilisateurs et de la correction recommandée, avec une priorisation. <a href="/exemples/grille-audit/">Voir un exemple de grille d'audit</a>.</p>
   </li>
   <li>
     <h3>Restitution</h3>

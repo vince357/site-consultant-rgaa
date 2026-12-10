@@ -5,17 +5,54 @@
    sans défilement horizontal à 320 px, respect des préférences système.
    ========================================================================== */
 
+/* Atkinson Hyperlegible (Braille Institute, licence SIL OFL 1.1, voir
+   assets/fonts/OFL.txt) : police conçue pour la lisibilité, auto-hébergée. */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-latin-700-italic.woff2") format("woff2");
+}
+
 :root {
   --fond: #ffffff;
-  --fond-alt: #f3f5f9;
-  --texte: #1b1f24;
-  --texte-doux: #4a5361;       /* 7.9:1 sur blanc */
-  --primaire: #1f3f8f;         /* 9.6:1 sur blanc */
-  --primaire-fonce: #142a63;
-  --bordure: #6b7280;          /* 4.8:1 sur blanc : bordures des composants */
-  --focus: #b3005e;            /* 6.7:1 sur blanc */
-  --erreur: #b3261e;            /* 6.4:1 sur blanc */
-  --succes: #1e6b34;            /* 6.6:1 sur blanc */
+  --fond-alt: #eef5f0;
+  --fond-entete: #dfeee4;
+  --deco-1: #e6f1e9;           /* formes décoratives du fond */
+  --deco-2: #f6efdc;
+  --accent: #e0a526;           /* décoratif uniquement, jamais pour du texte */
+  --texte: #1a211c;
+  --texte-doux: #47524b;       /* 8.2:1 sur blanc, 6.8:1 sur l'en-tête */
+  --primaire: #1b5e3b;         /* vert foncé : 7.8:1 sur blanc, 6.5:1 sur l'en-tête */
+  --primaire-fonce: #0f3f26;
+  --bordure: #6b7a70;          /* 4.5:1 sur blanc, 3.8:1 sur l'en-tête */
+  --focus: #b3005e;            /* 6.8:1 sur blanc */
+  --erreur: #b3261e;           /* 6.5:1 sur blanc */
   --a-completer-fond: #fff1b8;
   --a-completer-texte: #4a3700;
   --largeur-max: 70rem;
@@ -26,16 +63,19 @@
 /* Thème sombre : choix explicite (data-theme="sombre", posé par le switch ou
    les paramètres d'affichage) ou, à défaut de choix, réglage du système. */
 :root[data-theme="sombre"] {
-  --fond: #121418;
-  --fond-alt: #1c2027;
-  --texte: #eef0f4;
-  --texte-doux: #c3c9d4;
-  --primaire: #a9c4ff;
-  --primaire-fonce: #d3e0ff;
-  --bordure: #8d96a5;
+  --fond: #0f1512;
+  --fond-alt: #18211c;
+  --fond-entete: #1f2d24;
+  --deco-1: #15201a;
+  --deco-2: #1d1c14;
+  --accent: #b8861b;
+  --texte: #edf3ef;
+  --texte-doux: #c2cdc6;
+  --primaire: #8ed6a8;
+  --primaire-fonce: #c4efd3;
+  --bordure: #8a9a90;
   --focus: #ff8cc6;
   --erreur: #ff9b9b;
-  --succes: #8fdc9f;
   --a-completer-fond: #4a3700;
   --a-completer-texte: #fff1b8;
   color-scheme: dark;
@@ -43,16 +83,19 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="clair"]) {
-    --fond: #121418;
-    --fond-alt: #1c2027;
-    --texte: #eef0f4;
-    --texte-doux: #c3c9d4;
-    --primaire: #a9c4ff;
-    --primaire-fonce: #d3e0ff;
-    --bordure: #8d96a5;
+    --fond: #0f1512;
+    --fond-alt: #18211c;
+    --fond-entete: #1f2d24;
+    --deco-1: #15201a;
+    --deco-2: #1d1c14;
+    --accent: #b8861b;
+    --texte: #edf3ef;
+    --texte-doux: #c2cdc6;
+    --primaire: #8ed6a8;
+    --primaire-fonce: #c4efd3;
+    --bordure: #8a9a90;
     --focus: #ff8cc6;
     --erreur: #ff9b9b;
-    --succes: #8fdc9f;
     --a-completer-fond: #4a3700;
     --a-completer-texte: #fff1b8;
     color-scheme: dark;
@@ -106,6 +149,17 @@
   border: 0 !important;
 }
 
+/* Les contrôles de formulaire n'héritent pas de la police par défaut : sans
+   cette règle, leur texte ne suit ni la police ni la taille choisie. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -115,7 +169,7 @@ body {
   margin: 0;
   background: var(--fond);
   color: var(--texte);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
   overflow-wrap: break-word;
@@ -152,7 +206,8 @@ main:focus {
   list-style: none;
 }
 
-.liens-evitement a {
+.liens-evitement a,
+.liens-evitement button {
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
@@ -164,7 +219,14 @@ main:focus {
   transform: translateY(-200%);
 }
 
-.liens-evitement a:focus {
+.liens-evitement button {
+  border: 2px solid var(--primaire);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.liens-evitement a:focus,
+.liens-evitement button:focus {
   transform: none;
 }
 
@@ -178,8 +240,37 @@ main:focus {
 }
 
 .entete {
+  position: relative;
+  overflow: hidden;
   border-bottom: 1px solid var(--bordure);
-  background: var(--fond);
+  background: var(--fond-entete);
+}
+
+/* Formes décoratives de l'en-tête (purement visuelles). */
+.entete::before,
+.entete::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.entete::before {
+  top: -7rem;
+  right: -4rem;
+  width: 16rem;
+  height: 16rem;
+  background: var(--fond-alt);
+}
+
+.entete::after {
+  bottom: -3.5rem;
+  right: 9rem;
+  width: 6rem;
+  height: 6rem;
+  border: 0.75rem solid var(--accent);
+  opacity: 0.35;
 }
 
 .entete__interieur {
@@ -187,8 +278,10 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  position: relative;
+  z-index: 1;
   gap: 1rem 2rem;
-  padding-block: 1rem;
+  padding-block: 1.75rem;
 }
 
 .logo {
@@ -196,14 +289,23 @@ main:focus {
 }
 
 .logo a {
-  display: inline-flex;
-  flex-direction: column;
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
   color: var(--texte);
   text-decoration: none;
 }
 
+.logo__marque {
+  grid-row: span 2;
+  width: 3rem;
+  height: 3rem;
+  color: var(--primaire);
+}
+
 .logo__nom {
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   font-weight: 700;
   color: var(--primaire);
 }
@@ -245,8 +347,16 @@ main:focus {
   border-bottom-color: currentColor;
 }
 
+/* Fond discret : grands disques très clairs, derrière le contenu. */
+.page {
+  background:
+    radial-gradient(circle at calc(100% + 6rem) 10rem, var(--deco-1) 0 18rem, transparent 18rem),
+    radial-gradient(circle at -8rem 70%, var(--deco-2) 0 14rem, transparent 14rem),
+    var(--fond);
+}
+
 .contenu {
-  padding-block: 1.5rem 3rem;
+  padding-block: 1.5rem 4rem;
 }
 
 .contenu > :where(p, ul, ol, dl, h2, h3, blockquote) {
@@ -557,6 +667,21 @@ dl.coordonnees dd {
   color: var(--texte);
 }
 
+/* Petit écran (ou texte très agrandi) : la fenêtre occupe tout l'écran,
+   sans défilement horizontal (critères RGAA 10.11 et 10.12). */
+@media (max-width: 30em) {
+  .dialogue {
+    width: 100%;
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0;
+    padding: 1rem;
+    border: 0;
+    border-radius: 0;
+  }
+}
+
 .dialogue::backdrop {
   background: rgb(0 0 0 / 0.6);
 }
@@ -596,6 +721,7 @@ dl.coordonnees dd {
 /* --- Champs, groupes de boutons radio ------------------------------------ */
 
 fieldset {
+  min-width: 0; /* sinon un fieldset ne rétrécit pas sous la largeur de son contenu */
   margin: 0 0 1.25rem;
   padding: 0.75rem 1rem 0.5rem;
   border: 1px solid var(--bordure);
@@ -612,6 +738,10 @@ legend {
   align-items: center;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
+}
+
+.choix label {
+  min-width: 0;
 }
 
 .choix input {
@@ -758,7 +888,7 @@ legend {
 
 /* Préfixe textuel : l'erreur n'est pas signalée par la couleur seule. */
 .champ__erreur::before {
-  content: "Erreur : ";
+  content: "Erreur\00a0: ";
 }
 
 .obligatoire {
@@ -793,15 +923,224 @@ legend {
   font-weight: 700;
 }
 
-.message-succes {
-  max-width: var(--largeur-texte);
-  padding: 1rem 1.25rem;
-  border: 3px solid var(--succes);
-  border-radius: 0.375rem;
+/* --- Zone d'accueil (hero) ---------------------------------------------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  margin-block: 1rem 3rem;
 }
 
-.message-succes h2 {
-  margin-top: 0;
+@media (min-width: 52em) {
+  .hero {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.125rem);
+  line-height: 1.15;
+}
+
+.hero__surtitre {
+  display: inline-block;
+  margin: 0 0 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--bordure);
+  border-radius: 2rem;
+  background: var(--fond-alt);
+  color: var(--texte);
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+.hero__illustration {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+  justify-self: center;
+}
+
+/* --- Cartes avec icône ---------------------------------------------------- */
+
+.icone {
+  display: inline-grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  margin-bottom: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--primaire);
+  color: var(--fond);
+}
+
+.icone svg {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.carte {
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.06);
+}
+
+.carte a {
+  font-weight: 700;
+}
+
+/* --- Exemples de livrables ------------------------------------------------- */
+
+.telechargements {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  max-width: var(--largeur-texte);
+  margin: 1rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.telechargements a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.5rem;
+  background: var(--fond-alt);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.telechargements svg {
+  flex: none;
+}
+
+.mention-fictive {
+  max-width: var(--largeur-texte);
+  padding: 0.75rem 1rem;
+  border-left: 0.375rem solid var(--accent);
+  background: var(--fond-alt);
+}
+
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 1rem;
+  max-width: var(--largeur-texte);
+  margin: 1rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.chiffres li {
+  padding: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 0.5rem;
+  background: var(--fond);
+}
+
+.chiffres strong {
+  display: block;
+  font-size: 1.75rem;
+  color: var(--primaire);
+}
+
+.liste-criteres {
+  padding: 0;
+  list-style: none;
+}
+
+.liste-criteres > li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.liste-criteres > li:last-child {
+  border-bottom: 0;
+}
+
+.liste-criteres dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 0.375rem;
+  background: var(--fond-alt);
+}
+
+.liste-criteres dt {
+  font-weight: 700;
+}
+
+.liste-criteres dd {
+  margin: 0;
+}
+
+@media (max-width: 30em) {
+  .liste-criteres dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Résultat d'un critère : le libellé est toujours écrit en toutes lettres ;
+   la forme et la couleur ne font que le renforcer. */
+.statut {
+  display: inline-block;
+  padding: 0 0.5rem;
+  border: 2px solid currentColor;
+  border-radius: 1rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.statut--c {
+  color: var(--primaire);
+}
+
+.statut--nc {
+  color: var(--erreur);
+}
+
+.statut--na {
+  color: var(--texte-doux);
+  border-style: dashed;
+}
+
+.tableau-defilant {
+  max-width: 100%;
+  margin: 1rem 0 2rem;
+  overflow-x: auto;
+}
+
+.tableau-defilant table {
+  margin: 0;
+}
+
+table {
+  border-collapse: collapse;
+  margin: 1rem 0 2rem;
+}
+
+caption {
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+  text-align: start;
+}
+
+th,
+td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--bordure);
+  text-align: start;
+  vertical-align: top;
+}
+
+thead th {
+  background: var(--fond-alt);
 }
 
 /* --- Préférences utilisateur --------------------------------------------- */

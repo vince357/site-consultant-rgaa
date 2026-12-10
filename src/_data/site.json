@@ -16,6 +16,10 @@
       "libelle": "Méthode d'audit"
     },
     {
+      "url": "/exemples/",
+      "libelle": "Exemples de livrables"
+    },
+    {
       "url": "/contact/",
       "libelle": "Contact"
     }

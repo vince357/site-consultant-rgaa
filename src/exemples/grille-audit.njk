@@ -1,0 +1,79 @@
+---
+title: Exemple de grille d'audit RGAA
+titreCourt: Grille d'audit RGAA
+description: Exemple fictif de grille d'audit RGAA 4.1.2 pour la société ACME, critère par critère.
+permalink: /exemples/grille-audit/
+parent: { url: "/exemples/", titre: "Exemples de livrables" }
+---
+{%- set fichier = "/exemples/fichiers/grille-audit-acme.xlsx" -%}
+<h1>Exemple de grille d'audit RGAA</h1>
+
+<p class="mention-fictive"><strong>Exemple fictif.</strong> {{ acme.societe }}, son site et les résultats sont inventés pour l'illustration. Les intitulés des critères sont ceux du {{ acme.referentiel }} (Licence Ouverte).</p>
+
+<ul class="telechargements">
+  <li><a href="{{ fichier }}" download>{% include "icones/document.svg" %} Télécharger la grille complète (tableur XLSX, {{ fichier | tailleFichier }})</a></li>
+</ul>
+
+<h2>Synthèse</h2>
+
+<dl class="coordonnees">
+  <dt>Site audité</dt>
+  <dd>{{ acme.site }}</dd>
+  <dt>Référentiel</dt>
+  <dd>{{ acme.referentiel }}</dd>
+  <dt>Date</dt>
+  <dd>{{ acme.dateAudit }}</dd>
+  <dt>Environnement de test</dt>
+  <dd>{{ acme.environnement }}</dd>
+</dl>
+
+<ul class="chiffres">
+  <li><strong>{{ acme.taux }} %</strong> taux de conformité</li>
+  <li><strong>{{ acme.comptes.C }}</strong> critères conformes</li>
+  <li><strong>{{ acme.comptes.NC }}</strong> critères non conformes</li>
+  <li><strong>{{ acme.comptes.NA }}</strong> critères non applicables</li>
+</ul>
+
+<p>Le taux de conformité est le rapport entre le nombre de critères conformes et le nombre de critères applicables (conformes et non conformes). Avec un taux compris entre 50 % et 100 %, le site est « partiellement conforme ».</p>
+
+<h2>Échantillon de pages</h2>
+
+<table>
+  <caption>Pages auditées ({{ acme.echantillon | length }})</caption>
+  <thead>
+    <tr><th scope="col">Identifiant</th><th scope="col">Page</th></tr>
+  </thead>
+  <tbody>
+    {%- for p in acme.echantillon %}
+    <tr><th scope="row">{{ p.id }}</th><td>{{ p.nom }}</td></tr>
+    {%- endfor %}
+  </tbody>
+</table>
+
+<h2>Résultats par thématique</h2>
+
+<p>Chaque thématique peut être dépliée pour afficher ses critères. Les critères sont formulés sous forme de questions : un critère est conforme quand la réponse est « oui » sur toutes les pages de l'échantillon.</p>
+
+<div class="accordeon" data-accordeon>
+{%- for t in acme.thematiques %}
+<h3>{{ t.numero }}. {{ t.nom }} ({% if t.nonConformes == 0 %}aucune non-conformité{% elif t.nonConformes == 1 %}1 non-conformité{% else %}{{ t.nonConformes }} non-conformités{% endif %})</h3>
+<div>
+  <ul class="liste-criteres">
+    {%- for c in t.criteres %}
+    <li>
+      <strong>Critère {{ c.numero }}</strong> : {{ c.critere }}
+      <span class="statut statut--{{ c.statut | lower }}">{{ c.libelleStatut }}</span>
+      {%- if c.statut == "NC" %}
+      <dl>
+        <dt>Pages</dt><dd>{{ c.pages }}</dd>
+        <dt>Constat</dt><dd>{{ c.constat }}</dd>
+        <dt>Recommandation</dt><dd>{{ c.recommandation }}</dd>
+        <dt>Priorité</dt><dd>{{ c.priorite }}</dd>
+      </dl>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+{%- endfor %}
+</div>

@@ -68,7 +68,7 @@ await test("Switch de thème : suit le système, puis le choix explicite (mémor
 
 await test("Modale « Paramètres d'affichage » : ouverture, focus, Échap, retour du focus", grand, async (page) => {
   await page.goto(base + "/");
-  const declencheur = page.locator("[data-ouvre-dialogue]");
+  const declencheur = page.locator(".pied [data-ouvre-dialogue]");
   await declencheur.focus();
   await page.keyboard.press("Enter");
   verifier(await page.locator("#parametres-affichage").evaluate((d) => d.open && d.matches(":modal")), "la fenêtre doit être ouverte en modale");
@@ -113,18 +113,18 @@ await test("Menu sur grand écran : toujours visible, pas de bouton", grand, asy
 await test("Onglets : flèches, Début/Fin, un seul arrêt de tabulation", grand, async (page) => {
   await page.goto(base + "/offre/");
   const onglets = page.locator("[role='tab']");
-  verifier((await onglets.count()) === 4, "4 onglets attendus");
+  verifier((await onglets.count()) === 3, "3 onglets attendus");
   await onglets.first().focus();
   await page.keyboard.press("ArrowRight");
   verifier((await onglets.nth(1).getAttribute("aria-selected")) === "true", "→ doit sélectionner l'onglet 2");
   verifier(await page.locator("[role='tabpanel']").nth(1).isVisible(), "le panneau 2 doit être visible");
   verifier(!(await page.locator("[role='tabpanel']").first().isVisible()), "le panneau 1 doit être masqué");
   await page.keyboard.press("End");
-  verifier((await onglets.nth(3).getAttribute("aria-selected")) === "true", "Fin doit sélectionner le dernier onglet");
+  verifier((await onglets.nth(2).getAttribute("aria-selected")) === "true", "Fin doit sélectionner le dernier onglet");
   await page.keyboard.press("ArrowRight");
   verifier((await onglets.nth(0).getAttribute("aria-selected")) === "true", "→ sur le dernier doit revenir au premier");
   await page.keyboard.press("ArrowLeft");
-  verifier((await onglets.nth(3).getAttribute("aria-selected")) === "true", "← sur le premier doit aller au dernier");
+  verifier((await onglets.nth(2).getAttribute("aria-selected")) === "true", "← sur le premier doit aller au dernier");
   await page.keyboard.press("Home");
   verifier((await onglets.nth(0).getAttribute("aria-selected")) === "true", "Début doit sélectionner le premier onglet");
   verifier((await onglets.evaluateAll((els) => els.filter((e) => e.tabIndex === 0).length)) === 1, "un seul onglet tabulable");
@@ -193,6 +193,67 @@ await test("Formulaire de contact : fonctionne sans JavaScript (validation nativ
   const valide = await page.locator("form").evaluate((f) => f.checkValidity());
   verifier(!valide, "le formulaire vide doit être bloqué par la validation native");
   verifier(await page.locator("#menu-principal").isVisible(), "le menu doit rester visible sans JavaScript");
+});
+
+await test("Paramètres d'affichage depuis les liens d'évitement (clavier)", grand, async (page) => {
+  await page.goto(base + "/");
+  await page.keyboard.press("Tab");
+  verifier((await focusSur(page)) === "Aller au contenu", "le premier arrêt de tabulation doit être « Aller au contenu »");
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Tab");
+  const bouton = page.locator(".liens-evitement button");
+  verifier(await bouton.evaluate((b) => b === document.activeElement), "3e arrêt : bouton « Paramètres d'affichage »");
+  verifier(await bouton.isVisible(), "le bouton doit être visible quand il a le focus");
+  await page.keyboard.press("Enter");
+  verifier(await page.locator("#parametres-affichage").evaluate((d) => d.open), "la fenêtre doit s'ouvrir");
+  await page.keyboard.press("Escape");
+  verifier(await bouton.evaluate((b) => b === document.activeElement), "le focus doit revenir sur le lien d'évitement");
+});
+
+await test("Texte des boutons et champs : suit la taille choisie", grand, async (page) => {
+  await page.goto(base + "/contact/");
+  for (const taille of ["", "grande", "tres-grande"]) {
+    await page.evaluate((t) => (t ? (document.documentElement.dataset.taille = t) : delete document.documentElement.dataset.taille), taille);
+    const [texte, bouton, champ] = await page.evaluate(() =>
+      [".chapo + h2 ~ p, .formulaire__aide", "form [type='submit']", "#nom"].map((s) => parseFloat(getComputedStyle(document.querySelector(s)).fontSize))
+    );
+    verifier(bouton === texte && champ === texte, `taille « ${taille || "normale"} » : texte ${texte}px, bouton ${bouton}px, champ ${champ}px`);
+  }
+});
+
+await test("Modale à 320 px, texte très grand et espacement augmenté : pas de défilement horizontal", { viewport: { width: 320, height: 640 } }, async (page) => {
+  await page.goto(base + "/");
+  await page.evaluate(() => localStorage.setItem("preferences-affichage", JSON.stringify({ taille: "tres-grande", espacement: "augmente" })));
+  await page.reload();
+  await page.locator(".pied [data-ouvre-dialogue]").click();
+  const debordement = await page.locator("#parametres-affichage").evaluate((d) => d.scrollWidth - d.clientWidth);
+  verifier(debordement <= 0, `la modale déborde de ${debordement} px`);
+  const largeur = await page.locator("#parametres-affichage").evaluate((d) => d.getBoundingClientRect().width);
+  verifier(largeur === 320, `la modale doit occuper toute la largeur (${largeur} px)`);
+  await page.keyboard.press("Escape");
+  for (const url of ["/", "/offre/", "/contact/", "/exemples/grille-audit/", "/exemples/schema-pluriannuel/"]) {
+    await page.goto(base + url);
+    const d = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    verifier(d <= 0, `${url} : défilement horizontal de ${d} px`);
+  }
+});
+
+await test("Espaces insécables avant les deux-points et les ponctuations doubles", grand, async (page) => {
+  await page.goto(base + "/offre/");
+  const texte = await page.locator("main").innerText();
+  const fautes = texte.match(/.{0,20} [:;!?»]/g) ?? [];
+  verifier(!fautes.length, `espaces ordinaires trouvées : ${fautes.slice(0, 3).join(" | ")}`);
+});
+
+await test("Grille d'audit : accordéon des 13 thématiques, statuts en toutes lettres", grand, async (page) => {
+  await page.goto(base + "/exemples/grille-audit/");
+  const boutons = page.locator(".accordeon button[aria-expanded]");
+  verifier((await boutons.count()) === 13, "13 thématiques attendues");
+  await boutons.first().click();
+  verifier((await page.locator(".accordeon__panneau").first().locator(".statut").count()) === 9, "9 critères dans la thématique Images");
+  await axe(page, "grille dépliée");
+  const lien = page.locator(".telechargements a");
+  verifier(/XLSX, \d+\u00a0Ko/.test(await lien.innerText()), "le lien doit indiquer le format et le poids");
 });
 
 await navigateur.close();
