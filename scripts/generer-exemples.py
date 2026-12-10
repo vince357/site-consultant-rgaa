@@ -2,23 +2,33 @@
 
 Produit :
 - src/_data/acme.json : données de la grille, utilisées par les pages HTML ;
-- src/exemples/fichiers/grille-audit-acme.xlsx : grille d'audit complète ;
-- src/exemples/fichiers/schema-pluriannuel-acme.docx et .odt : schéma
-  pluriannuel, à partir de src/_includes/schema-pluriannuel-acme.md.
+- src/exemples/fichiers/grille-audit-acme.xlsx : grille d'audit complète
+  (échantillon, critères, résultats, synthèse, une feuille par page), chaque
+  critère étant un lien vers sa fiche officielle ;
+- src/_includes/rapport-audit-acme.md et declaration-accessibilite-acme.md,
+  inclus dans les pages HTML ;
+- src/exemples/fichiers/*.docx et *.odt : rapport d'audit, déclaration
+  d'accessibilité et schéma pluriannuel (src/_includes/schema-pluriannuel-acme.md).
 
-Usage : python3 scripts/generer-exemples.py   (nécessite openpyxl et pandoc)
+Usage : python3 scripts/generer-exemples.py
+(nécessite openpyxl, pandoc et LibreOffice pour calculer les formules du tableur)
 Le résultat est versionné : il n'est à relancer qu'après modification.
 """
 
 import json
+import shutil
 import subprocess
+import tempfile
 from pathlib import Path
 
 from openpyxl import Workbook
-from openpyxl.styles import Alignment, Font, PatternFill
-from openpyxl.worksheet.table import Table, TableStyleInfo
+from openpyxl.formatting.rule import CellIsRule
+from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
+from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.datavalidation import DataValidation
 
 RACINE = Path(__file__).resolve().parent.parent
+URL_CRITERES = "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/"
 CRITERES = json.loads((RACINE / "scripts/donnees/criteres-rgaa-4.1.2.json").read_text(encoding="utf-8"))
 
 ECHANTILLON = [
@@ -88,6 +98,32 @@ NON_APPLICABLES = {
 }
 
 LIBELLES = {"C": "Conforme", "NC": "Non conforme", "NA": "Non applicable"}
+IDS_PAGES = [i for i, _, _ in ECHANTILLON]
+
+
+def pages_non_conformes(num):
+    pages = NON_CONFORMES[num][0]
+    return IDS_PAGES if pages == "Toutes" else [p.strip() for p in pages.split(",")]
+
+
+def statut_page(num, page):
+    """Statut d'un critère sur une page de l'échantillon (données d'exemple)."""
+    if num in NON_APPLICABLES:
+        return "NA"
+    if num in NON_CONFORMES:
+        return "NC" if page in pages_non_conformes(num) else "C"
+    return "C"
+
+
+# Résultats par page : nombre de critères C / NC / NA et taux.
+PAGES_NC = []
+for _id, _nom, _url in ECHANTILLON:
+    _s = [statut_page(c["numero"], _id) for c in CRITERES["criteres"]]
+    _c, _nc = _s.count("C"), _s.count("NC")
+    PAGES_NC.append({"id": _id, "nom": _nom, "C": _c, "NC": _nc, "NA": _s.count("NA"),
+                     "taux": str(round(100 * _c / (_c + _nc), 1)).replace(".", ",")})
+_moyen = sum(float(p["taux"].replace(",", ".")) for p in PAGES_NC) / len(PAGES_NC)
+TAUX_MOYEN = str(round(_moyen, 1)).replace(".", ",")
 
 
 def construire_donnees():
@@ -95,7 +131,7 @@ def construire_donnees():
     for c in CRITERES["criteres"]:
         num = c["numero"]
         statut = "NC" if num in NON_CONFORMES else "NA" if num in NON_APPLICABLES else "C"
-        entree = {**c, "statut": statut, "libelleStatut": LIBELLES[statut]}
+        entree = {**c, "statut": statut, "libelleStatut": LIBELLES[statut], "url": URL_CRITERES + "#" + num}
         if statut == "NC":
             pages, constat, reco, priorite = NON_CONFORMES[num]
             entree.update(pages=pages, constat=constat, recommandation=reco, priorite=priorite)
@@ -116,94 +152,386 @@ def construire_donnees():
         "site": "Boutique en ligne ACME – https://acme.example/",
         "referentiel": "RGAA 4.1.2",
         "dateAudit": "Novembre 2026 (exemple)",
-        "environnement": "NVDA 2026.3 et Firefox ; VoiceOver et Safari (macOS et iOS) ; JAWS 2026 et Chrome",
+        "environnement": "NVDA 2026.3 et Firefox ; JAWS 2026 et Chrome ; VoiceOver et Safari (macOS et iOS) ; TalkBack et Chrome (Android)",
+        "auditeur": "Vincent de La Fonchais",
+        "pagesNC": PAGES_NC,
         "source": CRITERES["source"],
         "echantillon": [{"id": i, "nom": n, "url": u} for i, n, u in ECHANTILLON],
         "comptes": comptes,
         "taux": str(taux).replace(".", ","),
+        "tauxMoyen": TAUX_MOYEN,
         "thematiques": thematiques,
         "nonConformes": [c for c in criteres if c["statut"] == "NC"],
     }
 
 
+
+# --- Tableur -----------------------------------------------------------------
+# Mise en forme inspirée des grilles d'audit usuelles : feuille Échantillon,
+# référentiel des critères, tableau de bord des résultats, synthèse par page,
+# puis une feuille par page (P01, P02…). Les statuts des feuilles de page sont
+# saisis ; tout le reste est calculé par des formules.
+
+VERT = "1D5C3A"
+POLICE = "Calibri"
+ENTETE = PatternFill("solid", fgColor=VERT)
+CLAIR = PatternFill("solid", fgColor="E6F1E9")
+TRAIT = Side(style="hair", color="7F8C84")
+BORDURE = Border(left=TRAIT, right=TRAIT, top=TRAIT, bottom=TRAIT)
+HAUT = Alignment(wrap_text=True, vertical="top")
+CENTRE = Alignment(horizontal="center", vertical="top", wrap_text=True)
+COULEURS_STATUT = {"C": ("CDEBD6", "0F3F26"), "NC": ("F6D3D0", "8A1C14"), "NA": ("E4E4E4", "333333"), "NT": ("FFF2CC", "5C4400")}
+
+
+def police(taille=11, couleur="1A211C", lien=False):
+    return Font(name=POLICE, size=taille, color="0B57D0" if lien else couleur, underline="single" if lien else None)
+
+
+def entetes(feuille, ligne, libelles):
+    for col, libelle in enumerate(libelles, start=1):
+        cellule = feuille.cell(row=ligne, column=col, value=libelle)
+        cellule.font = police(12, "FFFFFF")
+        cellule.fill = ENTETE
+        cellule.alignment = Alignment(wrap_text=True, vertical="center")
+        cellule.border = BORDURE
+
+
+def cellule(feuille, ligne, col, valeur, alignement=HAUT, lien=None, taille=11):
+    c = feuille.cell(row=ligne, column=col, value=valeur)
+    c.font = police(taille, lien=bool(lien))
+    c.alignment = alignement
+    c.border = BORDURE
+    if lien:
+        c.hyperlink = lien
+    return c
+
+
+def couleurs_statuts(feuille, plage):
+    for statut, (fond, texte) in COULEURS_STATUT.items():
+        feuille.conditional_formatting.add(plage, CellIsRule(
+            operator="equal", formula=[f'"{statut}"'],
+            fill=PatternFill("solid", fgColor=fond, bgColor=fond), font=Font(name=POLICE, color=texte)))
+
+
+def largeurs(feuille, valeurs):
+    for i, largeur in enumerate(valeurs, start=1):
+        feuille.column_dimensions[get_column_letter(i)].width = largeur
+
+
 def ecrire_xlsx(donnees, chemin):
     classeur = Workbook()
-    gras = Font(bold=True)
-    entete = PatternFill("solid", fgColor="1D5C3A")
-    blanc_gras = Font(bold=True, color="FFFFFF")
-    retour = Alignment(wrap_text=True, vertical="top")
+    criteres = [c for t in donnees["thematiques"] for c in t["criteres"]]
+    n = len(criteres)
+    pages = donnees["echantillon"]
+    premiere = 4  # première ligne de critère dans les feuilles Critères, Synthèse et Pxx
+    derniere = premiere + n - 1
 
-    synthese = classeur.active
-    synthese.title = "Synthèse"
-    lignes = [
-        ("Grille d'audit RGAA – exemple fictif",),
-        (),
-        ("Société", donnees["societe"]),
-        ("Site audité", donnees["site"]),
-        ("Référentiel", donnees["referentiel"]),
-        ("Date de l'audit", donnees["dateAudit"]),
-        ("Environnement de test", donnees["environnement"]),
-        (),
-        ("Critères conformes", donnees["comptes"]["C"]),
-        ("Critères non conformes", donnees["comptes"]["NC"]),
-        ("Critères non applicables", donnees["comptes"]["NA"]),
-        ("Taux de conformité", f"{donnees['taux']} %"),
-        (),
-        ("Calcul : critères conformes / (critères conformes + critères non conformes).",),
-        ("Intitulés des critères : " + donnees["source"],),
-        ("Document d'exemple : la société ACME, son site et les résultats sont fictifs.",),
+    # Échantillon -------------------------------------------------------------
+    ech = classeur.active
+    ech.title = "Echantillon"
+    ech["A1"] = "RGAA 4.1.2 – GRILLE D'ÉVALUATION (exemple fictif)"
+    ech["A1"].font = police(16, VERT)
+    ech["A2"] = "Échantillon évalué"
+    ech["A2"].font = police(13, VERT)
+    meta = [("Type d'audit", "Audit de conformité RGAA 4.1.2"), ("Date", donnees["dateAudit"]),
+            ("Auditeur", donnees["auditeur"]), ("Site", donnees["site"]),
+            ("Environnement de test", donnees["environnement"])]
+    for i, (cle, valeur) in enumerate(meta, start=3):
+        ech.cell(row=i, column=1, value=f"{cle} :").font = police(11, VERT)
+        ech.cell(row=i, column=2, value=valeur).font = police()
+    ligne_ech = 10
+    entetes(ech, ligne_ech, ["N° page", "Titre de la page", "URL", "Commentaire"])
+    commentaires = {"P01": "Page obligatoire", "P07": "Page obligatoire", "P08": "Page obligatoire",
+                    "P09": "Page obligatoire", "P10": "Page obligatoire"}
+    for i, p in enumerate(pages, start=ligne_ech + 1):
+        cellule(ech, i, 1, p["id"])
+        cellule(ech, i, 2, p["nom"])
+        cellule(ech, i, 3, p["url"])
+        cellule(ech, i, 4, commentaires.get(p["id"], "Gabarit représentatif"))
+    fin = ligne_ech + len(pages) + 2
+    ech.cell(row=fin, column=1, value="Document d'exemple : la société ACME, son site et les résultats sont fictifs.").font = police(10)
+    ech.cell(row=fin + 1, column=1, value="Intitulés des critères : " + donnees["source"]).font = police(10)
+    largeurs(ech, (24, 34, 52, 26))
+    ech.freeze_panes = f"A{ligne_ech + 1}"
+
+    # Critères ------------------------------------------------------------------
+    crit = classeur.create_sheet("Criteres")
+    crit["A1"] = "Critères du RGAA 4.1.2 – chaque numéro renvoie à la fiche officielle du critère"
+    crit["A1"].font = police(13, VERT)
+    entetes(crit, 3, ["Thématique", "Critère", "Niveau WCAG", "Intitulé du critère"])
+    for i, c in enumerate(criteres, start=premiere):
+        cellule(crit, i, 1, c["thematique"])
+        cellule(crit, i, 2, c["numero"], CENTRE, lien=c["url"])
+        cellule(crit, i, 3, c["niveau"], CENTRE)
+        cellule(crit, i, 4, c["critere"])
+    largeurs(crit, (22, 9, 9, 90))
+    crit.freeze_panes = "A4"
+    crit.auto_filter.ref = f"A3:D{derniere}"
+
+    # Feuilles de page --------------------------------------------------------
+    validation_statut = 'Statuts : C (conforme), NC (non conforme), NA (non applicable), NT (non testé)'
+    for p in pages:
+        f = classeur.create_sheet(p["id"])
+        f["A1"], f["B1"] = "Page", p["nom"]
+        f["A2"], f["B2"] = "URL", p["url"]
+        for ref in ("A1", "A2"):
+            f[ref].font = police(12, "FFFFFF")
+            f[ref].fill = ENTETE
+        f["B1"].font = police(12)
+        f["B2"].font = police(11)
+        f.merge_cells("B1:H1")
+        f.merge_cells("B2:H2")
+        entetes(f, 3, ["Thématique", "Critère", "Niveau WCAG", "Intitulé du critère", "Statut",
+                       "Dérogation", "Modifications à apporter", "Commentaire"])
+        for i, c in enumerate(criteres, start=premiere):
+            statut = statut_page(c["numero"], p["id"])
+            modif = c.get("recommandation", "") if statut == "NC" else ""
+            commentaire = c.get("constat", "") if statut == "NC" else ""
+            cellule(f, i, 1, c["thematique"])
+            cellule(f, i, 2, c["numero"], CENTRE, lien=c["url"])
+            cellule(f, i, 3, c["niveau"], CENTRE)
+            cellule(f, i, 4, c["critere"])
+            cellule(f, i, 5, statut, CENTRE)
+            cellule(f, i, 6, "", CENTRE)
+            cellule(f, i, 7, modif)
+            cellule(f, i, 8, commentaire)
+        dv = DataValidation(type="list", formula1='"C,NC,NA,NT"', allow_blank=True,
+                            promptTitle="Statut", prompt=validation_statut, showInputMessage=True)
+        dv.add(f"E{premiere}:E{derniere}")
+        f.add_data_validation(dv)
+        couleurs_statuts(f, f"E{premiere}:E{derniere}")
+        largeurs(f, (20, 9, 9, 60, 9, 11, 50, 50))
+        f.freeze_panes = "E4"
+        f.auto_filter.ref = f"A3:H{derniere}"
+
+    # Synthèse ------------------------------------------------------------------
+    syn = classeur.create_sheet("Synthese", 2)
+    syn["A1"] = "Synthèse : statut de chaque critère sur chaque page"
+    syn["A1"].font = police(13, VERT)
+    syn["A2"] = "Un critère est non conforme (NC) s'il l'est sur au moins une page, conforme (C) s'il est conforme sur au moins une page et non conforme sur aucune, non applicable (NA) sinon."
+    syn["A2"].font = police(10)
+    col_pages = 5
+    col_global = col_pages + len(pages)
+    entetes(syn, 3, ["Thématique", "Critère", "Intitulé du critère", "Niveau WCAG"] + [p["id"] for p in pages] + ["Résultat"])
+    for i, c in enumerate(criteres, start=premiere):
+        cellule(syn, i, 1, c["thematique"])
+        cellule(syn, i, 2, c["numero"], CENTRE, lien=c["url"])
+        cellule(syn, i, 3, c["critere"])
+        cellule(syn, i, 4, c["niveau"], CENTRE)
+        for j, p in enumerate(pages):
+            cellule(syn, i, col_pages + j, f"='{p['id']}'!E{i}", CENTRE)
+        plage = f"{get_column_letter(col_pages)}{i}:{get_column_letter(col_global - 1)}{i}"
+        cellule(syn, i, col_global,
+                f'=IF(COUNTIF({plage},"NC")>0,"NC",IF(COUNTIF({plage},"C")>0,"C",IF(COUNTIF({plage},"NT")>0,"NT","NA")))',
+                CENTRE)
+    couleurs_statuts(syn, f"{get_column_letter(col_pages)}{premiere}:{get_column_letter(col_global)}{derniere}")
+    largeurs(syn, (20, 9, 60, 9) + (6,) * len(pages) + (11,))
+    syn.freeze_panes = "E4"
+    syn.auto_filter.ref = f"A3:{get_column_letter(col_global)}{derniere}"
+    globale = f"Synthese!${get_column_letter(col_global)}${premiere}:${get_column_letter(col_global)}${derniere}"
+
+    # Résultats (tableau de bord) -------------------------------------------
+    res = classeur.create_sheet("Resultats", 1)
+    res["A1"] = "Tableau de bord – audit RGAA 4.1.2 de la boutique ACME (exemple fictif)"
+    res["A1"].font = police(16, VERT)
+    entetes(res, 3, ["Indicateur", "Valeur"])
+    indicateurs = [
+        ("Critères conformes", f'=COUNTIF({globale},"C")', "0"),
+        ("Critères non conformes", f'=COUNTIF({globale},"NC")', "0"),
+        ("Critères non applicables", f'=COUNTIF({globale},"NA")', "0"),
+        ("Taux de conformité global", "=B4/(B4+B5)", "0.0%"),
+        ("Taux de conformité moyen (moyenne des pages)", f"=AVERAGE(F11:F{10 + len(pages)})", "0.0%"),
     ]
-    for ligne in lignes:
-        synthese.append(list(ligne))
-    synthese["A1"].font = Font(bold=True, size=14)
-    for cellule in synthese["A"][2:12]:
-        cellule.font = gras
-    synthese.column_dimensions["A"].width = 28
-    synthese.column_dimensions["B"].width = 80
+    for i, (libelle, formule, format_) in enumerate(indicateurs, start=4):
+        cellule(res, i, 1, libelle)
+        v = cellule(res, i, 2, formule, Alignment(horizontal="right", vertical="top"), taille=13)
+        v.number_format = format_
+    entetes(res, 10, ["N° page", "Titre de la page", "C", "NC", "NA", "Taux"])
+    for i, p in enumerate(pages, start=11):
+        cellule(res, i, 1, p["id"])
+        cellule(res, i, 2, p["nom"])
+        cellule(res, i, 3, f"=COUNTIF('{p['id']}'!$E${premiere}:$E${derniere},\"C\")", CENTRE)
+        cellule(res, i, 4, f"=COUNTIF('{p['id']}'!$E${premiere}:$E${derniere},\"NC\")", CENTRE)
+        cellule(res, i, 5, f"=COUNTIF('{p['id']}'!$E${premiere}:$E${derniere},\"NA\")", CENTRE)
+        t = cellule(res, i, 6, f"=IF(C{i}+D{i}=0,\"\",C{i}/(C{i}+D{i}))", CENTRE)
+        t.number_format = "0.0%"
+    note = 12 + len(pages)
+    res.cell(row=note, column=1, value="Taux global : critères conformes / (critères conformes + critères non conformes), "
+             "un critère étant non conforme dès qu'il l'est sur une page. Méthode de calcul : "
+             "https://accessibilite.numerique.gouv.fr/methode/").font = police(10)
+    res.cell(row=note, column=1).hyperlink = "https://accessibilite.numerique.gouv.fr/methode/"
+    largeurs(res, (44, 30, 8, 8, 8, 10))
 
-    echantillon = classeur.create_sheet("Échantillon")
-    echantillon.append(["Identifiant", "Page", "Adresse"])
-    for p in donnees["echantillon"]:
-        echantillon.append([p["id"], p["nom"], p["url"]])
-    for largeur, col in zip((12, 28, 60), "ABC"):
-        echantillon.column_dimensions[col].width = largeur
-    echantillon.add_table(Table(displayName="Echantillon", ref=f"A1:C{len(donnees['echantillon']) + 1}",
-                                tableStyleInfo=TableStyleInfo(name="TableStyleMedium7", showRowStripes=True)))
+    # Non-conformités détaillées ------------------------------------------------
+    ncf = classeur.create_sheet("NonConformites", 3)
+    ncf["A1"] = "Non-conformités : constats et recommandations"
+    ncf["A1"].font = police(13, VERT)
+    entetes(ncf, 3, ["Critère", "Intitulé du critère", "Pages", "Constat", "Recommandation", "Priorité"])
+    for i, c in enumerate(donnees["nonConformes"], start=4):
+        cellule(ncf, i, 1, c["numero"], CENTRE, lien=c["url"])
+        cellule(ncf, i, 2, c["critere"])
+        cellule(ncf, i, 3, c["pages"])
+        cellule(ncf, i, 4, c["constat"])
+        cellule(ncf, i, 5, c["recommandation"])
+        cellule(ncf, i, 6, c["priorite"], CENTRE)
+    largeurs(ncf, (9, 45, 16, 50, 50, 10))
+    ncf.freeze_panes = "B4"
 
-    grille = classeur.create_sheet("Grille")
-    colonnes = ["Critère", "Thématique", "Intitulé du critère", "Résultat", "Pages concernées",
-                "Constat", "Recommandation", "Priorité"]
-    grille.append(colonnes)
-    for t in donnees["thematiques"]:
-        for c in t["criteres"]:
-            grille.append([c["numero"], c["thematique"], c["critere"], c["libelleStatut"],
-                           c.get("pages", ""), c.get("constat", ""), c.get("recommandation", ""), c.get("priorite", "")])
-    for col, largeur in zip("ABCDEFGH", (9, 22, 60, 16, 16, 55, 55, 10)):
-        grille.column_dimensions[col].width = largeur
-    for ligne in grille.iter_rows(min_row=2):
-        for cellule in ligne:
-            cellule.alignment = retour
-    for cellule in grille[1]:
-        cellule.font = blanc_gras
-        cellule.fill = entete
-    grille.freeze_panes = "A2"
-    grille.add_table(Table(displayName="Grille", ref=f"A1:H{grille.max_row}",
-                           tableStyleInfo=TableStyleInfo(name="TableStyleLight1", showRowStripes=True)))
-
+    for f in classeur.worksheets:
+        f.sheet_view.zoomScale = 110
     classeur.properties.title = "Grille d'audit RGAA – ACME (exemple fictif)"
+    classeur.properties.creator = donnees["auditeur"]
     classeur.properties.language = "fr-FR"
-    classeur.save(chemin)
+
+    # Enregistrement puis passage par LibreOffice pour calculer et mémoriser les
+    # résultats des formules (affichés même par les visionneuses sans calcul).
+    with tempfile.TemporaryDirectory() as tmp:
+        brut = Path(tmp) / "brut" / chemin.name
+        brut.parent.mkdir()
+        classeur.save(brut)
+        if shutil.which("soffice"):
+            subprocess.run(["soffice", "--headless", "--calc", "--convert-to", "xlsx:Calc MS Excel 2007 XML",
+                            "--outdir", tmp, str(brut)], check=True, capture_output=True)
+            shutil.copy(Path(tmp) / chemin.name, chemin)
+        else:
+            print("LibreOffice absent : formules non précalculées.")
+            shutil.copy(brut, chemin)
 
 
-def ecrire_schema(sortie):
-    source = RACINE / "src/_includes/schema-pluriannuel-acme.md"
-    for extension in ("docx", "odt"):
-        subprocess.run(
-            ["pandoc", str(source), "-o", str(sortie / f"schema-pluriannuel-acme.{extension}"),
-             "--shift-heading-level-by=-1", "--metadata", "lang=fr-FR",
-             "--metadata", "title=Schéma pluriannuel de mise en accessibilité 2027-2029 – ACME (exemple fictif)"],
-            check=True,
-        )
+# --- Rapport d'audit et déclaration d'accessibilité ------------------------------
+
+def lien_critere(c, avec_mot=True):
+    texte = f"critère {c['numero']}" if avec_mot else c["numero"]
+    return f"[{texte}]({c['url']})"
+
+
+def rapport_md(d):
+    nc = d["nonConformes"]
+    par_priorite = {p: [c for c in nc if c["priorite"] == p] for p in ("Haute", "Moyenne", "Basse")}
+    l = []
+    l += ["## Synthèse", "",
+          f"La boutique en ligne d'ACME a été auditée en {d['dateAudit'].split(' (')[0].lower()} selon le "
+          f"[{d['referentiel']}](https://accessibilite.numerique.gouv.fr/), sur un échantillon de {len(d['echantillon'])} pages, "
+          "consultées sur ordinateur et sur téléphone.", "",
+          f"- Taux de conformité global : {d['taux']} %",
+          f"- Taux de conformité moyen (moyenne des pages) : {d['tauxMoyen']} %",
+          f"- Critères conformes : {d['comptes']['C']}",
+          f"- Critères non conformes : {d['comptes']['NC']}",
+          f"- Critères non applicables : {d['comptes']['NA']}", "",
+          "Avec un taux global compris entre 50 % et 100 %, le site est partiellement conforme au RGAA. "
+          f"Les {len(par_priorite['Haute'])} non-conformités de priorité haute bloquent des parcours essentiels "
+          "(recherche, menu, ajout au panier, navigation au clavier) : leur correction est la première étape recommandée.", ""]
+    l += ["## Contexte et périmètre", "",
+          "### Objectif", "",
+          "Mesurer la conformité de la boutique en ligne au RGAA, identifier les obstacles rencontrés par les personnes "
+          "en situation de handicap et proposer un plan de correction priorisé. L'audit porte sur l'interface web, "
+          "consultée dans un navigateur, sur ordinateur et sur téléphone.", "",
+          "### Échantillon", "",
+          "| Page | Titre | Adresse |", "| --- | --- | --- |"]
+    l += [f"| {p['id']} | {p['nom']} | {p['url']} |" for p in d["echantillon"]]
+    l += ["", "### Environnement de test", "", d["environnement"] + ".", "",
+          "### Outils", "",
+          "Inspecteurs de code des navigateurs, [validateur HTML du W3C](https://validator.w3.org/nu/), "
+          "analyseur de contraste de couleurs, extension axe DevTools, bookmarklets de vérification "
+          "(titres, landmarks, alternatives).", "",
+          "### Méthode", "",
+          "Chaque critère du RGAA est évalué sur chaque page de l'échantillon, selon la "
+          "[méthode technique officielle](https://accessibilite.numerique.gouv.fr/methode/). "
+          "Un critère est non conforme dès qu'il l'est sur une page. Le détail figure dans la grille d'audit "
+          "fournie avec ce rapport.", ""]
+    l += ["## Résultats", "", "### Résultats par thématique", "",
+          "| Thématique | Conformes | Non conformes | Non applicables |", "| --- | --- | --- | --- |"]
+    for t in d["thematiques"]:
+        s = [c["statut"] for c in t["criteres"]]
+        l.append(f"| {t['numero']}. {t['nom']} | {s.count('C')} | {s.count('NC')} | {s.count('NA')} |")
+    l += ["", "### Résultats par page", "",
+          "| Page | Titre | Conformes | Non conformes | Non applicables | Taux |", "| --- | --- | --- | --- | --- | --- |"]
+    l += [f"| {p['id']} | {p['nom']} | {p['C']} | {p['NC']} | {p['NA']} | {p['taux']} % |" for p in d["pagesNC"]]
+    l += ["", "## Non-conformités et recommandations", "",
+          "Les non-conformités sont classées par priorité, selon leur impact sur les utilisateurs et la fréquence "
+          "des pages touchées.", ""]
+    for priorite, liste in par_priorite.items():
+        l += [f"### Priorité {priorite.lower()} ({len(liste)})", ""]
+        for c in liste:
+            l += [f"#### Critère {c['numero']} : {c['critere']}", "",
+                  f"- Fiche officielle : {lien_critere(c)}",
+                  f"- Pages concernées : {c['pages']}",
+                  f"- Constat : {c['constat']}",
+                  f"- Recommandation : {c['recommandation']}", ""]
+    l += ["## Suite à donner", "",
+          "1. Corriger les non-conformités de priorité haute, puis moyenne et basse.",
+          "2. Mettre à jour la déclaration d'accessibilité avec les résultats de cet audit.",
+          "3. Intégrer les points de contrôle correspondants dans la recette des futurs développements.",
+          "4. Réaliser un audit de contrôle sur le même échantillon après corrections.", ""]
+    return "\n".join(l)
+
+
+def declaration_md(d):
+    nc = d["nonConformes"]
+    l = ["ACME s'engage à rendre ses sites internet, intranet, extranet et ses progiciels accessibles conformément à "
+         "l'[article 47 de la loi n° 2005-102 du 11 février 2005](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000809647).", "",
+         "Cette déclaration d'accessibilité s'applique à la boutique en ligne https://acme.example/.", "",
+         "## État de conformité", "",
+         f"La boutique en ligne https://acme.example/ est partiellement conforme avec le "
+         f"[référentiel général d'amélioration de l'accessibilité (RGAA), version 4.1.2](https://accessibilite.numerique.gouv.fr/), "
+         "en raison des non-conformités énumérées ci-dessous.", "",
+         "## Résultats des tests", "",
+         f"L'audit de conformité réalisé par {d['auditeur']} révèle que :", "",
+         f"- {d['taux']} % des critères du RGAA version 4.1.2 sont respectés ;",
+         f"- le taux moyen de conformité du service en ligne s'élève à {d['tauxMoyen']} %.", "",
+         "## Contenus non accessibles", "",
+         "### Non-conformité", "",
+         "Liste des critères non respectés :", ""]
+    l += [f"- {lien_critere(c)} : {c['constat']}" for c in nc]
+    l += ["", "### Dérogations pour charge disproportionnée", "", "Aucune.", "",
+          "### Contenus non soumis à l'obligation d'accessibilité", "", "Aucun.", "",
+          "## Établissement de cette déclaration d'accessibilité", "",
+          "Cette déclaration a été établie le 1er décembre 2026 (date fictive).", "",
+          "### Technologies utilisées pour la réalisation du site", "", "- HTML", "- CSS", "- JavaScript", "- WAI-ARIA", "",
+          "### Environnement de test", "",
+          "Les vérifications de restitution de contenus ont été réalisées sur la base des combinaisons suivantes "
+          "de navigateurs web et de lecteurs d'écran :", ""]
+    l += [f"- {x.strip()}" for x in d["environnement"].split(";")]
+    l += ["", "### Outils pour évaluer l'accessibilité", "",
+          "- Inspecteurs de code des navigateurs", "- [Validateur HTML du W3C](https://validator.w3.org/nu/)",
+          "- Analyseur de contraste de couleurs", "- Extension axe DevTools", "",
+          "### Pages du site ayant fait l'objet de la vérification de conformité", ""]
+    l += [f"- {p['nom']} : {p['url']}" for p in d["echantillon"]]
+    l += ["", "## Retour d'information et contact", "",
+          "Si vous n'arrivez pas à accéder à un contenu ou à un service, vous pouvez contacter le responsable de "
+          "la boutique en ligne pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme :", "",
+          "- formulaire de contact : https://acme.example/contact (adresse fictive) ;",
+          "- adresse postale : ACME, Service accessibilité, 1 rue de l'Exemple, 75000 Paris (adresse fictive).", "",
+          "## Voies de recours", "",
+          "Si vous constatez un défaut d'accessibilité vous empêchant d'accéder à un contenu ou une fonctionnalité "
+          "du site, que vous nous le signalez et que vous ne parvenez pas à obtenir une réponse de notre part, vous "
+          "êtes en droit de faire parvenir vos doléances ou une demande de saisine au Défenseur des droits.", "",
+          "Plusieurs moyens sont à votre disposition :", "",
+          "- écrire un message au Défenseur des droits via le [formulaire en ligne](https://formulaire.defenseurdesdroits.fr/) ;",
+          "- contacter le délégué du Défenseur des droits dans votre région ([site du Défenseur des droits](https://www.defenseurdesdroits.fr/)) ;",
+          "- envoyer un courrier par la poste (gratuit, ne pas mettre de timbre) : Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07.", ""]
+    return "\n".join(l)
+
+
+DOCUMENTS = {
+    "schema-pluriannuel-acme": "Schéma pluriannuel de mise en accessibilité 2027-2029 – ACME (exemple fictif)",
+    "rapport-audit-acme": "Rapport d'audit RGAA 4.1.2 – boutique en ligne ACME (exemple fictif)",
+    "declaration-accessibilite-acme": "Déclaration d'accessibilité – boutique en ligne ACME (exemple fictif)",
+}
+
+
+def ecrire_documents(donnees, sortie):
+    includes = RACINE / "src/_includes"
+    (includes / "rapport-audit-acme.md").write_text(rapport_md(donnees), encoding="utf-8")
+    (includes / "declaration-accessibilite-acme.md").write_text(declaration_md(donnees), encoding="utf-8")
+    for nom, titre in DOCUMENTS.items():
+        for extension in ("docx", "odt"):
+            subprocess.run(
+                ["pandoc", str(includes / f"{nom}.md"), "-o", str(sortie / f"{nom}.{extension}"),
+                 "--shift-heading-level-by=-1", "--metadata", "lang=fr-FR",
+                 "--metadata", f"title={titre}", "--metadata", f"author={donnees['auditeur']}"],
+                check=True,
+            )
 
 
 if __name__ == "__main__":
@@ -212,5 +540,5 @@ if __name__ == "__main__":
     sortie = RACINE / "src/exemples/fichiers"
     sortie.mkdir(parents=True, exist_ok=True)
     ecrire_xlsx(donnees, sortie / "grille-audit-acme.xlsx")
-    ecrire_schema(sortie)
-    print(f"Taux de conformité ACME : {donnees['taux']} % ({donnees['comptes']})")
+    ecrire_documents(donnees, sortie)
+    print(f"Taux de conformité ACME : {donnees['taux']} % (moyen {donnees['tauxMoyen']} %) ({donnees['comptes']})")

@@ -1,6 +1,6 @@
 ---
 title: Exemples de livrables
-description: Exemples de grille d'audit RGAA et de schéma pluriannuel, réalisés pour une société fictive.
+description: Exemples de grille et de rapport d'audit RGAA, de déclaration d'accessibilité et de schéma pluriannuel, réalisés pour une société fictive.
 permalink: /exemples/
 ---
 
@@ -12,13 +12,25 @@ permalink: /exemples/
 
 <ul class="cartes">
   <li class="carte">
-    <span class="icone">{% include "icones/audit.svg" %}</span>
+    <span class="icone">{% include "icones/grille.svg" %}</span>
     <h2>Grille d'audit RGAA</h2>
-    <p>Les 106 critères du RGAA, avec pour chacun le résultat, et pour chaque non-conformité le constat, les pages concernées, la recommandation et la priorité.</p>
+    <p>Les 106 critères du RGAA évalués sur chacune des 10 pages de l'échantillon, avec tableau de bord, synthèse et liens vers la fiche officielle de chaque critère.</p>
     <p><a href="/exemples/grille-audit/">Consulter la grille d'audit</a></p>
   </li>
   <li class="carte">
-    <span class="icone">{% include "icones/accompagnement.svg" %}</span>
+    <span class="icone">{% include "icones/document.svg" %}</span>
+    <h2>Rapport d'audit</h2>
+    <p>Le contexte, la méthode, les résultats par thématique et par page, puis chaque non-conformité avec sa recommandation, classée par priorité.</p>
+    <p><a href="/exemples/rapport-audit/">Consulter le rapport d'audit</a></p>
+  </li>
+  <li class="carte">
+    <span class="icone">{% include "icones/declaration.svg" %}</span>
+    <h2>Déclaration d'accessibilité</h2>
+    <p>La déclaration à publier sur le site, rédigée selon le modèle officiel à partir des résultats de l'audit.</p>
+    <p><a href="/exemples/declaration-accessibilite/">Consulter la déclaration d'accessibilité</a></p>
+  </li>
+  <li class="carte">
+    <span class="icone">{% include "icones/calendrier.svg" %}</span>
     <h2>Schéma pluriannuel</h2>
     <p>Le document de stratégie sur trois ans exigé par la loi : politique, moyens, organisation et plans d'action annuels.</p>
     <p><a href="/exemples/schema-pluriannuel/">Consulter le schéma pluriannuel</a></p>

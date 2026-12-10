@@ -6,6 +6,7 @@ import { initDialogues } from "./dialogue.js";
 import { initOnglets } from "./onglets.js";
 import { initAccordeons } from "./accordeon.js";
 import { initFormulaireContact } from "./formulaire-contact.js";
+import { initCourriels } from "./courriel.js";
 
 initPreferences();
 initMenu();
@@ -13,3 +14,4 @@ initDialogues();
 initOnglets();
 initAccordeons();
 initFormulaireContact();
+initCourriels();

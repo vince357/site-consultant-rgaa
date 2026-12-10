@@ -47,3 +47,41 @@ export function tableauxDefilants(html) {
     return `<div class="tableau-defilant" role="group" tabindex="0" aria-label="${nom} (tableau)">${bloc}</div>`;
   });
 }
+
+// Critères RGAA : toute mention « critère 1.1 » (ou « critères 3.2 et 3.3 »)
+// devient un lien vers la fiche officielle du critère, sauf dans les liens,
+// boutons, titres et zones techniques (où un lien serait mal placé).
+const URL_CRITERES = "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/";
+const SANS_LIEN = new Set(["a", "button", "h1", "h2", "h3", "h4", "h5", "h6", "title", "script", "style", "pre", "code", "textarea", "option", "label", "summary"]);
+const NUMERO = String.raw`(?:1[0-3]|[1-9])\.\d{1,2}(?![.,]?\d)`;
+const MENTION = new RegExp(String.raw`(crit[èe]res?)((?:\s|&nbsp;)+(?:RGAA(?:\s|&nbsp;)+)?)(${NUMERO}(?:(?:,(?:\s|&nbsp;)*|(?:\s|&nbsp;)+(?:et|ou|à)(?:\s|&nbsp;)+)${NUMERO})*)`, "gi");
+
+function lier(numero, texte = numero) {
+  return `<a href="${URL_CRITERES}#${numero}">${texte}</a>`;
+}
+
+export function liensCriteres(html) {
+  const morceaux = html.split(/(<[^>]*>)/);
+  const pile = [];
+  return morceaux
+    .map((morceau) => {
+      if (morceau.startsWith("<")) {
+        const balise = /^<\/?([a-z0-9-]+)/i.exec(morceau)?.[1]?.toLowerCase();
+        if (SANS_LIEN.has(balise)) {
+          if (morceau.startsWith("</")) pile.pop();
+          else if (!morceau.endsWith("/>")) pile.push(balise);
+        }
+        return morceau;
+      }
+      if (pile.length) return morceau;
+      return morceau.replace(MENTION, (_, mot, espace, liste) => {
+        let premier = true;
+        return liste.replace(new RegExp(NUMERO, "g"), (numero) => {
+          if (!premier) return lier(numero);
+          premier = false;
+          return lier(numero, `${mot}${espace}${numero}`);
+        });
+      });
+    })
+    .join("");
+}

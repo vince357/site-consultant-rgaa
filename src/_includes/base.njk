@@ -79,6 +79,10 @@
           <li><button type="button" class="lien-bouton" data-ouvre-dialogue="parametres-affichage" aria-haspopup="dialog" hidden>Paramètres d'affichage</button></li>
         </ul>
       </nav>
+      <ul class="liens-profil pied__profil">
+        <li><a class="avec-icone" href="{{ site.liens.linkedin }}">{% include "icones/linkedin.svg" %}<span>LinkedIn</span></a></li>
+        <li><a class="avec-icone" href="{{ site.liens.cv }}" type="application/pdf">{% include "icones/cv.svg" %}<span>CV (PDF, sur GitHub)</span></a></li>
+      </ul>
       <p>© {{ "" | annee }} {{ site.nom }}</p>
     </div>
   </footer>

@@ -6,7 +6,9 @@
    ========================================================================== */
 
 /* Atkinson Hyperlegible (Braille Institute, licence SIL OFL 1.1, voir
-   assets/fonts/OFL.txt) : police conçue pour la lisibilité, auto-hébergée. */
+   assets/fonts/OFL.txt) : police conçue pour la lisibilité, auto-hébergée.
+   Une seule graisse et aucun italique sur tout le site : la hiérarchie
+   repose sur la taille des caractères, l'espacement et la couleur. */
 @font-face {
   font-family: "Atkinson Hyperlegible";
   font-style: normal;
@@ -15,36 +17,13 @@
   src: url("../fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");
 }
 
-@font-face {
-  font-family: "Atkinson Hyperlegible";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("../fonts/atkinson-hyperlegible-latin-400-italic.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Atkinson Hyperlegible";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");
-}
-
-@font-face {
-  font-family: "Atkinson Hyperlegible";
-  font-style: italic;
-  font-weight: 700;
-  font-display: swap;
-  src: url("../fonts/atkinson-hyperlegible-latin-700-italic.woff2") format("woff2");
-}
-
 :root {
   --fond: #ffffff;
   --fond-alt: #eef5f0;
   --fond-entete: #dfeee4;
   --deco-1: #e6f1e9;           /* formes décoratives du fond */
   --deco-2: #f6efdc;
+  --deco-trait: #dcebe1;
   --accent: #e0a526;           /* décoratif uniquement, jamais pour du texte */
   --texte: #1a211c;
   --texte-doux: #47524b;       /* 8.2:1 sur blanc, 6.8:1 sur l'en-tête */
@@ -68,6 +47,7 @@
   --fond-entete: #1f2d24;
   --deco-1: #15201a;
   --deco-2: #1d1c14;
+  --deco-trait: #24382b;
   --accent: #b8861b;
   --texte: #edf3ef;
   --texte-doux: #c2cdc6;
@@ -88,6 +68,7 @@
     --fond-entete: #1f2d24;
     --deco-1: #15201a;
     --deco-2: #1d1c14;
+    --deco-trait: #24382b;
     --accent: #b8861b;
     --texte: #edf3ef;
     --texte-doux: #c2cdc6;
@@ -160,7 +141,18 @@ textarea {
   word-spacing: inherit;
 }
 
+/* Graisse et style uniques : ni gras ni italique, y compris ceux que le
+   navigateur applique par défaut (titres, strong, em, th, legend…), et pas
+   de gras ou d'italique simulés par le navigateur. */
+*,
+*::before,
+*::after {
+  font-weight: 400 !important;
+  font-style: normal !important;
+}
+
 html {
+  font-synthesis: none;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
@@ -215,7 +207,6 @@ main:focus {
   padding: 0.5rem 1rem;
   background: var(--fond);
   color: var(--primaire);
-  font-weight: 700;
   transform: translateY(-200%);
 }
 
@@ -306,7 +297,6 @@ main:focus {
 
 .logo__nom {
   font-size: 1.375rem;
-  font-weight: 700;
   color: var(--primaire);
 }
 
@@ -332,7 +322,6 @@ main:focus {
 .navigation a {
   display: inline-block;
   padding: 0.5rem 0.25rem;
-  font-weight: 600;
   text-decoration: none;
   border-bottom: 3px solid transparent;
 }
@@ -347,12 +336,20 @@ main:focus {
   border-bottom-color: currentColor;
 }
 
-/* Fond discret : grands disques très clairs, derrière le contenu. */
-.page {
-  background:
-    radial-gradient(circle at calc(100% + 6rem) 10rem, var(--deco-1) 0 18rem, transparent 18rem),
-    radial-gradient(circle at -8rem 70%, var(--deco-2) 0 14rem, transparent 14rem),
-    var(--fond);
+/* Fond discret : lignes courbes très claires (motif SVG utilisé comme
+   masque, coloré par la variable --deco-trait), fixes en arrière-plan pour
+   ne pas gêner la lecture. Purement décoratif. */
+.page::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--deco-trait);
+  -webkit-mask: url("../img/fond-lignes.svg") right -18rem top 6rem / 44rem auto no-repeat,
+    url("../img/fond-lignes.svg") left -24rem bottom -16rem / 40rem auto no-repeat;
+  mask: url("../img/fond-lignes.svg") right -18rem top 6rem / 44rem auto no-repeat,
+    url("../img/fond-lignes.svg") left -24rem bottom -16rem / 40rem auto no-repeat;
 }
 
 .contenu {
@@ -394,19 +391,68 @@ h3 {
   color: var(--texte);
 }
 
+/* Hiérarchie par la taille seule (une seule graisse sur le site). */
 h1 {
-  font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  font-size: clamp(2.125rem, 1.6rem + 2vw, 3rem);
+  line-height: 1.15;
   margin-block: 0 1rem;
 }
 
 h2 {
-  font-size: 1.5rem;
-  margin-block: 2.5rem 0.75rem;
+  font-size: 1.875rem;
+  margin-block: 2.75rem 0.75rem;
 }
 
 h3 {
-  font-size: 1.1875rem;
+  font-size: 1.375rem;
   margin-block: 1.75rem 0.5rem;
+}
+
+.icone-titre {
+  display: inline-block;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-inline-end: 0.6rem;
+  vertical-align: -0.2em;
+  color: var(--primaire);
+}
+
+.icone-titre svg,
+.avec-icone svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+h3 .icone-titre {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+/* Icône décorative devant un lien ou un intitulé court. */
+.avec-icone {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45em;
+}
+
+.avec-icone svg {
+  flex: none;
+  width: 1.2em;
+  height: 1.2em;
+  align-self: flex-start;
+  margin-top: 0.15em;
+  color: var(--primaire);
+}
+
+/* Pas de gras : la mise en évidence passe par un léger surlignage. */
+strong {
+  padding-inline: 0.2em;
+  border-radius: 0.2em;
+  background: var(--deco-2);
+  color: var(--texte);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
 }
 
 .chapo {
@@ -423,7 +469,6 @@ h3 {
   border-radius: 0.375rem;
   background: var(--primaire);
   color: var(--fond);
-  font-weight: 700;
   text-decoration: none;
 }
 
@@ -481,12 +526,21 @@ h3 {
   padding-left: 1.5rem;
 }
 
+.etapes h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.etapes h3 .icone-titre {
+  margin: 0;
+}
+
 .etapes > li {
   margin-bottom: 1rem;
 }
 
 .etapes > li::marker {
-  font-weight: 700;
   color: var(--primaire);
 }
 
@@ -497,7 +551,16 @@ dl.coordonnees {
 }
 
 dl.coordonnees dt {
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+dl.coordonnees dt svg {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--primaire);
 }
 
 dl.coordonnees dd {
@@ -523,7 +586,6 @@ dl.coordonnees dd {
   border-radius: 0.2em;
   background: var(--a-completer-fond);
   color: var(--a-completer-texte);
-  font-style: italic;
 }
 
 /* --- Pied de page -------------------------------------------------------- */
@@ -559,7 +621,6 @@ dl.coordonnees dd {
   background: var(--fond);
   color: var(--primaire);
   font: inherit;
-  font-weight: 700;
   cursor: pointer;
 }
 
@@ -596,7 +657,6 @@ dl.coordonnees dd {
   background: none;
   color: var(--texte);
   font: inherit;
-  font-weight: 600;
   cursor: pointer;
 }
 
@@ -709,7 +769,6 @@ dl.coordonnees dd {
   background: var(--fond);
   color: var(--primaire);
   font: inherit;
-  font-weight: 700;
   cursor: pointer;
 }
 
@@ -730,7 +789,6 @@ fieldset {
 
 legend {
   padding-inline: 0.25rem;
-  font-weight: 700;
 }
 
 .choix {
@@ -770,7 +828,6 @@ legend {
   background: none;
   color: var(--primaire);
   font: inherit;
-  font-weight: 600;
   cursor: pointer;
 }
 
@@ -783,7 +840,6 @@ legend {
   border-color: var(--bordure);
   background: var(--fond);
   color: var(--texte);
-  font-weight: 700;
   box-shadow: inset 0 4px 0 var(--primaire);
 }
 
@@ -816,7 +872,6 @@ legend {
   background: none;
   color: var(--texte);
   font: inherit;
-  font-weight: 700;
   text-align: start;
   cursor: pointer;
 }
@@ -852,7 +907,6 @@ legend {
 
 .champ label {
   display: block;
-  font-weight: 700;
 }
 
 .champ__aide {
@@ -883,7 +937,6 @@ legend {
 .champ__erreur {
   margin: 0.375rem 0 0;
   color: var(--erreur);
-  font-weight: 700;
 }
 
 /* Préfixe textuel : l'erreur n'est pas signalée par la couleur seule. */
@@ -920,7 +973,6 @@ legend {
 
 .recapitulatif-erreurs a {
   color: var(--erreur);
-  font-weight: 700;
 }
 
 /* --- Zone d'accueil (hero) ---------------------------------------------- */
@@ -944,16 +996,25 @@ legend {
   line-height: 1.15;
 }
 
+/* Surtitre : simple texte introduit par un trait décoratif (rien qui
+   ressemble à un bouton). */
 .hero__surtitre {
-  display: inline-block;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin: 0 0 0.75rem;
-  padding: 0.25rem 0.75rem;
-  border: 1px solid var(--bordure);
-  border-radius: 2rem;
-  background: var(--fond-alt);
-  color: var(--texte);
-  font-weight: 700;
-  font-size: 0.9375rem;
+  color: var(--primaire);
+  font-size: 1.125rem;
+  letter-spacing: 0.02em;
+}
+
+.hero__surtitre::before {
+  content: "";
+  flex: none;
+  width: 2.5rem;
+  height: 0.25rem;
+  border-radius: 0.25rem;
+  background: var(--accent);
 }
 
 .hero__illustration {
@@ -985,10 +1046,6 @@ legend {
   box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.06);
 }
 
-.carte a {
-  font-weight: 700;
-}
-
 /* --- Exemples de livrables ------------------------------------------------- */
 
 .telechargements {
@@ -1009,7 +1066,6 @@ legend {
   border: 1px solid var(--bordure);
   border-radius: 0.5rem;
   background: var(--fond-alt);
-  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
@@ -1072,7 +1128,6 @@ legend {
 }
 
 .liste-criteres dt {
-  font-weight: 700;
 }
 
 .liste-criteres dd {
@@ -1092,7 +1147,6 @@ legend {
   padding: 0 0.5rem;
   border: 2px solid currentColor;
   border-radius: 1rem;
-  font-weight: 700;
   font-size: 0.9375rem;
   white-space: nowrap;
 }
@@ -1127,7 +1181,6 @@ table {
 
 caption {
   margin-bottom: 0.5rem;
-  font-weight: 700;
   text-align: start;
 }
 
@@ -1194,4 +1247,12 @@ thead th {
   a[href^="http"]::after {
     content: " (" attr(href) ")";
   }
+}
+
+.liens-profil {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding: 0;
+  list-style: none;
 }

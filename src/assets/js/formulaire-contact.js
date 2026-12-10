@@ -6,10 +6,15 @@
 //   + aria-invalid), récapitulatif des erreurs avec liens vers les champs et
 //   focus sur ce récapitulatif ; si tout est valide, l'envoi se fait normalement.
 
-const MESSAGES = {
-  valueMissing: (libelle) => `Renseignez le champ « ${libelle} ».`,
-  typeMismatch: () => "Saisissez une adresse électronique valide, par exemple nom@domaine.fr.",
-};
+// RGAA 11.11 : chaque message indique l'erreur, puis le format attendu et un
+// exemple (attributs data-format et data-exemple portés par le champ).
+function formatEtExemple(champ) {
+  const { format, exemple } = champ.dataset;
+  const morceaux = [];
+  if (format) morceaux.push(`Format attendu : ${format}.`);
+  if (exemple) morceaux.push(`Exemple : ${exemple}.`);
+  return morceaux.length ? ` ${morceaux.join(" ")}` : "";
+}
 
 function libelleDe(champ) {
   const label = champ.labels?.[0];
@@ -17,9 +22,11 @@ function libelleDe(champ) {
 }
 
 function messageErreur(champ) {
-  if (champ.validity.valueMissing) return MESSAGES.valueMissing(libelleDe(champ));
-  if (champ.validity.typeMismatch) return MESSAGES.typeMismatch();
-  return champ.validationMessage;
+  let erreur = champ.validationMessage;
+  if (champ.validity.valueMissing) erreur = `Le champ « ${libelleDe(champ)} » est obligatoire et n'est pas renseigné.`;
+  else if (champ.validity.typeMismatch) erreur = `L'adresse électronique saisie n'est pas valide.`;
+  else if (champ.validity.tooLong) erreur = `Le champ « ${libelleDe(champ)} » est trop long.`;
+  return erreur + formatEtExemple(champ);
 }
 
 function afficherErreurChamp(champ, message) {

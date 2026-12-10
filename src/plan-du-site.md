@@ -11,6 +11,8 @@ permalink: /plan-du-site/
 - [Méthode d'audit](/methode/)
 - [Exemples de livrables](/exemples/)
   - [Grille d'audit RGAA](/exemples/grille-audit/)
+  - [Rapport d'audit](/exemples/rapport-audit/)
+  - [Déclaration d'accessibilité](/exemples/declaration-accessibilite/)
   - [Schéma pluriannuel](/exemples/schema-pluriannuel/)
 - [Contact](/contact/)
 - [Mentions légales](/mentions-legales/)

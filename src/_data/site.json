@@ -1,5 +1,5 @@
 {
-  "nom": "Vincent Desclos",
+  "nom": "Vincent de La Fonchais",
   "accroche": "Consultant en accessibilité numérique",
   "langue": "fr",
   "navigation": [
@@ -41,5 +41,19 @@
   "formulaireContact": {
     "_commentaire": "Formulaire traité par un service externe (Formward, données hébergées en Suède). Remplacer FORM_ID par l'identifiant du formulaire créé sur formward.eu, et déclarer l'adresse publique du site dans ses origines autorisées.",
     "action": "https://forms.formward.eu/f/FORM_ID"
-  }
+  },
+  "liens": {
+    "linkedin": "https://www.linkedin.com/in/vincent-de-la-fonchais/",
+    "cv": "https://github.com/vince357/mon-cv-et-linkedin/blob/master/CV%20-%20Vincent%20de%20la%20Fonchais.pdf",
+    "rgaa": "https://accessibilite.numerique.gouv.fr/",
+    "criteresRgaa": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/",
+    "declarationRgaa": "https://accessibilite.numerique.gouv.fr/obligations/declaration-accessibilite/",
+    "schemaRgaa": "https://accessibilite.numerique.gouv.fr/obligations/schema-pluriannuel/",
+    "wcag21": "https://www.w3.org/Translations/WCAG21-fr/",
+    "wcag22": "https://www.w3.org/TR/WCAG22/",
+    "apg": "https://www.w3.org/WAI/ARIA/apg/",
+    "loi2005": "https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000809647",
+    "eaa": "https://eur-lex.europa.eu/eli/dir/2019/882/oj?locale=fr"
+  },
+  "courrielEncode": "bW9jLmxpYW1nQDc1M2Vjbml2"
 }

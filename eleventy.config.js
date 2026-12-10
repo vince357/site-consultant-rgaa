@@ -1,6 +1,6 @@
 import { statSync } from "node:fs";
 import { HtmlBasePlugin } from "@11ty/eleventy";
-import { espacesInsecables, tableauxDefilants } from "./scripts/espaces-insecables.js";
+import { espacesInsecables, liensCriteres, tableauxDefilants } from "./scripts/espaces-insecables.js";
 
 export default function (eleventyConfig) {
   // Sur GitHub Pages sans domaine personnalisé, le site est servi dans un
@@ -14,7 +14,7 @@ export default function (eleventyConfig) {
 
   // Typographie française : espaces insécables avant « : ; ! ? » et dans « ».
   eleventyConfig.addTransform("espaces-insecables", function (contenu) {
-    return this.page.outputPath?.endsWith(".html") ? espacesInsecables(tableauxDefilants(contenu)) : contenu;
+    return this.page.outputPath?.endsWith(".html") ? espacesInsecables(liensCriteres(tableauxDefilants(contenu))) : contenu;
   });
 
   // Texte provisoire à remplacer : visible, repérable à l'œil et par recherche (« À compléter »).

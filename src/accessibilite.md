@@ -6,13 +6,13 @@ permalink: /accessibilite/
 
 # Déclaration d'accessibilité
 
-{{ site.nom }} s'engage à rendre son site internet accessible conformément à l'article 47 de la loi n° 2005-102 du 11 février 2005.
+{{ site.nom }} s'engage à rendre son site internet accessible conformément à l'[article 47 de la loi n° 2005-102 du 11 février 2005]({{ site.liens.loi2005 }}).
 
 Cette déclaration d'accessibilité s'applique au site {% todo "adresse du site" %}.
 
 ## État de conformité
 
-Le site {% todo "adresse du site" %} est **non conforme** avec le RGAA 4.1.2, faute d'audit réalisé à ce jour. {% todo "réaliser l'audit et remplacer par « totalement conforme » ou « partiellement conforme », puis mettre à jour la mention en pied de page" %}
+Le site {% todo "adresse du site" %} est **non conforme** avec le [RGAA 4.1.2]({{ site.liens.criteresRgaa }}), faute d'audit réalisé à ce jour. {% todo "réaliser l'audit et remplacer par « totalement conforme » ou « partiellement conforme », puis mettre à jour la mention en pied de page" %}
 
 ## Résultats des tests
 
@@ -48,6 +48,9 @@ Cette déclaration a été établie le {% todo "date" %}.
 - [Méthode d'audit](/methode/)
 - [Exemples de livrables](/exemples/)
 - [Grille d'audit RGAA (exemple)](/exemples/grille-audit/)
+- [Rapport d'audit (exemple)](/exemples/rapport-audit/)
+- [Déclaration d'accessibilité (exemple)](/exemples/declaration-accessibilite/)
+- [Schéma pluriannuel (exemple)](/exemples/schema-pluriannuel/)
 - [Contact](/contact/)
 - [Mentions légales](/mentions-legales/)
 - [Déclaration d'accessibilité](/accessibilite/)
@@ -55,7 +58,10 @@ Cette déclaration a été établie le {% todo "date" %}.
 
 ## Retour d'information et contact
 
-Si vous n'arrivez pas à accéder à un contenu ou à un service, vous pouvez me contacter pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme : {% todo "adresse électronique" %}.
+Si vous n'arrivez pas à accéder à un contenu ou à un service, vous pouvez me contacter pour être orienté vers une alternative accessible ou obtenir le contenu sous une autre forme :
+
+- par courriel : {% include "courriel.njk" %} ;
+- par le [formulaire de contact](/contact/).
 
 ## Voies de recours
 

@@ -136,7 +136,7 @@ await test("Onglets : flèches, Début/Fin, un seul arrêt de tabulation", grand
 await test("Accordéon : boutons dans les titres, aria-expanded, panneaux", grand, async (page) => {
   await page.goto(base + "/offre/");
   const boutons = page.locator(".accordeon h3 > button[aria-expanded]");
-  verifier((await boutons.count()) === 4, "4 boutons d'accordéon attendus");
+  verifier((await boutons.count()) === 5, "5 boutons d'accordéon attendus");
   verifier(!(await page.locator(".accordeon__panneau").first().isVisible()), "panneaux fermés au chargement");
   await boutons.first().focus();
   await page.keyboard.press("Enter");
@@ -159,7 +159,11 @@ await test("Formulaire de contact : erreurs liées aux champs, récapitulatif, f
   verifier((await attr(page, "#courriel", "aria-invalid")) === "true", "aria-invalid sur le champ courriel");
   const description = await page.locator("#courriel").evaluate((c) => c.getAttribute("aria-describedby"));
   verifier(description.includes("courriel-erreur"), "le message d'erreur doit être relié au champ");
-  verifier((await page.locator("#courriel-erreur").textContent()).includes("valide"), "message d'erreur explicite attendu");
+  const erreurCourriel = await page.locator("#courriel-erreur").textContent();
+  verifier(erreurCourriel.includes("valide"), "message d'erreur explicite attendu");
+  verifier(/Format attendu/.test(erreurCourriel) && /Exemple/.test(erreurCourriel), "le message doit donner le format attendu et un exemple (RGAA 11.11)");
+  const erreurNom = await page.locator("#nom-erreur").textContent();
+  verifier(/Format attendu/.test(erreurNom) && /Exemple/.test(erreurNom), "message du nom : format + exemple attendus");
   await axe(page, "erreurs affichées");
   await recap.locator("a").first().click();
   verifier((await focusSur(page)) === "nom", "le lien du récapitulatif doit placer le focus dans le champ");
@@ -231,7 +235,7 @@ await test("Modale à 320 px, texte très grand et espacement augmenté : pas de
   const largeur = await page.locator("#parametres-affichage").evaluate((d) => d.getBoundingClientRect().width);
   verifier(largeur === 320, `la modale doit occuper toute la largeur (${largeur} px)`);
   await page.keyboard.press("Escape");
-  for (const url of ["/", "/offre/", "/contact/", "/exemples/grille-audit/", "/exemples/schema-pluriannuel/"]) {
+  for (const url of ["/", "/offre/", "/methode/", "/contact/", "/exemples/", "/exemples/grille-audit/", "/exemples/rapport-audit/", "/exemples/declaration-accessibilite/", "/exemples/schema-pluriannuel/"]) {
     await page.goto(base + url);
     const d = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     verifier(d <= 0, `${url} : défilement horizontal de ${d} px`);
@@ -254,6 +258,36 @@ await test("Grille d'audit : accordéon des 13 thématiques, statuts en toutes l
   await axe(page, "grille dépliée");
   const lien = page.locator(".telechargements a");
   verifier(/XLSX, \d+\u00a0Ko/.test(await lien.innerText()), "le lien doit indiquer le format et le poids");
+});
+
+await test("Adresse électronique : absente du HTML, affichée à la demande et focalisée", grand, async (page) => {
+  const reponse = await page.goto(base + "/contact/");
+  const html = await reponse.text();
+  verifier(!/@gmail|mailto:/i.test(html), "l'adresse ne doit pas figurer en clair dans le HTML");
+  const bouton = page.locator(".coordonnees [data-courriel-bouton]");
+  verifier(await bouton.isVisible(), "le bouton d'affichage doit être visible avec JavaScript");
+  await bouton.focus();
+  await page.keyboard.press("Enter");
+  const lien = page.locator(".coordonnees [data-courriel] a[href^='mailto:']");
+  verifier((await lien.count()) === 1, "un lien mailto doit remplacer le bouton");
+  verifier(await lien.evaluate((a) => a === document.activeElement), "le focus doit aller sur le lien");
+  verifier(/^mailto:[^@\s]+@[^@\s]+\.[a-z]+$/.test(await lien.getAttribute("href")), "adresse décodée valide");
+  await axe(page, "adresse affichée");
+});
+
+await test("Adresse électronique sans JavaScript : renvoi vers le formulaire", { ...grand, javaScriptEnabled: false }, async (page) => {
+  await page.goto(base + "/mentions-legales/");
+  verifier(await page.locator("[data-courriel-repli] a[href$='/contact/']").isVisible(), "texte de repli avec lien vers le formulaire attendu");
+  verifier(!(await page.locator("[data-courriel-bouton]").isVisible()), "le bouton ne doit pas s'afficher sans JavaScript");
+});
+
+await test("Critères RGAA : liens vers la documentation officielle", grand, async (page) => {
+  await page.goto(base + "/exemples/grille-audit/");
+  const lien = page.locator("a[href='https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.1']").first();
+  verifier((await lien.count()) === 1 && /Critère 1\.1/.test(await lien.innerText()), "le critère 1.1 doit renvoyer à sa fiche officielle");
+  await page.goto(base + "/exemples/rapport-audit/");
+  verifier((await page.locator("a[href*='criteres-et-tests/#']").count()) >= 21, "chaque non-conformité du rapport doit renvoyer à sa fiche");
+  verifier((await page.locator("h2 a, h3 a, h4 a, button a").count()) === 0, "pas de lien dans les titres ni les boutons");
 });
 
 await navigateur.close();

@@ -14,6 +14,8 @@ parent: { url: "/exemples/", titre: "Exemples de livrables" }
   <li><a href="{{ fichier }}" download>{% include "icones/document.svg" %} Télécharger la grille complète (tableur XLSX, {{ fichier | tailleFichier }})</a></li>
 </ul>
 
+<p>Le tableur reprend la présentation habituelle des grilles d'audit : échantillon, tableau de bord des résultats, liste des critères, synthèse, non-conformités détaillées et une feuille par page (statut, modifications à apporter, commentaire). Chaque numéro de critère renvoie à sa fiche sur le <a href="{{ site.liens.criteresRgaa }}">site officiel du RGAA</a>.</p>
+
 <h2>Synthèse</h2>
 
 <dl class="coordonnees">
@@ -25,27 +27,30 @@ parent: { url: "/exemples/", titre: "Exemples de livrables" }
   <dd>{{ acme.dateAudit }}</dd>
   <dt>Environnement de test</dt>
   <dd>{{ acme.environnement }}</dd>
+  <dt>Auditeur</dt>
+  <dd>{{ acme.auditeur }}</dd>
 </dl>
 
 <ul class="chiffres">
-  <li><strong>{{ acme.taux }} %</strong> taux de conformité</li>
+  <li><strong>{{ acme.taux }} %</strong> taux de conformité global</li>
+  <li><strong>{{ acme.tauxMoyen }} %</strong> taux moyen (moyenne des pages)</li>
   <li><strong>{{ acme.comptes.C }}</strong> critères conformes</li>
   <li><strong>{{ acme.comptes.NC }}</strong> critères non conformes</li>
   <li><strong>{{ acme.comptes.NA }}</strong> critères non applicables</li>
 </ul>
 
-<p>Le taux de conformité est le rapport entre le nombre de critères conformes et le nombre de critères applicables (conformes et non conformes). Avec un taux compris entre 50 % et 100 %, le site est « partiellement conforme ».</p>
+<p>Le taux de conformité global est le rapport entre le nombre de critères conformes et le nombre de critères applicables (conformes et non conformes). Avec un taux compris entre 50 % et 100 %, le site est « partiellement conforme ».</p>
 
 <h2>Échantillon de pages</h2>
 
 <table>
-  <caption>Pages auditées ({{ acme.echantillon | length }})</caption>
+  <caption>Pages auditées ({{ acme.echantillon | length }}) et résultats par page</caption>
   <thead>
-    <tr><th scope="col">Identifiant</th><th scope="col">Page</th></tr>
+    <tr><th scope="col">Identifiant</th><th scope="col">Page</th><th scope="col">Conformes</th><th scope="col">Non conformes</th><th scope="col">Non applicables</th><th scope="col">Taux</th></tr>
   </thead>
   <tbody>
-    {%- for p in acme.echantillon %}
-    <tr><th scope="row">{{ p.id }}</th><td>{{ p.nom }}</td></tr>
+    {%- for p in acme.pagesNC %}
+    <tr><th scope="row">{{ p.id }}</th><td>{{ p.nom }}</td><td>{{ p.C }}</td><td>{{ p.NC }}</td><td>{{ p.NA }}</td><td>{{ p.taux }} %</td></tr>
     {%- endfor %}
   </tbody>
 </table>
@@ -61,7 +66,7 @@ parent: { url: "/exemples/", titre: "Exemples de livrables" }
   <ul class="liste-criteres">
     {%- for c in t.criteres %}
     <li>
-      <strong>Critère {{ c.numero }}</strong> : {{ c.critere }}
+      <strong>Critère {{ c.numero }}</strong> (niveau {{ c.niveau }}) : {{ c.critere }}
       <span class="statut statut--{{ c.statut | lower }}">{{ c.libelleStatut }}</span>
       {%- if c.statut == "NC" %}
       <dl>

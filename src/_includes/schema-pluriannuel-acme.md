@@ -1,6 +1,6 @@
 ## Politique d'accessibilité
 
-ACME s'engage à rendre ses services numériques accessibles à toutes et tous, conformément à l'article 47 de la loi n° 2005-102 du 11 février 2005. Ce schéma pluriannuel, établi pour trois ans (2027 à 2029), présente la politique de l'entreprise, les moyens qu'elle y consacre et les actions prévues chaque année.
+ACME s'engage à rendre ses services numériques accessibles à toutes et tous, conformément à l'[article 47 de la loi n° 2005-102 du 11 février 2005](https://www.legifrance.gouv.fr/loda/id/JORFTEXT000000809647) et au [Référentiel général d'amélioration de l'accessibilité (RGAA)](https://accessibilite.numerique.gouv.fr/). Ce schéma pluriannuel, établi pour trois ans (2027 à 2029), présente la politique de l'entreprise, les moyens qu'elle y consacre et les actions prévues chaque année.
 
 L'accessibilité est intégrée à la stratégie numérique d'ACME au même titre que la sécurité et la performance : aucun nouveau service n'est mis en ligne sans vérification de son accessibilité.
 
@@ -41,7 +41,7 @@ Un formulaire et une adresse dédiée permettent de signaler une difficulté d'a
 | --- | --- | --- | --- |
 | Boutique en ligne (acme.example) | Grand public | Partiellement conforme (68,7 %) | Contrôle en 2027 |
 | Espace client | Clients | Non évalué | 2027 |
-| Application mobile | Grand public | Non évalué | 2028 |
+| Extranet fournisseurs (application web) | Partenaires | Non évalué | 2028 |
 | Intranet | Salariés | Non évalué | 2029 |
 
 ## Plan d'action 2027
@@ -56,6 +56,6 @@ Un formulaire et une adresse dédiée permettent de signaler une difficulté d'a
 
 ## Plans d'action 2028 et 2029
 
-Les plans d'action 2028 et 2029 seront précisés en fin d'année précédente, à partir du bilan du plan en cours. Sont déjà prévus : l'audit de l'application mobile en 2028 et celui de l'intranet en 2029.
+Les plans d'action 2028 et 2029 seront précisés en fin d'année précédente, à partir du bilan du plan en cours. Sont déjà prévus : l'audit de l'extranet fournisseurs en 2028 et celui de l'intranet en 2029.
 
 *Document d'exemple : la société ACME, ses services et les chiffres de ce schéma sont fictifs.*
