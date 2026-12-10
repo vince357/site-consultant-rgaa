@@ -14,7 +14,7 @@ parent: { url: "/exemples/", titre: "Exemples de livrables" }
   <li><a href="{{ fichier }}" download>{% include "icones/document.svg" %} Télécharger la grille complète (tableur XLSX, {{ fichier | tailleFichier }})</a></li>
 </ul>
 
-<p>Le tableur reprend la présentation habituelle des grilles d'audit : échantillon, tableau de bord des résultats, liste des critères, synthèse, non-conformités détaillées et une feuille par page (statut, modifications à apporter, commentaire). Chaque numéro de critère renvoie à sa fiche sur le <a href="{{ site.liens.criteresRgaa }}">site officiel du RGAA</a>.</p>
+<p>Le tableur reprend la présentation habituelle des grilles d'audit : échantillon, tableau de bord des résultats, liste des critères, synthèse, non-conformités détaillées et une feuille par page (statut, personnes impactées, modifications à apporter, commentaire). Chaque numéro de critère renvoie à sa fiche sur le <a href="{{ site.liens.criteresRgaa }}">site officiel du RGAA</a>.</p>
 
 <h2>Synthèse</h2>
 
@@ -71,6 +71,7 @@ parent: { url: "/exemples/", titre: "Exemples de livrables" }
       {%- if c.statut == "NC" %}
       <dl>
         <dt>Pages</dt><dd>{{ c.pages }}</dd>
+        <dt>Personnes impactées</dt><dd>{{ c.impacts }}</dd>
         <dt>Constat</dt><dd>{{ c.constat }}</dd>
         <dt>Recommandation</dt><dd>{{ c.recommandation }}</dd>
         <dt>Priorité</dt><dd>{{ c.priorite }}</dd>

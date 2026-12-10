@@ -88,6 +88,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 1.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.1)
 - Pages concernées : P01, P04, P05
+- Personnes impactées : Personnes aveugles (lecteur d'écran), utilisateurs de commande vocale
 - Constat : Les boutons-icônes « Rechercher » et « Panier » (images SVG) n'ont pas d'alternative textuelle.
 - Recommandation : Ajouter un intitulé à chaque bouton-icône, par exemple avec aria-label="Rechercher", ou un texte masqué visuellement.
 
@@ -95,6 +96,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 3.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.2)
 - Pages concernées : P03, P04, P05
+- Personnes impactées : Personnes malvoyantes, daltoniennes, âgées ; tous en plein soleil sur téléphone
 - Constat : Les prix barrés et les mentions de livraison sont en gris #999999 sur blanc (contraste 2,8:1).
 - Recommandation : Utiliser une couleur offrant un contraste d'au moins 4,5:1, par exemple #595959.
 
@@ -102,6 +104,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 7.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.1)
 - Pages concernées : Toutes
+- Personnes impactées : Personnes aveugles (lecteur d'écran)
 - Constat : Le bouton du menu « Catégories » n'indique pas s'il est ouvert ou fermé.
 - Recommandation : Appliquer le motif « disclosure » : élément button avec aria-expanded et aria-controls.
 
@@ -109,6 +112,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 7.3](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.3)
 - Pages concernées : P01
+- Personnes impactées : Personnes naviguant au clavier (handicap moteur, aveugles), utilisateurs de commande vocale
 - Constat : Les flèches du carrousel de promotions ne sont pas atteignables au clavier (éléments div cliquables).
 - Recommandation : Utiliser des éléments button natifs, focalisables et activables au clavier.
 
@@ -116,6 +120,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 7.5](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.5)
 - Pages concernées : P04
+- Personnes impactées : Personnes aveugles (lecteur d'écran)
 - Constat : Le message « Produit ajouté au panier » n'est pas restitué par les lecteurs d'écran.
 - Recommandation : Placer le message dans une zone role="status" présente dès le chargement de la page.
 
@@ -123,6 +128,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 10.7](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.7)
 - Pages concernées : Toutes
+- Personnes impactées : Personnes naviguant au clavier (handicap moteur), personnes malvoyantes
 - Constat : La feuille de styles supprime l'indication de focus (outline: none) sur les liens et boutons.
 - Recommandation : Rétablir un indicateur de focus visible et suffisamment contrasté.
 
@@ -130,6 +136,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 11.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.1)
 - Pages concernées : Toutes
+- Personnes impactées : Personnes aveugles, utilisateurs de commande vocale, personnes avec troubles cognitifs
 - Constat : Le champ de recherche n'a pas d'étiquette : seul un texte indicatif (placeholder) est présent.
 - Recommandation : Associer une étiquette au champ (label visible ou, à défaut, aria-label).
 
@@ -137,6 +144,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 13.8](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.8)
 - Pages concernées : P01
+- Personnes impactées : Personnes avec troubles de l'attention, aveugles (lecteur d'écran perturbé), malvoyantes (zoom)
 - Constat : Le carrousel défile automatiquement sans possibilité de le mettre en pause.
 - Recommandation : Ajouter un bouton « Pause » ou arrêter le défilement automatique.
 
@@ -146,6 +154,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 1.3](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.3)
 - Pages concernées : Toutes
+- Personnes impactées : Personnes aveugles (lecteur d'écran)
 - Constat : Le logo a pour alternative « logo » au lieu du nom de la société.
 - Recommandation : Remplacer par une alternative pertinente : « ACME – Accueil ».
 
@@ -153,6 +162,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 3.3](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.3)
 - Pages concernées : P02, P06, P07
+- Personnes impactées : Personnes malvoyantes, daltoniennes, âgées
 - Constat : Les bordures des champs de formulaire (#CCCCCC sur blanc, 1,6:1) sont peu visibles.
 - Recommandation : Utiliser une bordure offrant un contraste d'au moins 3:1 avec le fond.
 
@@ -160,6 +170,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 6.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#6.1)
 - Pages concernées : P01, P03
+- Personnes impactées : Personnes aveugles (liste des liens), personnes avec troubles cognitifs
 - Constat : Plusieurs liens « En savoir plus » mènent à des destinations différentes, sans contexte.
 - Recommandation : Rendre chaque intitulé explicite, par exemple « En savoir plus sur la livraison gratuite ».
 
@@ -167,6 +178,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 8.6](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.6)
 - Pages concernées : P04
+- Personnes impactées : Personnes aveugles, personnes avec troubles cognitifs ou de l'attention
 - Constat : Toutes les fiches produits ont le même titre de page : « ACME – Produit ».
 - Recommandation : Inclure le nom du produit dans le titre : « Agrafeuse Pro 24 – ACME ».
 
@@ -174,6 +186,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 9.1](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#9.1)
 - Pages concernées : P04, P05
+- Personnes impactées : Personnes aveugles (navigation par titres), personnes avec troubles cognitifs
 - Constat : La page Panier n'a pas de titre de niveau 1 ; la fiche produit passe du niveau 1 au niveau 4.
 - Recommandation : Ajouter un titre h1 sur chaque page et respecter la hiérarchie des niveaux.
 
@@ -181,6 +194,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 10.11](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.11)
 - Pages concernées : P05
+- Personnes impactées : Personnes malvoyantes utilisant le zoom, utilisateurs de téléphone
 - Constat : À 320 px de large, le tableau du panier impose un défilement horizontal.
 - Recommandation : Réorganiser le panier en liste sur petit écran, sans perte d'information.
 
@@ -188,6 +202,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 11.10](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.10)
 - Pages concernées : P06, P07
+- Personnes impactées : Personnes aveugles, daltoniennes, personnes avec troubles cognitifs
 - Constat : Les champs obligatoires ne sont signalés que par un astérisque rouge, non expliqué.
 - Recommandation : Indiquer en début de formulaire la signification de l'astérisque, et ajouter l'attribut required.
 
@@ -195,6 +210,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 11.11](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.11)
 - Pages concernées : P06
+- Personnes impactées : Personnes avec troubles cognitifs, personnes aveugles, tous les utilisateurs
 - Constat : Les messages d'erreur ne précisent pas le format attendu (date de naissance, téléphone).
 - Recommandation : Donner un exemple de format attendu dans le message d'erreur.
 
@@ -202,6 +218,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 12.7](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.7)
 - Pages concernées : Toutes
+- Personnes impactées : Personnes naviguant au clavier (handicap moteur, aveugles)
 - Constat : Aucun lien d'évitement ne permet d'accéder directement au contenu principal.
 - Recommandation : Ajouter un lien « Aller au contenu » en début de page, visible au moins à la prise de focus.
 
@@ -211,6 +228,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 1.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.2)
 - Pages concernées : P01
+- Personnes impactées : Personnes aveugles (lecteur d'écran)
 - Constat : Les illustrations décoratives du bandeau d'accueil ont une alternative non vide (alt="bandeau").
 - Recommandation : Utiliser alt="" pour les images de décoration.
 
@@ -218,6 +236,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 8.2](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.2)
 - Pages concernées : P03, P04
+- Personnes impactées : Personnes utilisant une technologie d'assistance
 - Constat : Le code contient des attributs id en double et des listes mal imbriquées.
 - Recommandation : Corriger les erreurs de validation signalées par le validateur du W3C.
 
@@ -225,6 +244,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 10.12](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.12)
 - Pages concernées : P01, P04
+- Personnes impactées : Personnes dyslexiques, malvoyantes
 - Constat : Avec un espacement du texte augmenté, les libellés des boutons sont tronqués (hauteur fixe).
 - Recommandation : Supprimer les hauteurs fixes et utiliser des unités relatives.
 
@@ -232,6 +252,7 @@ Les non-conformités sont classées par priorité, selon leur impact sur les uti
 
 - Fiche officielle : [critère 11.13](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.13)
 - Pages concernées : P06
+- Personnes impactées : Personnes avec handicap moteur ou troubles cognitifs (saisie facilitée)
 - Constat : Les champs d'identité et d'adresse n'ont pas d'attribut autocomplete.
 - Recommandation : Ajouter les valeurs autocomplete appropriées (given-name, family-name, email, street-address…).
 

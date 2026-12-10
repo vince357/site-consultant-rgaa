@@ -90,6 +90,48 @@ NON_CONFORMES = {
              "Ajouter un bouton « Pause » ou arrêter le défilement automatique.", "Haute"),
 }
 
+# Personnes impactées par chaque non-conformité relevée.
+IMPACTS = {
+    "1.1": "Personnes aveugles (lecteur d'écran), utilisateurs de commande vocale",
+    "1.2": "Personnes aveugles (lecteur d'écran)",
+    "1.3": "Personnes aveugles (lecteur d'écran)",
+    "3.2": "Personnes malvoyantes, daltoniennes, âgées ; tous en plein soleil sur téléphone",
+    "3.3": "Personnes malvoyantes, daltoniennes, âgées",
+    "6.1": "Personnes aveugles (liste des liens), personnes avec troubles cognitifs",
+    "7.1": "Personnes aveugles (lecteur d'écran)",
+    "7.3": "Personnes naviguant au clavier (handicap moteur, aveugles), utilisateurs de commande vocale",
+    "7.5": "Personnes aveugles (lecteur d'écran)",
+    "8.2": "Personnes utilisant une technologie d'assistance",
+    "8.6": "Personnes aveugles, personnes avec troubles cognitifs ou de l'attention",
+    "9.1": "Personnes aveugles (navigation par titres), personnes avec troubles cognitifs",
+    "10.7": "Personnes naviguant au clavier (handicap moteur), personnes malvoyantes",
+    "10.11": "Personnes malvoyantes utilisant le zoom, utilisateurs de téléphone",
+    "10.12": "Personnes dyslexiques, malvoyantes",
+    "11.1": "Personnes aveugles, utilisateurs de commande vocale, personnes avec troubles cognitifs",
+    "11.10": "Personnes aveugles, daltoniennes, personnes avec troubles cognitifs",
+    "11.11": "Personnes avec troubles cognitifs, personnes aveugles, tous les utilisateurs",
+    "11.13": "Personnes avec handicap moteur ou troubles cognitifs (saisie facilitée)",
+    "12.7": "Personnes naviguant au clavier (handicap moteur, aveugles)",
+    "13.8": "Personnes avec troubles de l'attention, aveugles (lecteur d'écran perturbé), malvoyantes (zoom)",
+}
+
+# Profils principalement concernés par chaque thématique (feuille Critères).
+PROFILS_THEMATIQUE = {
+    "Images": "Personnes aveugles et malvoyantes",
+    "Cadres": "Personnes aveugles",
+    "Couleurs": "Personnes malvoyantes et daltoniennes",
+    "Multimédia": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
+    "Tableaux": "Personnes aveugles",
+    "Liens": "Personnes aveugles, avec troubles cognitifs",
+    "Scripts": "Personnes aveugles, naviguant au clavier (handicap moteur)",
+    "Éléments obligatoires": "Personnes aveugles, utilisant une technologie d'assistance",
+    "Structuration de l’information": "Personnes aveugles, avec troubles cognitifs",
+    "Présentation de l’information": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
+    "Formulaires": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
+    "Navigation": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
+    "Consultation": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
+}
+
 NON_APPLICABLES = {
     "1.4", "1.5", "1.6", "1.7", "1.9", "2.1", "2.2",
     "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "4.7", "4.8", "4.9", "4.10", "4.11", "4.12", "4.13",
@@ -131,10 +173,10 @@ def construire_donnees():
     for c in CRITERES["criteres"]:
         num = c["numero"]
         statut = "NC" if num in NON_CONFORMES else "NA" if num in NON_APPLICABLES else "C"
-        entree = {**c, "statut": statut, "libelleStatut": LIBELLES[statut], "url": URL_CRITERES + "#" + num}
+        entree = {**c, "profils": PROFILS_THEMATIQUE[c["thematique"]], "statut": statut, "libelleStatut": LIBELLES[statut], "url": URL_CRITERES + "#" + num}
         if statut == "NC":
             pages, constat, reco, priorite = NON_CONFORMES[num]
-            entree.update(pages=pages, constat=constat, recommandation=reco, priorite=priorite)
+            entree.update(pages=pages, constat=constat, recommandation=reco, priorite=priorite, impacts=IMPACTS[num])
         criteres.append(entree)
 
     comptes = {s: sum(1 for c in criteres if c["statut"] == s) for s in LIBELLES}
@@ -258,15 +300,16 @@ def ecrire_xlsx(donnees, chemin):
     crit = classeur.create_sheet("Criteres")
     crit["A1"] = "Critères du RGAA 4.1.2 – chaque numéro renvoie à la fiche officielle du critère"
     crit["A1"].font = police(13, VERT)
-    entetes(crit, 3, ["Thématique", "Critère", "Niveau WCAG", "Intitulé du critère"])
+    entetes(crit, 3, ["Thématique", "Critère", "Niveau WCAG", "Intitulé du critère", "Personnes principalement concernées"])
     for i, c in enumerate(criteres, start=premiere):
         cellule(crit, i, 1, c["thematique"])
         cellule(crit, i, 2, c["numero"], CENTRE, lien=c["url"])
         cellule(crit, i, 3, c["niveau"], CENTRE)
         cellule(crit, i, 4, c["critere"])
-    largeurs(crit, (22, 9, 9, 90))
+        cellule(crit, i, 5, c["profils"])
+    largeurs(crit, (22, 9, 9, 80, 40))
     crit.freeze_panes = "A4"
-    crit.auto_filter.ref = f"A3:D{derniere}"
+    crit.auto_filter.ref = f"A3:E{derniere}"
 
     # Feuilles de page --------------------------------------------------------
     validation_statut = 'Statuts : C (conforme), NC (non conforme), NA (non applicable), NT (non testé)'
@@ -279,10 +322,10 @@ def ecrire_xlsx(donnees, chemin):
             f[ref].fill = ENTETE
         f["B1"].font = police(12)
         f["B2"].font = police(11)
-        f.merge_cells("B1:H1")
-        f.merge_cells("B2:H2")
+        f.merge_cells("B1:I1")
+        f.merge_cells("B2:I2")
         entetes(f, 3, ["Thématique", "Critère", "Niveau WCAG", "Intitulé du critère", "Statut",
-                       "Dérogation", "Modifications à apporter", "Commentaire"])
+                       "Dérogation", "Personnes impactées", "Modifications à apporter", "Commentaire"])
         for i, c in enumerate(criteres, start=premiere):
             statut = statut_page(c["numero"], p["id"])
             modif = c.get("recommandation", "") if statut == "NC" else ""
@@ -293,16 +336,17 @@ def ecrire_xlsx(donnees, chemin):
             cellule(f, i, 4, c["critere"])
             cellule(f, i, 5, statut, CENTRE)
             cellule(f, i, 6, "", CENTRE)
-            cellule(f, i, 7, modif)
-            cellule(f, i, 8, commentaire)
+            cellule(f, i, 7, c.get("impacts", "") if statut == "NC" else "")
+            cellule(f, i, 8, modif)
+            cellule(f, i, 9, commentaire)
         dv = DataValidation(type="list", formula1='"C,NC,NA,NT"', allow_blank=True,
                             promptTitle="Statut", prompt=validation_statut, showInputMessage=True)
         dv.add(f"E{premiere}:E{derniere}")
         f.add_data_validation(dv)
         couleurs_statuts(f, f"E{premiere}:E{derniere}")
-        largeurs(f, (20, 9, 9, 60, 9, 11, 50, 50))
+        largeurs(f, (20, 9, 9, 60, 9, 11, 34, 50, 50))
         f.freeze_panes = "E4"
-        f.auto_filter.ref = f"A3:H{derniere}"
+        f.auto_filter.ref = f"A3:I{derniere}"
 
     # Synthèse ------------------------------------------------------------------
     syn = classeur.create_sheet("Synthese", 2)
@@ -366,15 +410,16 @@ def ecrire_xlsx(donnees, chemin):
     ncf = classeur.create_sheet("NonConformites", 3)
     ncf["A1"] = "Non-conformités : constats et recommandations"
     ncf["A1"].font = police(13, VERT)
-    entetes(ncf, 3, ["Critère", "Intitulé du critère", "Pages", "Constat", "Recommandation", "Priorité"])
+    entetes(ncf, 3, ["Critère", "Intitulé du critère", "Pages", "Personnes impactées", "Constat", "Recommandation", "Priorité"])
     for i, c in enumerate(donnees["nonConformes"], start=4):
         cellule(ncf, i, 1, c["numero"], CENTRE, lien=c["url"])
         cellule(ncf, i, 2, c["critere"])
         cellule(ncf, i, 3, c["pages"])
-        cellule(ncf, i, 4, c["constat"])
-        cellule(ncf, i, 5, c["recommandation"])
-        cellule(ncf, i, 6, c["priorite"], CENTRE)
-    largeurs(ncf, (9, 45, 16, 50, 50, 10))
+        cellule(ncf, i, 4, c["impacts"])
+        cellule(ncf, i, 5, c["constat"])
+        cellule(ncf, i, 6, c["recommandation"])
+        cellule(ncf, i, 7, c["priorite"], CENTRE)
+    largeurs(ncf, (9, 40, 14, 32, 48, 48, 10))
     ncf.freeze_panes = "B4"
 
     for f in classeur.worksheets:
@@ -456,6 +501,7 @@ def rapport_md(d):
             l += [f"#### Critère {c['numero']} : {c['critere']}", "",
                   f"- Fiche officielle : {lien_critere(c)}",
                   f"- Pages concernées : {c['pages']}",
+                  f"- Personnes impactées : {c['impacts']}",
                   f"- Constat : {c['constat']}",
                   f"- Recommandation : {c['recommandation']}", ""]
     l += ["## Suite à donner", "",

@@ -157,45 +157,52 @@
      "thematique": "Images",
      "critere": "Chaque image porteuse d’information a-t-elle une alternative textuelle ?",
      "niveau": "A",
+     "profils": "Personnes aveugles et malvoyantes",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.1",
      "pages": "P01, P04, P05",
      "constat": "Les boutons-icônes « Rechercher » et « Panier » (images SVG) n'ont pas d'alternative textuelle.",
      "recommandation": "Ajouter un intitulé à chaque bouton-icône, par exemple avec aria-label=\"Rechercher\", ou un texte masqué visuellement.",
-     "priorite": "Haute"
+     "priorite": "Haute",
+     "impacts": "Personnes aveugles (lecteur d'écran), utilisateurs de commande vocale"
     },
     {
      "numero": "1.2",
      "thematique": "Images",
      "critere": "Chaque image de décoration est-elle correctement ignorée par les technologies d’assistance ?",
      "niveau": "A",
+     "profils": "Personnes aveugles et malvoyantes",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.2",
      "pages": "P01",
      "constat": "Les illustrations décoratives du bandeau d'accueil ont une alternative non vide (alt=\"bandeau\").",
      "recommandation": "Utiliser alt=\"\" pour les images de décoration.",
-     "priorite": "Basse"
+     "priorite": "Basse",
+     "impacts": "Personnes aveugles (lecteur d'écran)"
     },
     {
      "numero": "1.3",
      "thematique": "Images",
      "critere": "Pour chaque image porteuse d’information ayant une alternative textuelle, cette alternative est-elle pertinente (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes aveugles et malvoyantes",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.3",
      "pages": "Toutes",
      "constat": "Le logo a pour alternative « logo » au lieu du nom de la société.",
      "recommandation": "Remplacer par une alternative pertinente : « ACME – Accueil ».",
-     "priorite": "Moyenne"
+     "priorite": "Moyenne",
+     "impacts": "Personnes aveugles (lecteur d'écran)"
     },
     {
      "numero": "1.4",
      "thematique": "Images",
      "critere": "Pour chaque image utilisée comme CAPTCHA ou comme image-test, ayant une alternative textuelle, cette alternative permet-elle d’identifier la nature et la fonction de l’image ?",
      "niveau": "A",
+     "profils": "Personnes aveugles et malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.4"
@@ -205,6 +212,7 @@
      "thematique": "Images",
      "critere": "Pour chaque image utilisée comme CAPTCHA, une solution d’accès alternatif au contenu ou à la fonction du CAPTCHA est-elle présente ?",
      "niveau": "A",
+     "profils": "Personnes aveugles et malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.5"
@@ -214,6 +222,7 @@
      "thematique": "Images",
      "critere": "Chaque image porteuse d’information a-t-elle, si nécessaire, une description détaillée ?",
      "niveau": "A",
+     "profils": "Personnes aveugles et malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.6"
@@ -223,6 +232,7 @@
      "thematique": "Images",
      "critere": "Pour chaque image porteuse d’information ayant une description détaillée, cette description est-elle pertinente ?",
      "niveau": "A",
+     "profils": "Personnes aveugles et malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.7"
@@ -232,6 +242,7 @@
      "thematique": "Images",
      "critere": "Chaque image texte porteuse d’information, en l’absence d’un mécanisme de remplacement, doit si possible être remplacée par du texte stylé. Cette règle est-elle respectée (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles et malvoyantes",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.8"
@@ -241,6 +252,7 @@
      "thematique": "Images",
      "critere": "Chaque légende d’image est-elle, si nécessaire, correctement reliée à l’image correspondante ?",
      "niveau": "A",
+     "profils": "Personnes aveugles et malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.9"
@@ -257,6 +269,7 @@
      "thematique": "Cadres",
      "critere": "Chaque cadre a-t-il un titre de cadre ?",
      "niveau": "A",
+     "profils": "Personnes aveugles",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#2.1"
@@ -266,6 +279,7 @@
      "thematique": "Cadres",
      "critere": "Pour chaque cadre ayant un titre de cadre, ce titre de cadre est-il pertinent ?",
      "niveau": "A",
+     "profils": "Personnes aveugles",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#2.2"
@@ -282,6 +296,7 @@
      "thematique": "Couleurs",
      "critere": "Dans chaque page web, l’information ne doit pas être donnée uniquement par la couleur. Cette règle est-elle respectée ?",
      "niveau": "A",
+     "profils": "Personnes malvoyantes et daltoniennes",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.1"
@@ -291,26 +306,30 @@
      "thematique": "Couleurs",
      "critere": "Dans chaque page web, le contraste entre la couleur du texte et la couleur de son arrière-plan est-il suffisamment élevé (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes malvoyantes et daltoniennes",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.2",
      "pages": "P03, P04, P05",
      "constat": "Les prix barrés et les mentions de livraison sont en gris #999999 sur blanc (contraste 2,8:1).",
      "recommandation": "Utiliser une couleur offrant un contraste d'au moins 4,5:1, par exemple #595959.",
-     "priorite": "Haute"
+     "priorite": "Haute",
+     "impacts": "Personnes malvoyantes, daltoniennes, âgées ; tous en plein soleil sur téléphone"
     },
     {
      "numero": "3.3",
      "thematique": "Couleurs",
      "critere": "Dans chaque page web, les couleurs utilisées dans les composants d’interface ou les éléments graphiques porteurs d’informations sont-elles suffisamment contrastées (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes malvoyantes et daltoniennes",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.3",
      "pages": "P02, P06, P07",
      "constat": "Les bordures des champs de formulaire (#CCCCCC sur blanc, 1,6:1) sont peu visibles.",
      "recommandation": "Utiliser une bordure offrant un contraste d'au moins 3:1 avec le fond.",
-     "priorite": "Moyenne"
+     "priorite": "Moyenne",
+     "impacts": "Personnes malvoyantes, daltoniennes, âgées"
     }
    ],
    "nonConformes": 2
@@ -324,6 +343,7 @@
      "thematique": "Multimédia",
      "critere": "Chaque média temporel pré-enregistré a-t-il, si nécessaire, une transcription textuelle ou une audiodescription (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.1"
@@ -333,6 +353,7 @@
      "thematique": "Multimédia",
      "critere": "Pour chaque média temporel pré-enregistré ayant une transcription textuelle ou une audiodescription synchronisée, celles-ci sont-elles pertinentes (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.2"
@@ -342,6 +363,7 @@
      "thematique": "Multimédia",
      "critere": "Chaque média temporel synchronisé pré-enregistré a-t-il, si nécessaire, des sous-titres synchronisés (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.3"
@@ -351,6 +373,7 @@
      "thematique": "Multimédia",
      "critere": "Pour chaque média temporel synchronisé pré-enregistré ayant des sous-titres synchronisés, ces sous-titres sont-ils pertinents ?",
      "niveau": "A",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.4"
@@ -360,6 +383,7 @@
      "thematique": "Multimédia",
      "critere": "Chaque média temporel pré-enregistré a-t-il, si nécessaire, une audiodescription synchronisée (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.5"
@@ -369,6 +393,7 @@
      "thematique": "Multimédia",
      "critere": "Pour chaque média temporel pré-enregistré ayant une audiodescription synchronisée, celle-ci est-elle pertinente ?",
      "niveau": "AA",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.6"
@@ -378,6 +403,7 @@
      "thematique": "Multimédia",
      "critere": "Chaque média temporel est-il clairement identifiable (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.7"
@@ -387,6 +413,7 @@
      "thematique": "Multimédia",
      "critere": "Chaque média non temporel a-t-il, si nécessaire, une alternative (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.8"
@@ -396,6 +423,7 @@
      "thematique": "Multimédia",
      "critere": "Pour chaque média non temporel ayant une alternative, cette alternative est-elle pertinente ?",
      "niveau": "A",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.9"
@@ -405,6 +433,7 @@
      "thematique": "Multimédia",
      "critere": "Chaque son déclenché automatiquement est-il contrôlable par l’utilisateur ?",
      "niveau": "A",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.10"
@@ -414,6 +443,7 @@
      "thematique": "Multimédia",
      "critere": "La consultation de chaque média temporel est-elle, si nécessaire, contrôlable par le clavier et tout dispositif de pointage ?",
      "niveau": "A",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.11"
@@ -423,6 +453,7 @@
      "thematique": "Multimédia",
      "critere": "La consultation de chaque média non temporel est-elle contrôlable par le clavier et tout dispositif de pointage ?",
      "niveau": "A",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.12"
@@ -432,6 +463,7 @@
      "thematique": "Multimédia",
      "critere": "Chaque média temporel et non temporel est-il compatible avec les technologies d’assistance (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes sourdes et malentendantes, aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#4.13"
@@ -448,6 +480,7 @@
      "thematique": "Tableaux",
      "critere": "Chaque tableau de données complexe a-t-il un résumé ?",
      "niveau": "A",
+     "profils": "Personnes aveugles",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#5.1"
@@ -457,6 +490,7 @@
      "thematique": "Tableaux",
      "critere": "Pour chaque tableau de données complexe ayant un résumé, celui-ci est-il pertinent ?",
      "niveau": "A",
+     "profils": "Personnes aveugles",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#5.2"
@@ -466,6 +500,7 @@
      "thematique": "Tableaux",
      "critere": "Pour chaque tableau de mise en forme, le contenu linéarisé reste-t-il compréhensible ?",
      "niveau": "A",
+     "profils": "Personnes aveugles",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#5.3"
@@ -475,6 +510,7 @@
      "thematique": "Tableaux",
      "critere": "Pour chaque tableau de données ayant un titre, le titre est-il correctement associé au tableau de données ?",
      "niveau": "A",
+     "profils": "Personnes aveugles",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#5.4"
@@ -484,6 +520,7 @@
      "thematique": "Tableaux",
      "critere": "Pour chaque tableau de données ayant un titre, celui-ci est-il pertinent ?",
      "niveau": "A",
+     "profils": "Personnes aveugles",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#5.5"
@@ -493,6 +530,7 @@
      "thematique": "Tableaux",
      "critere": "Pour chaque tableau de données, chaque en-tête de colonne et chaque en-tête de ligne sont-ils correctement déclarés ?",
      "niveau": "A",
+     "profils": "Personnes aveugles",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#5.6"
@@ -502,6 +540,7 @@
      "thematique": "Tableaux",
      "critere": "Pour chaque tableau de données, la technique appropriée permettant d’associer chaque cellule avec ses en-têtes est-elle utilisée (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes aveugles",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#5.7"
@@ -511,6 +550,7 @@
      "thematique": "Tableaux",
      "critere": "Chaque tableau de mise en forme ne doit pas utiliser d’éléments propres aux tableaux de données. Cette règle est-elle respectée ?",
      "niveau": "A",
+     "profils": "Personnes aveugles",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#5.8"
@@ -527,19 +567,22 @@
      "thematique": "Liens",
      "critere": "Chaque lien est-il explicite (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#6.1",
      "pages": "P01, P03",
      "constat": "Plusieurs liens « En savoir plus » mènent à des destinations différentes, sans contexte.",
      "recommandation": "Rendre chaque intitulé explicite, par exemple « En savoir plus sur la livraison gratuite ».",
-     "priorite": "Moyenne"
+     "priorite": "Moyenne",
+     "impacts": "Personnes aveugles (liste des liens), personnes avec troubles cognitifs"
     },
     {
      "numero": "6.2",
      "thematique": "Liens",
      "critere": "Dans chaque page web, chaque lien a-t-il un intitulé ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#6.2"
@@ -556,19 +599,22 @@
      "thematique": "Scripts",
      "critere": "Chaque script est-il, si nécessaire, compatible avec les technologies d’assistance ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, naviguant au clavier (handicap moteur)",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.1",
      "pages": "Toutes",
      "constat": "Le bouton du menu « Catégories » n'indique pas s'il est ouvert ou fermé.",
      "recommandation": "Appliquer le motif « disclosure » : élément button avec aria-expanded et aria-controls.",
-     "priorite": "Haute"
+     "priorite": "Haute",
+     "impacts": "Personnes aveugles (lecteur d'écran)"
     },
     {
      "numero": "7.2",
      "thematique": "Scripts",
      "critere": "Pour chaque script ayant une alternative, cette alternative est-elle pertinente ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, naviguant au clavier (handicap moteur)",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.2"
@@ -578,19 +624,22 @@
      "thematique": "Scripts",
      "critere": "Chaque script est-il contrôlable par le clavier et par tout dispositif de pointage (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, naviguant au clavier (handicap moteur)",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.3",
      "pages": "P01",
      "constat": "Les flèches du carrousel de promotions ne sont pas atteignables au clavier (éléments div cliquables).",
      "recommandation": "Utiliser des éléments button natifs, focalisables et activables au clavier.",
-     "priorite": "Haute"
+     "priorite": "Haute",
+     "impacts": "Personnes naviguant au clavier (handicap moteur, aveugles), utilisateurs de commande vocale"
     },
     {
      "numero": "7.4",
      "thematique": "Scripts",
      "critere": "Pour chaque script qui initie un changement de contexte, l’utilisateur est-il averti ou en a-t-il le contrôle ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, naviguant au clavier (handicap moteur)",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.4"
@@ -600,13 +649,15 @@
      "thematique": "Scripts",
      "critere": "Dans chaque page web, les messages de statut sont-ils correctement restitués par les technologies d’assistance ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, naviguant au clavier (handicap moteur)",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.5",
      "pages": "P04",
      "constat": "Le message « Produit ajouté au panier » n'est pas restitué par les lecteurs d'écran.",
      "recommandation": "Placer le message dans une zone role=\"status\" présente dès le chargement de la page.",
-     "priorite": "Haute"
+     "priorite": "Haute",
+     "impacts": "Personnes aveugles (lecteur d'écran)"
     }
    ],
    "nonConformes": 3
@@ -620,6 +671,7 @@
      "thematique": "Éléments obligatoires",
      "critere": "Chaque page web est-elle définie par un type de document ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, utilisant une technologie d'assistance",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.1"
@@ -629,19 +681,22 @@
      "thematique": "Éléments obligatoires",
      "critere": "Pour chaque page web, le code source généré est-il valide selon le type de document spécifié ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, utilisant une technologie d'assistance",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.2",
      "pages": "P03, P04",
      "constat": "Le code contient des attributs id en double et des listes mal imbriquées.",
      "recommandation": "Corriger les erreurs de validation signalées par le validateur du W3C.",
-     "priorite": "Basse"
+     "priorite": "Basse",
+     "impacts": "Personnes utilisant une technologie d'assistance"
     },
     {
      "numero": "8.3",
      "thematique": "Éléments obligatoires",
      "critere": "Dans chaque page web, la langue par défaut est-elle présente ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, utilisant une technologie d'assistance",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.3"
@@ -651,6 +706,7 @@
      "thematique": "Éléments obligatoires",
      "critere": "Pour chaque page web ayant une langue par défaut, le code de langue est-il pertinent ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, utilisant une technologie d'assistance",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.4"
@@ -660,6 +716,7 @@
      "thematique": "Éléments obligatoires",
      "critere": "Chaque page web a-t-elle un titre de page ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, utilisant une technologie d'assistance",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.5"
@@ -669,19 +726,22 @@
      "thematique": "Éléments obligatoires",
      "critere": "Pour chaque page web ayant un titre de page, ce titre est-il pertinent ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, utilisant une technologie d'assistance",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.6",
      "pages": "P04",
      "constat": "Toutes les fiches produits ont le même titre de page : « ACME – Produit ».",
      "recommandation": "Inclure le nom du produit dans le titre : « Agrafeuse Pro 24 – ACME ».",
-     "priorite": "Moyenne"
+     "priorite": "Moyenne",
+     "impacts": "Personnes aveugles, personnes avec troubles cognitifs ou de l'attention"
     },
     {
      "numero": "8.7",
      "thematique": "Éléments obligatoires",
      "critere": "Dans chaque page web, chaque changement de langue est-il indiqué dans le code source (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, utilisant une technologie d'assistance",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.7"
@@ -691,6 +751,7 @@
      "thematique": "Éléments obligatoires",
      "critere": "Dans chaque page web, le code de langue de chaque changement de langue est-il valide et pertinent ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, utilisant une technologie d'assistance",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.8"
@@ -700,6 +761,7 @@
      "thematique": "Éléments obligatoires",
      "critere": "Dans chaque page web, les balises ne doivent pas être utilisées uniquement à des fins de présentation. Cette règle est-elle respectée ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, utilisant une technologie d'assistance",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.9"
@@ -709,6 +771,7 @@
      "thematique": "Éléments obligatoires",
      "critere": "Dans chaque page web, les changements du sens de lecture sont-ils signalés ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, utilisant une technologie d'assistance",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.10"
@@ -725,19 +788,22 @@
      "thematique": "Structuration de l’information",
      "critere": "Dans chaque page web, l’information est-elle structurée par l’utilisation appropriée de titres ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, avec troubles cognitifs",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#9.1",
      "pages": "P04, P05",
      "constat": "La page Panier n'a pas de titre de niveau 1 ; la fiche produit passe du niveau 1 au niveau 4.",
      "recommandation": "Ajouter un titre h1 sur chaque page et respecter la hiérarchie des niveaux.",
-     "priorite": "Moyenne"
+     "priorite": "Moyenne",
+     "impacts": "Personnes aveugles (navigation par titres), personnes avec troubles cognitifs"
     },
     {
      "numero": "9.2",
      "thematique": "Structuration de l’information",
      "critere": "Dans chaque page web, la structure du document est-elle cohérente (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#9.2"
@@ -747,6 +813,7 @@
      "thematique": "Structuration de l’information",
      "critere": "Dans chaque page web, chaque liste est-elle correctement structurée ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#9.3"
@@ -756,6 +823,7 @@
      "thematique": "Structuration de l’information",
      "critere": "Dans chaque page web, chaque citation est-elle correctement indiquée ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#9.4"
@@ -772,6 +840,7 @@
      "thematique": "Présentation de l’information",
      "critere": "Dans le site web, des feuilles de styles sont-elles utilisées pour contrôler la présentation de l’information ?",
      "niveau": "A",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.1"
@@ -781,6 +850,7 @@
      "thematique": "Présentation de l’information",
      "critere": "Dans chaque page web, le contenu visible porteur d’information reste-t-il présent lorsque les feuilles de styles sont désactivées ?",
      "niveau": "A",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.2"
@@ -790,6 +860,7 @@
      "thematique": "Présentation de l’information",
      "critere": "Dans chaque page web, l’information reste-t-elle compréhensible lorsque les feuilles de styles sont désactivées ?",
      "niveau": "A",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.3"
@@ -799,6 +870,7 @@
      "thematique": "Présentation de l’information",
      "critere": "Dans chaque page web, le texte reste-t-il lisible lorsque la taille des caractères est augmentée jusqu’à 200 %, au moins (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.4"
@@ -808,6 +880,7 @@
      "thematique": "Présentation de l’information",
      "critere": "Dans chaque page web, les déclarations CSS de couleurs de fond d’élément et de police sont-elles correctement utilisées ?",
      "niveau": "AA",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.5"
@@ -817,6 +890,7 @@
      "thematique": "Présentation de l’information",
      "critere": "Dans chaque page web, chaque lien dont la nature n’est pas évidente est-il visible par rapport au texte environnant ?",
      "niveau": "A",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.6"
@@ -826,19 +900,22 @@
      "thematique": "Présentation de l’information",
      "critere": "Dans chaque page web, pour chaque élément recevant le focus, la prise de focus est-elle visible ?",
      "niveau": "AA",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.7",
      "pages": "Toutes",
      "constat": "La feuille de styles supprime l'indication de focus (outline: none) sur les liens et boutons.",
      "recommandation": "Rétablir un indicateur de focus visible et suffisamment contrasté.",
-     "priorite": "Haute"
+     "priorite": "Haute",
+     "impacts": "Personnes naviguant au clavier (handicap moteur), personnes malvoyantes"
     },
     {
      "numero": "10.8",
      "thematique": "Présentation de l’information",
      "critere": "Pour chaque page web, les contenus cachés ont-ils vocation à être ignorés par les technologies d’assistance ?",
      "niveau": "A",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.8"
@@ -848,6 +925,7 @@
      "thematique": "Présentation de l’information",
      "critere": "Dans chaque page web, l’information ne doit pas être donnée uniquement par la forme, taille ou position. Cette règle est-elle respectée ?",
      "niveau": "A",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.9"
@@ -857,6 +935,7 @@
      "thematique": "Présentation de l’information",
      "critere": "Dans chaque page web, l’information ne doit pas être donnée par la forme, taille ou position uniquement. Cette règle est-elle implémentée de façon pertinente ?",
      "niveau": "A",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.10"
@@ -866,32 +945,37 @@
      "thematique": "Présentation de l’information",
      "critere": "Pour chaque page web, les contenus peuvent-ils être présentés sans perte d’information ou de fonctionnalité et sans avoir recours soit à un défilement vertical pour une fenêtre ayant une hauteur de 256 px, soit à un défilement horizontal pour une fenêtre ayant une largeur de 320 px (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.11",
      "pages": "P05",
      "constat": "À 320 px de large, le tableau du panier impose un défilement horizontal.",
      "recommandation": "Réorganiser le panier en liste sur petit écran, sans perte d'information.",
-     "priorite": "Moyenne"
+     "priorite": "Moyenne",
+     "impacts": "Personnes malvoyantes utilisant le zoom, utilisateurs de téléphone"
     },
     {
      "numero": "10.12",
      "thematique": "Présentation de l’information",
      "critere": "Dans chaque page web, les propriétés d’espacement du texte peuvent-elles être redéfinies par l’utilisateur sans perte de contenu ou de fonctionnalité (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.12",
      "pages": "P01, P04",
      "constat": "Avec un espacement du texte augmenté, les libellés des boutons sont tronqués (hauteur fixe).",
      "recommandation": "Supprimer les hauteurs fixes et utiliser des unités relatives.",
-     "priorite": "Basse"
+     "priorite": "Basse",
+     "impacts": "Personnes dyslexiques, malvoyantes"
     },
     {
      "numero": "10.13",
      "thematique": "Présentation de l’information",
      "critere": "Dans chaque page web, les contenus additionnels apparaissant à la prise de focus ou au survol d’un composant d’interface sont-ils contrôlables par l’utilisateur (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.13"
@@ -901,6 +985,7 @@
      "thematique": "Présentation de l’information",
      "critere": "Dans chaque page web, les contenus additionnels apparaissant via les styles CSS uniquement peuvent-ils être rendus visibles au clavier et par tout dispositif de pointage ?",
      "niveau": "A",
+     "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.14"
@@ -917,19 +1002,22 @@
      "thematique": "Formulaires",
      "critere": "Chaque champ de formulaire a-t-il une étiquette ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.1",
      "pages": "Toutes",
      "constat": "Le champ de recherche n'a pas d'étiquette : seul un texte indicatif (placeholder) est présent.",
      "recommandation": "Associer une étiquette au champ (label visible ou, à défaut, aria-label).",
-     "priorite": "Haute"
+     "priorite": "Haute",
+     "impacts": "Personnes aveugles, utilisateurs de commande vocale, personnes avec troubles cognitifs"
     },
     {
      "numero": "11.2",
      "thematique": "Formulaires",
      "critere": "Chaque étiquette associée à un champ de formulaire est-elle pertinente (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.2"
@@ -939,6 +1027,7 @@
      "thematique": "Formulaires",
      "critere": "Dans chaque formulaire, chaque étiquette associée à un champ de formulaire ayant la même fonction et répétée plusieurs fois dans une même page ou dans un ensemble de pages est-elle cohérente ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.3"
@@ -948,6 +1037,7 @@
      "thematique": "Formulaires",
      "critere": "Dans chaque formulaire, chaque étiquette de champ et son champ associé sont-ils accolés (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.4"
@@ -957,6 +1047,7 @@
      "thematique": "Formulaires",
      "critere": "Dans chaque formulaire, les champs de même nature sont-ils regroupés, si nécessaire ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.5"
@@ -966,6 +1057,7 @@
      "thematique": "Formulaires",
      "critere": "Dans chaque formulaire, chaque regroupement de champs de même nature a-t-il une légende ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.6"
@@ -975,6 +1067,7 @@
      "thematique": "Formulaires",
      "critere": "Dans chaque formulaire, chaque légende associée à un regroupement de champs de même nature est-elle pertinente ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.7"
@@ -984,6 +1077,7 @@
      "thematique": "Formulaires",
      "critere": "Dans chaque formulaire, les items de même nature d’une liste de choix sont-ils regroupés de manière pertinente ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.8"
@@ -993,6 +1087,7 @@
      "thematique": "Formulaires",
      "critere": "Dans chaque formulaire, l’intitulé de chaque bouton est-il pertinent (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.9"
@@ -1002,32 +1097,37 @@
      "thematique": "Formulaires",
      "critere": "Dans chaque formulaire, le contrôle de saisie est-il utilisé de manière pertinente (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.10",
      "pages": "P06, P07",
      "constat": "Les champs obligatoires ne sont signalés que par un astérisque rouge, non expliqué.",
      "recommandation": "Indiquer en début de formulaire la signification de l'astérisque, et ajouter l'attribut required.",
-     "priorite": "Moyenne"
+     "priorite": "Moyenne",
+     "impacts": "Personnes aveugles, daltoniennes, personnes avec troubles cognitifs"
     },
     {
      "numero": "11.11",
      "thematique": "Formulaires",
      "critere": "Dans chaque formulaire, le contrôle de saisie est-il accompagné, si nécessaire, de suggestions facilitant la correction des erreurs de saisie ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.11",
      "pages": "P06",
      "constat": "Les messages d'erreur ne précisent pas le format attendu (date de naissance, téléphone).",
      "recommandation": "Donner un exemple de format attendu dans le message d'erreur.",
-     "priorite": "Moyenne"
+     "priorite": "Moyenne",
+     "impacts": "Personnes avec troubles cognitifs, personnes aveugles, tous les utilisateurs"
     },
     {
      "numero": "11.12",
      "thematique": "Formulaires",
      "critere": "Pour chaque formulaire qui modifie ou supprime des données, ou qui transmet des réponses à un test ou à un examen, ou dont la validation a des conséquences financières ou juridiques, les données saisies peuvent-elles être modifiées, mises à jour ou récupérées par l’utilisateur ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.12"
@@ -1037,13 +1137,15 @@
      "thematique": "Formulaires",
      "critere": "La finalité d’un champ de saisie peut-elle être déduite pour faciliter le remplissage automatique des champs avec les données de l’utilisateur ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.13",
      "pages": "P06",
      "constat": "Les champs d'identité et d'adresse n'ont pas d'attribut autocomplete.",
      "recommandation": "Ajouter les valeurs autocomplete appropriées (given-name, family-name, email, street-address…).",
-     "priorite": "Basse"
+     "priorite": "Basse",
+     "impacts": "Personnes avec handicap moteur ou troubles cognitifs (saisie facilitée)"
     }
    ],
    "nonConformes": 4
@@ -1057,6 +1159,7 @@
      "thematique": "Navigation",
      "critere": "Chaque ensemble de pages dispose-t-il de deux systèmes de navigation différents, au moins (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.1"
@@ -1066,6 +1169,7 @@
      "thematique": "Navigation",
      "critere": "Dans chaque ensemble de pages, le menu et les barres de navigation sont-ils toujours à la même place (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.2"
@@ -1075,6 +1179,7 @@
      "thematique": "Navigation",
      "critere": "La page « plan du site » est-elle pertinente ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.3"
@@ -1084,6 +1189,7 @@
      "thematique": "Navigation",
      "critere": "Dans chaque ensemble de pages, la page « plan du site » est-elle accessible à partir d’une fonctionnalité identique ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.4"
@@ -1093,6 +1199,7 @@
      "thematique": "Navigation",
      "critere": "Dans chaque ensemble de pages, le moteur de recherche est-il atteignable de manière identique ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.5"
@@ -1102,6 +1209,7 @@
      "thematique": "Navigation",
      "critere": "Les zones de regroupement de contenus présentes dans plusieurs pages web (zones d’en-tête, de navigation principale, de contenu principal, de pied de page et de moteur de recherche) peuvent-elles être atteintes ou évitées ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.6"
@@ -1111,19 +1219,22 @@
      "thematique": "Navigation",
      "critere": "Dans chaque page web, un lien d’évitement ou d’accès rapide à la zone de contenu principal est-il présent (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.7",
      "pages": "Toutes",
      "constat": "Aucun lien d'évitement ne permet d'accéder directement au contenu principal.",
      "recommandation": "Ajouter un lien « Aller au contenu » en début de page, visible au moins à la prise de focus.",
-     "priorite": "Moyenne"
+     "priorite": "Moyenne",
+     "impacts": "Personnes naviguant au clavier (handicap moteur, aveugles)"
     },
     {
      "numero": "12.8",
      "thematique": "Navigation",
      "critere": "Dans chaque page web, l’ordre de tabulation est-il cohérent ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.8"
@@ -1133,6 +1244,7 @@
      "thematique": "Navigation",
      "critere": "Dans chaque page web, la navigation ne doit pas contenir de piège au clavier. Cette règle est-elle respectée ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.9"
@@ -1142,6 +1254,7 @@
      "thematique": "Navigation",
      "critere": "Dans chaque page web, les raccourcis clavier n’utilisant qu’une seule touche (lettre minuscule ou majuscule, ponctuation, chiffre ou symbole) sont-ils contrôlables par l’utilisateur ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.10"
@@ -1151,6 +1264,7 @@
      "thematique": "Navigation",
      "critere": "Dans chaque page web, les contenus additionnels apparaissant au survol, à la prise de focus ou à l’activation d’un composant d’interface sont-ils si nécessaire atteignables au clavier ?",
      "niveau": "A",
+     "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.11"
@@ -1167,6 +1281,7 @@
      "thematique": "Consultation",
      "critere": "Pour chaque page web, l’utilisateur a-t-il le contrôle de chaque limite de temps modifiant le contenu (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.1"
@@ -1176,6 +1291,7 @@
      "thematique": "Consultation",
      "critere": "Dans chaque page web, l’ouverture d’une nouvelle fenêtre ne doit pas être déclenchée sans action de l’utilisateur. Cette règle est-elle respectée ?",
      "niveau": "A",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.2"
@@ -1185,6 +1301,7 @@
      "thematique": "Consultation",
      "critere": "Dans chaque page web, chaque document bureautique en téléchargement possède-t-il, si nécessaire, une version accessible (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.3"
@@ -1194,6 +1311,7 @@
      "thematique": "Consultation",
      "critere": "Pour chaque document bureautique ayant une version accessible, cette version offre-t-elle la même information ?",
      "niveau": "A",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.4"
@@ -1203,6 +1321,7 @@
      "thematique": "Consultation",
      "critere": "Dans chaque page web, chaque contenu cryptique (art ASCII, émoticône, syntaxe cryptique) a-t-il une alternative ?",
      "niveau": "A",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.5"
@@ -1212,6 +1331,7 @@
      "thematique": "Consultation",
      "critere": "Dans chaque page web, pour chaque contenu cryptique (art ASCII, émoticône, syntaxe cryptique) ayant une alternative, cette alternative est-elle pertinente ?",
      "niveau": "A",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.6"
@@ -1221,6 +1341,7 @@
      "thematique": "Consultation",
      "critere": "Dans chaque page web, les changements brusques de luminosité ou les effets de flash sont-ils correctement utilisés ?",
      "niveau": "A",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.7"
@@ -1230,19 +1351,22 @@
      "thematique": "Consultation",
      "critere": "Dans chaque page web, chaque contenu en mouvement ou clignotant est-il contrôlable par l’utilisateur ?",
      "niveau": "A",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "NC",
      "libelleStatut": "Non conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.8",
      "pages": "P01",
      "constat": "Le carrousel défile automatiquement sans possibilité de le mettre en pause.",
      "recommandation": "Ajouter un bouton « Pause » ou arrêter le défilement automatique.",
-     "priorite": "Haute"
+     "priorite": "Haute",
+     "impacts": "Personnes avec troubles de l'attention, aveugles (lecteur d'écran perturbé), malvoyantes (zoom)"
     },
     {
      "numero": "13.9",
      "thematique": "Consultation",
      "critere": "Dans chaque page web, le contenu proposé est-il consultable quelle que soit l’orientation de l’écran (portrait ou paysage) (hors cas particuliers) ?",
      "niveau": "AA",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.9"
@@ -1252,6 +1376,7 @@
      "thematique": "Consultation",
      "critere": "Dans chaque page web, les fonctionnalités utilisables ou disponibles au moyen d’un geste complexe peuvent-elles être également disponibles au moyen d’un geste simple (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.10"
@@ -1261,6 +1386,7 @@
      "thematique": "Consultation",
      "critere": "Dans chaque page web, les actions déclenchées au moyen d’un dispositif de pointage sur un point unique de l’écran peuvent-elles faire l’objet d’une annulation (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "C",
      "libelleStatut": "Conforme",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.11"
@@ -1270,6 +1396,7 @@
      "thematique": "Consultation",
      "critere": "Dans chaque page web, les fonctionnalités qui impliquent un mouvement de l’appareil ou vers l’appareil peuvent-elles être satisfaites de manière alternative (hors cas particuliers) ?",
      "niveau": "A",
+     "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
      "statut": "NA",
      "libelleStatut": "Non applicable",
      "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.12"
@@ -1284,273 +1411,315 @@
    "thematique": "Images",
    "critere": "Chaque image porteuse d’information a-t-elle une alternative textuelle ?",
    "niveau": "A",
+   "profils": "Personnes aveugles et malvoyantes",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.1",
    "pages": "P01, P04, P05",
    "constat": "Les boutons-icônes « Rechercher » et « Panier » (images SVG) n'ont pas d'alternative textuelle.",
    "recommandation": "Ajouter un intitulé à chaque bouton-icône, par exemple avec aria-label=\"Rechercher\", ou un texte masqué visuellement.",
-   "priorite": "Haute"
+   "priorite": "Haute",
+   "impacts": "Personnes aveugles (lecteur d'écran), utilisateurs de commande vocale"
   },
   {
    "numero": "1.2",
    "thematique": "Images",
    "critere": "Chaque image de décoration est-elle correctement ignorée par les technologies d’assistance ?",
    "niveau": "A",
+   "profils": "Personnes aveugles et malvoyantes",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.2",
    "pages": "P01",
    "constat": "Les illustrations décoratives du bandeau d'accueil ont une alternative non vide (alt=\"bandeau\").",
    "recommandation": "Utiliser alt=\"\" pour les images de décoration.",
-   "priorite": "Basse"
+   "priorite": "Basse",
+   "impacts": "Personnes aveugles (lecteur d'écran)"
   },
   {
    "numero": "1.3",
    "thematique": "Images",
    "critere": "Pour chaque image porteuse d’information ayant une alternative textuelle, cette alternative est-elle pertinente (hors cas particuliers) ?",
    "niveau": "A",
+   "profils": "Personnes aveugles et malvoyantes",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#1.3",
    "pages": "Toutes",
    "constat": "Le logo a pour alternative « logo » au lieu du nom de la société.",
    "recommandation": "Remplacer par une alternative pertinente : « ACME – Accueil ».",
-   "priorite": "Moyenne"
+   "priorite": "Moyenne",
+   "impacts": "Personnes aveugles (lecteur d'écran)"
   },
   {
    "numero": "3.2",
    "thematique": "Couleurs",
    "critere": "Dans chaque page web, le contraste entre la couleur du texte et la couleur de son arrière-plan est-il suffisamment élevé (hors cas particuliers) ?",
    "niveau": "AA",
+   "profils": "Personnes malvoyantes et daltoniennes",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.2",
    "pages": "P03, P04, P05",
    "constat": "Les prix barrés et les mentions de livraison sont en gris #999999 sur blanc (contraste 2,8:1).",
    "recommandation": "Utiliser une couleur offrant un contraste d'au moins 4,5:1, par exemple #595959.",
-   "priorite": "Haute"
+   "priorite": "Haute",
+   "impacts": "Personnes malvoyantes, daltoniennes, âgées ; tous en plein soleil sur téléphone"
   },
   {
    "numero": "3.3",
    "thematique": "Couleurs",
    "critere": "Dans chaque page web, les couleurs utilisées dans les composants d’interface ou les éléments graphiques porteurs d’informations sont-elles suffisamment contrastées (hors cas particuliers) ?",
    "niveau": "AA",
+   "profils": "Personnes malvoyantes et daltoniennes",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#3.3",
    "pages": "P02, P06, P07",
    "constat": "Les bordures des champs de formulaire (#CCCCCC sur blanc, 1,6:1) sont peu visibles.",
    "recommandation": "Utiliser une bordure offrant un contraste d'au moins 3:1 avec le fond.",
-   "priorite": "Moyenne"
+   "priorite": "Moyenne",
+   "impacts": "Personnes malvoyantes, daltoniennes, âgées"
   },
   {
    "numero": "6.1",
    "thematique": "Liens",
    "critere": "Chaque lien est-il explicite (hors cas particuliers) ?",
    "niveau": "A",
+   "profils": "Personnes aveugles, avec troubles cognitifs",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#6.1",
    "pages": "P01, P03",
    "constat": "Plusieurs liens « En savoir plus » mènent à des destinations différentes, sans contexte.",
    "recommandation": "Rendre chaque intitulé explicite, par exemple « En savoir plus sur la livraison gratuite ».",
-   "priorite": "Moyenne"
+   "priorite": "Moyenne",
+   "impacts": "Personnes aveugles (liste des liens), personnes avec troubles cognitifs"
   },
   {
    "numero": "7.1",
    "thematique": "Scripts",
    "critere": "Chaque script est-il, si nécessaire, compatible avec les technologies d’assistance ?",
    "niveau": "A",
+   "profils": "Personnes aveugles, naviguant au clavier (handicap moteur)",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.1",
    "pages": "Toutes",
    "constat": "Le bouton du menu « Catégories » n'indique pas s'il est ouvert ou fermé.",
    "recommandation": "Appliquer le motif « disclosure » : élément button avec aria-expanded et aria-controls.",
-   "priorite": "Haute"
+   "priorite": "Haute",
+   "impacts": "Personnes aveugles (lecteur d'écran)"
   },
   {
    "numero": "7.3",
    "thematique": "Scripts",
    "critere": "Chaque script est-il contrôlable par le clavier et par tout dispositif de pointage (hors cas particuliers) ?",
    "niveau": "AA",
+   "profils": "Personnes aveugles, naviguant au clavier (handicap moteur)",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.3",
    "pages": "P01",
    "constat": "Les flèches du carrousel de promotions ne sont pas atteignables au clavier (éléments div cliquables).",
    "recommandation": "Utiliser des éléments button natifs, focalisables et activables au clavier.",
-   "priorite": "Haute"
+   "priorite": "Haute",
+   "impacts": "Personnes naviguant au clavier (handicap moteur, aveugles), utilisateurs de commande vocale"
   },
   {
    "numero": "7.5",
    "thematique": "Scripts",
    "critere": "Dans chaque page web, les messages de statut sont-ils correctement restitués par les technologies d’assistance ?",
    "niveau": "AA",
+   "profils": "Personnes aveugles, naviguant au clavier (handicap moteur)",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#7.5",
    "pages": "P04",
    "constat": "Le message « Produit ajouté au panier » n'est pas restitué par les lecteurs d'écran.",
    "recommandation": "Placer le message dans une zone role=\"status\" présente dès le chargement de la page.",
-   "priorite": "Haute"
+   "priorite": "Haute",
+   "impacts": "Personnes aveugles (lecteur d'écran)"
   },
   {
    "numero": "8.2",
    "thematique": "Éléments obligatoires",
    "critere": "Pour chaque page web, le code source généré est-il valide selon le type de document spécifié ?",
    "niveau": "A",
+   "profils": "Personnes aveugles, utilisant une technologie d'assistance",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.2",
    "pages": "P03, P04",
    "constat": "Le code contient des attributs id en double et des listes mal imbriquées.",
    "recommandation": "Corriger les erreurs de validation signalées par le validateur du W3C.",
-   "priorite": "Basse"
+   "priorite": "Basse",
+   "impacts": "Personnes utilisant une technologie d'assistance"
   },
   {
    "numero": "8.6",
    "thematique": "Éléments obligatoires",
    "critere": "Pour chaque page web ayant un titre de page, ce titre est-il pertinent ?",
    "niveau": "A",
+   "profils": "Personnes aveugles, utilisant une technologie d'assistance",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#8.6",
    "pages": "P04",
    "constat": "Toutes les fiches produits ont le même titre de page : « ACME – Produit ».",
    "recommandation": "Inclure le nom du produit dans le titre : « Agrafeuse Pro 24 – ACME ».",
-   "priorite": "Moyenne"
+   "priorite": "Moyenne",
+   "impacts": "Personnes aveugles, personnes avec troubles cognitifs ou de l'attention"
   },
   {
    "numero": "9.1",
    "thematique": "Structuration de l’information",
    "critere": "Dans chaque page web, l’information est-elle structurée par l’utilisation appropriée de titres ?",
    "niveau": "AA",
+   "profils": "Personnes aveugles, avec troubles cognitifs",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#9.1",
    "pages": "P04, P05",
    "constat": "La page Panier n'a pas de titre de niveau 1 ; la fiche produit passe du niveau 1 au niveau 4.",
    "recommandation": "Ajouter un titre h1 sur chaque page et respecter la hiérarchie des niveaux.",
-   "priorite": "Moyenne"
+   "priorite": "Moyenne",
+   "impacts": "Personnes aveugles (navigation par titres), personnes avec troubles cognitifs"
   },
   {
    "numero": "10.7",
    "thematique": "Présentation de l’information",
    "critere": "Dans chaque page web, pour chaque élément recevant le focus, la prise de focus est-elle visible ?",
    "niveau": "AA",
+   "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.7",
    "pages": "Toutes",
    "constat": "La feuille de styles supprime l'indication de focus (outline: none) sur les liens et boutons.",
    "recommandation": "Rétablir un indicateur de focus visible et suffisamment contrasté.",
-   "priorite": "Haute"
+   "priorite": "Haute",
+   "impacts": "Personnes naviguant au clavier (handicap moteur), personnes malvoyantes"
   },
   {
    "numero": "10.11",
    "thematique": "Présentation de l’information",
    "critere": "Pour chaque page web, les contenus peuvent-ils être présentés sans perte d’information ou de fonctionnalité et sans avoir recours soit à un défilement vertical pour une fenêtre ayant une hauteur de 256 px, soit à un défilement horizontal pour une fenêtre ayant une largeur de 320 px (hors cas particuliers) ?",
    "niveau": "AA",
+   "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.11",
    "pages": "P05",
    "constat": "À 320 px de large, le tableau du panier impose un défilement horizontal.",
    "recommandation": "Réorganiser le panier en liste sur petit écran, sans perte d'information.",
-   "priorite": "Moyenne"
+   "priorite": "Moyenne",
+   "impacts": "Personnes malvoyantes utilisant le zoom, utilisateurs de téléphone"
   },
   {
    "numero": "10.12",
    "thematique": "Présentation de l’information",
    "critere": "Dans chaque page web, les propriétés d’espacement du texte peuvent-elles être redéfinies par l’utilisateur sans perte de contenu ou de fonctionnalité (hors cas particuliers) ?",
    "niveau": "AA",
+   "profils": "Personnes malvoyantes, dyslexiques, naviguant au clavier",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#10.12",
    "pages": "P01, P04",
    "constat": "Avec un espacement du texte augmenté, les libellés des boutons sont tronqués (hauteur fixe).",
    "recommandation": "Supprimer les hauteurs fixes et utiliser des unités relatives.",
-   "priorite": "Basse"
+   "priorite": "Basse",
+   "impacts": "Personnes dyslexiques, malvoyantes"
   },
   {
    "numero": "11.1",
    "thematique": "Formulaires",
    "critere": "Chaque champ de formulaire a-t-il une étiquette ?",
    "niveau": "AA",
+   "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.1",
    "pages": "Toutes",
    "constat": "Le champ de recherche n'a pas d'étiquette : seul un texte indicatif (placeholder) est présent.",
    "recommandation": "Associer une étiquette au champ (label visible ou, à défaut, aria-label).",
-   "priorite": "Haute"
+   "priorite": "Haute",
+   "impacts": "Personnes aveugles, utilisateurs de commande vocale, personnes avec troubles cognitifs"
   },
   {
    "numero": "11.10",
    "thematique": "Formulaires",
    "critere": "Dans chaque formulaire, le contrôle de saisie est-il utilisé de manière pertinente (hors cas particuliers) ?",
    "niveau": "A",
+   "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.10",
    "pages": "P06, P07",
    "constat": "Les champs obligatoires ne sont signalés que par un astérisque rouge, non expliqué.",
    "recommandation": "Indiquer en début de formulaire la signification de l'astérisque, et ajouter l'attribut required.",
-   "priorite": "Moyenne"
+   "priorite": "Moyenne",
+   "impacts": "Personnes aveugles, daltoniennes, personnes avec troubles cognitifs"
   },
   {
    "numero": "11.11",
    "thematique": "Formulaires",
    "critere": "Dans chaque formulaire, le contrôle de saisie est-il accompagné, si nécessaire, de suggestions facilitant la correction des erreurs de saisie ?",
    "niveau": "AA",
+   "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.11",
    "pages": "P06",
    "constat": "Les messages d'erreur ne précisent pas le format attendu (date de naissance, téléphone).",
    "recommandation": "Donner un exemple de format attendu dans le message d'erreur.",
-   "priorite": "Moyenne"
+   "priorite": "Moyenne",
+   "impacts": "Personnes avec troubles cognitifs, personnes aveugles, tous les utilisateurs"
   },
   {
    "numero": "11.13",
    "thematique": "Formulaires",
    "critere": "La finalité d’un champ de saisie peut-elle être déduite pour faciliter le remplissage automatique des champs avec les données de l’utilisateur ?",
    "niveau": "AA",
+   "profils": "Personnes aveugles, avec troubles cognitifs ou handicap moteur",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#11.13",
    "pages": "P06",
    "constat": "Les champs d'identité et d'adresse n'ont pas d'attribut autocomplete.",
    "recommandation": "Ajouter les valeurs autocomplete appropriées (given-name, family-name, email, street-address…).",
-   "priorite": "Basse"
+   "priorite": "Basse",
+   "impacts": "Personnes avec handicap moteur ou troubles cognitifs (saisie facilitée)"
   },
   {
    "numero": "12.7",
    "thematique": "Navigation",
    "critere": "Dans chaque page web, un lien d’évitement ou d’accès rapide à la zone de contenu principal est-il présent (hors cas particuliers) ?",
    "niveau": "AA",
+   "profils": "Personnes aveugles, naviguant au clavier, avec troubles cognitifs",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#12.7",
    "pages": "Toutes",
    "constat": "Aucun lien d'évitement ne permet d'accéder directement au contenu principal.",
    "recommandation": "Ajouter un lien « Aller au contenu » en début de page, visible au moins à la prise de focus.",
-   "priorite": "Moyenne"
+   "priorite": "Moyenne",
+   "impacts": "Personnes naviguant au clavier (handicap moteur, aveugles)"
   },
   {
    "numero": "13.8",
    "thematique": "Consultation",
    "critere": "Dans chaque page web, chaque contenu en mouvement ou clignotant est-il contrôlable par l’utilisateur ?",
    "niveau": "A",
+   "profils": "Personnes avec troubles cognitifs ou épilepsie, handicap moteur, malvoyantes",
    "statut": "NC",
    "libelleStatut": "Non conforme",
    "url": "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/#13.8",
    "pages": "P01",
    "constat": "Le carrousel défile automatiquement sans possibilité de le mettre en pause.",
    "recommandation": "Ajouter un bouton « Pause » ou arrêter le défilement automatique.",
-   "priorite": "Haute"
+   "priorite": "Haute",
+   "impacts": "Personnes avec troubles de l'attention, aveugles (lecteur d'écran perturbé), malvoyantes (zoom)"
   }
  ]
 }
