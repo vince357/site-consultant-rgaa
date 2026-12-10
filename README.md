@@ -1,6 +1,6 @@
 # site-consultant-rgaa
 
-Site professionnel d'un consultant et auditeur en accessibilité numérique (RGAA).
+Site professionnel de Vincent Desclos, consultant et auditeur en accessibilité numérique (RGAA).
 
 Site 100 % statique généré avec [Eleventy](https://www.11ty.dev/) : le résultat n'est que du HTML, du CSS et un peu de JavaScript en amélioration progressive, sans cookie ni outil de mesure d'audience. Aucun code ne s'exécute sur le serveur : le site est publié sur GitHub Pages, et pourrait l'être sur n'importe quel hébergement. Le formulaire de contact est un formulaire HTML classique dont l'envoi est traité par un service externe (voir plus bas).
 
@@ -66,7 +66,7 @@ Les textes provisoires sont écrits avec le raccourci `{% todo "…" %}`, qui s'
 
 ```sh
 grep -rn "todo" src/
-grep -rn "\[Nom de\|exemple.fr\|FORM_ID" src/
+grep -rn "exemple.fr\|FORM_ID" src/
 ```
 
 Avant la mise en ligne, aucun de ces marqueurs ne doit subsister. Pensez aussi à mettre à jour l'état de conformité dans la déclaration d'accessibilité **et** dans le pied de page (`src/_data/site.json`).
