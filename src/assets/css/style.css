@@ -610,7 +610,7 @@ strong {
   color: var(--fond);
   text-decoration: none;
   letter-spacing: 0.02em;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .bouton:hover {
