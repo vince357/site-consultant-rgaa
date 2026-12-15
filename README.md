@@ -124,8 +124,8 @@ Chaque envoi sur `master` lance `.github/workflows/deploiement.yml` : vérificat
 
 | Type | Nom | Contenu |
 | --- | --- | --- |
-| Secret | `FTP_HOTE` | serveur FTP indiqué dans l'espace client LWS (par exemple `ftp.votre-domaine.fr`) |
-| Secret | `FTP_UTILISATEUR`, `FTP_MOT_DE_PASSE` | identifiants FTP LWS |
+| Secret | `FTP_SERVER` | serveur FTP indiqué dans l'espace client LWS (par exemple `ftp.votre-domaine.fr`) |
+| Secret | `FTP_USERNAME`, `FTP_PASSWORD` | identifiants FTP LWS |
 | Secret | `CONTACT_DESTINATAIRE` | adresse qui reçoit les messages |
 | Secret | `CONTACT_EXPEDITEUR` | adresse d'envoi, sur le domaine hébergé chez LWS (par exemple `site@votre-domaine.fr`) |
 | Secret | `CONTACT_SECRET` | longue chaîne aléatoire, qui anonymise les adresses IP : `php -r 'echo bin2hex(random_bytes(32)), "\n";'` |
@@ -133,7 +133,7 @@ Chaque envoi sur `master` lance `.github/workflows/deploiement.yml` : vérificat
 | Variable (facultative) | `FTP_PROTOCOLE` | `ftp` (FTPS, par défaut) ou `sftp` si l'offre LWS le permet |
 | Variable (facultative) | `FTP_DOSSIER` | dossier du site sur le serveur, `/htdocs` par défaut |
 
-Tant que `FTP_HOTE` n'est pas renseigné, le déploiement est ignoré (les vérifications tournent quand même).
+Tant que `FTP_SERVER` n'est pas renseigné, le déploiement est ignoré (les vérifications tournent quand même). Sans les secrets `CONTACT_…`, le site est publié mais les messages du formulaire sont enregistrés sur le serveur, dans `prive/messages/`, au lieu d'être envoyés.
 
 Côté LWS : activer le certificat SSL gratuit du domaine, puis décommenter dans `src/.htaccess` la redirection vers HTTPS. Le `.htaccess` déclare aussi la politique de sécurité du contenu (CSP) et d'autres en-têtes de sécurité, la page 404 et la mise en cache.
 

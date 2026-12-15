@@ -5,11 +5,11 @@ name: Vérifications et déploiement
 # (FTPS) ou SFTP si tout passe. Sur une pull request : vérifications seulement.
 #
 # Réglages à créer dans Settings › Secrets and variables › Actions :
-#   Secrets  : FTP_HOTE, FTP_UTILISATEUR, FTP_MOT_DE_PASSE,
+#   Secrets  : FTP_SERVER, FTP_USERNAME, FTP_PASSWORD,
 #              CONTACT_DESTINATAIRE, CONTACT_EXPEDITEUR, CONTACT_SECRET
 #   Variables (facultatives) : SITE_URL (https://votre-domaine.fr),
 #              FTP_PROTOCOLE (ftp par défaut, ou sftp), FTP_DOSSIER (/htdocs par défaut)
-# Tant que FTP_HOTE n'est pas renseigné, le déploiement est simplement ignoré.
+# Tant que FTP_SERVER n'est pas renseigné, le déploiement est simplement ignoré.
 on:
   push:
     branches: [master]
@@ -47,11 +47,11 @@ jobs:
     environment:
       name: lws
     env:
-      FTP_HOTE: ${{ secrets.FTP_HOTE }}
+      FTP_HOTE: ${{ secrets.FTP_SERVER }}
     steps:
       - if: env.FTP_HOTE == ''
         run: |
-          echo "::notice::Déploiement ignoré : le secret FTP_HOTE n'est pas encore renseigné."
+          echo "::notice::Déploiement ignoré : le secret FTP_SERVER n'est pas encore renseigné."
       - if: env.FTP_HOTE != ''
         uses: actions/checkout@v4
       - if: env.FTP_HOTE != ''
@@ -75,8 +75,14 @@ jobs:
           CONTACT_EXPEDITEUR: ${{ secrets.CONTACT_EXPEDITEUR }}
           CONTACT_SECRET: ${{ secrets.CONTACT_SECRET }}
         run: |
+          # Sans ces secrets, le site est quand même publié, mais les messages
+          # sont enregistrés sur le serveur (prive/messages/) au lieu d'être envoyés.
           for v in CONTACT_DESTINATAIRE CONTACT_EXPEDITEUR CONTACT_SECRET; do
-            [ -n "${!v}" ] || { echo "::error::Secret $v manquant"; exit 1; }
+            if [ -z "${!v}" ]; then
+              echo "::warning::Secret $v manquant : les messages du formulaire seront enregistrés sur le serveur (prive/messages/) au lieu d'être envoyés par courriel."
+              rm -f _site/prive/config.exemple.php
+              exit 0
+            fi
           done
           php -r '
             $config = ["mode" => "courriel", "destinataire" => getenv("CONTACT_DESTINATAIRE"),
@@ -88,8 +94,8 @@ jobs:
       - name: Envoi des fichiers sur LWS
         if: env.FTP_HOTE != ''
         env:
-          FTP_UTILISATEUR: ${{ secrets.FTP_UTILISATEUR }}
-          FTP_MOT_DE_PASSE: ${{ secrets.FTP_MOT_DE_PASSE }}
+          FTP_UTILISATEUR: ${{ secrets.FTP_USERNAME }}
+          FTP_MOT_DE_PASSE: ${{ secrets.FTP_PASSWORD }}
           FTP_PROTOCOLE: ${{ vars.FTP_PROTOCOLE || 'ftp' }}
           FTP_DOSSIER: ${{ vars.FTP_DOSSIER || '/htdocs' }}
         run: |
