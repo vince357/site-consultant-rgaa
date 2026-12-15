@@ -1,20 +1,26 @@
 import { statSync } from "node:fs";
-import { HtmlBasePlugin } from "@11ty/eleventy";
 import { espacesInsecables, liensCriteres, tableauxDefilants } from "./scripts/espaces-insecables.js";
 
 export default function (eleventyConfig) {
-  // Sur GitHub Pages sans domaine personnalisé, le site est servi dans un
-  // sous-dossier (/site-consultant-rgaa/). Le workflow de déploiement fournit
-  // ce préfixe et l'adresse publique ; en local, le site est servi à la racine.
-  eleventyConfig.addPlugin(HtmlBasePlugin);
+  // Adresse publique du site (fournie par le workflow de déploiement).
   eleventyConfig.addGlobalData("urlSite", (process.env.SITE_URL || "http://localhost:8080").replace(/\/$/, ""));
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy("src/exemples/fichiers");
+  // Hébergement LWS (Apache + PHP) : réglages du serveur et traitement du
+  // formulaire de contact. Le dossier prive/ est fermé au Web par son .htaccess.
+  eleventyConfig.addPassthroughCopy("src/.htaccess");
+  eleventyConfig.addPassthroughCopy("src/prive");
+  eleventyConfig.ignores.add("src/prive/**");
 
   // Typographie française : espaces insécables avant « : ; ! ? » et dans « ».
+  // Les blocs PHP (<?php … ?>, <?= … ?>) sont mis de côté pendant ces
+  // retouches, pour que leur code ne soit jamais modifié.
   eleventyConfig.addTransform("espaces-insecables", function (contenu) {
-    return this.page.outputPath?.endsWith(".html") ? espacesInsecables(liensCriteres(tableauxDefilants(contenu))) : contenu;
+    if (!/\.(html|php)$/.test(this.page.outputPath || "")) return contenu;
+    const blocsPhp = [];
+    const sansPhp = contenu.replace(/<\?(?:php|=)[\s\S]*?\?>/g, (bloc) => `\u0000${blocsPhp.push(bloc) - 1}\u0000`);
+    return espacesInsecables(liensCriteres(tableauxDefilants(sansPhp))).replace(/\u0000(\d+)\u0000/g, (_, i) => blocsPhp[i]);
   });
 
   // Texte provisoire à remplacer : visible, repérable à l'œil et par recherche (« À compléter »).
@@ -33,7 +39,6 @@ export default function (eleventyConfig) {
 
   return {
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
-    pathPrefix: process.env.PATH_PREFIX || "/",
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
   };

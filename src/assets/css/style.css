@@ -3,6 +3,11 @@
    Principes : contrastes ≥ 4.5:1 (texte) et ≥ 3:1 (composants), focus
    toujours visible, unités relatives (zoom texte 200 %), recomposition
    sans défilement horizontal à 320 px, respect des préférences système.
+
+   Ambiance : bandes « encre » vert très sombre (en-tête, accueil, appels à
+   l'action, pied de page), sections claires alternées, cartes arrondies,
+   accents verts. Les bandes sombres redéfinissent localement les variables
+   de couleur : tout composant placé dedans s'adapte seul.
    ========================================================================== */
 
 /* Atkinson Hyperlegible (Braille Institute, licence SIL OFL 1.1, voir
@@ -19,72 +24,90 @@
 
 :root {
   --fond: #ffffff;
-  --fond-alt: #eef5f0;
-  --fond-entete: #dfeee4;
-  --deco-1: #e6f1e9;           /* formes décoratives du fond */
-  --deco-2: #f6efdc;
-  --deco-trait: #dcebe1;
-  --accent: #e0a526;           /* décoratif uniquement, jamais pour du texte */
-  --texte: #1a211c;
-  --texte-doux: #47524b;       /* 8.2:1 sur blanc, 6.8:1 sur l'en-tête */
-  --primaire: #1b5e3b;         /* vert foncé : 7.8:1 sur blanc, 6.5:1 sur l'en-tête */
+  --fond-alt: #eef6f1;
+  --carte: #ffffff;
+  --texte: #14201a;
+  --texte-doux: #47524b;       /* 7.4:1 sur --fond-alt */
+  --primaire: #1b5e3b;         /* vert foncé : 7.8:1 sur blanc, 7:1 sur --fond-alt */
   --primaire-fonce: #0f3f26;
-  --bordure: #6b7a70;          /* 4.5:1 sur blanc, 3.8:1 sur l'en-tête */
-  --focus: #b3005e;            /* 6.8:1 sur blanc */
-  --erreur: #b3261e;           /* 6.5:1 sur blanc */
+  --accent: #23a55f;           /* décoratif uniquement, jamais pour du texte */
+  --halo: rgb(35 165 95 / 0.14);
+  --bordure: #6b7a70;          /* 4.5:1 sur blanc */
+  --bordure-douce: #cfe0d6;    /* décoratif (cartes) : la bordure n'est pas porteuse de sens */
+  --focus: #b3005e;            /* 6.2:1 sur --fond-alt */
+  --erreur: #b3261e;
+  --surlignage: #fbefcf;
+  --deco-trait: #dcebe1;
   --a-completer-fond: #fff1b8;
   --a-completer-texte: #4a3700;
-  --largeur-max: 70rem;
-  --largeur-texte: 42rem;
+  --ombre: 0 0.25rem 1.5rem rgb(11 23 17 / 0.08);
+  --ombre-survol: 0 0.5rem 2rem rgb(35 165 95 / 0.22);
+  --rayon: 0.75rem;
+  --rayon-petit: 0.375rem;
+  --largeur-max: 72rem;
+  --largeur-texte: 44rem;
   color-scheme: light dark;
 }
 
-/* Thème sombre : choix explicite (data-theme="sombre", posé par le switch ou
-   les paramètres d'affichage) ou, à défaut de choix, réglage du système. */
-:root[data-theme="sombre"] {
-  --fond: #0f1512;
-  --fond-alt: #18211c;
-  --fond-entete: #1f2d24;
-  --deco-1: #15201a;
-  --deco-2: #1d1c14;
-  --deco-trait: #24382b;
-  --accent: #b8861b;
-  --texte: #edf3ef;
-  --texte-doux: #c2cdc6;
-  --primaire: #8ed6a8;
-  --primaire-fonce: #c4efd3;
-  --bordure: #8a9a90;
+/* Variables du thème sombre, réutilisées par les bandes « encre ». */
+:root[data-theme="sombre"],
+.encre {
+  --fond: #0b1711;
+  --fond-alt: #132219;
+  --carte: #1a2c22;
+  --texte: #eef5f1;
+  --texte-doux: #a3b8ac;       /* 7:1 sur --carte */
+  --primaire: #6fdc9c;         /* 8.7:1 sur --carte */
+  --primaire-fonce: #b4f0cb;
+  --accent: #3cc47a;
+  --halo: rgb(111 220 156 / 0.12);
+  --bordure: #7f9a8a;          /* 4.8:1 sur --carte */
+  --bordure-douce: rgb(255 255 255 / 0.1);
   --focus: #ff8cc6;
   --erreur: #ff9b9b;
+  --surlignage: #3a3417;
+  --deco-trait: #1d3327;
   --a-completer-fond: #4a3700;
   --a-completer-texte: #fff1b8;
+  --ombre: 0 0.25rem 1.5rem rgb(0 0 0 / 0.4);
+  --ombre-survol: 0 0.5rem 2rem rgb(111 220 156 / 0.15);
   color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="clair"]) {
-    --fond: #0f1512;
-    --fond-alt: #18211c;
-    --fond-entete: #1f2d24;
-    --deco-1: #15201a;
-    --deco-2: #1d1c14;
-    --deco-trait: #24382b;
-    --accent: #b8861b;
-    --texte: #edf3ef;
-    --texte-doux: #c2cdc6;
-    --primaire: #8ed6a8;
-    --primaire-fonce: #c4efd3;
-    --bordure: #8a9a90;
+    --fond: #0b1711;
+    --fond-alt: #132219;
+    --carte: #1a2c22;
+    --texte: #eef5f1;
+    --texte-doux: #a3b8ac;
+    --primaire: #6fdc9c;
+    --primaire-fonce: #b4f0cb;
+    --accent: #3cc47a;
+    --halo: rgb(111 220 156 / 0.12);
+    --bordure: #7f9a8a;
+    --bordure-douce: rgb(255 255 255 / 0.1);
     --focus: #ff8cc6;
     --erreur: #ff9b9b;
+    --surlignage: #3a3417;
+    --deco-trait: #1d3327;
     --a-completer-fond: #4a3700;
     --a-completer-texte: #fff1b8;
+    --ombre: 0 0.25rem 1.5rem rgb(0 0 0 / 0.4);
+    --ombre-survol: 0 0.5rem 2rem rgb(111 220 156 / 0.15);
     color-scheme: dark;
   }
 }
 
 :root[data-theme="clair"] {
   color-scheme: light;
+}
+
+/* Bandes « encre » : même jeu de couleurs que le thème sombre, sur un fond
+   encore un peu plus profond quand toute la page est déjà sombre. */
+.encre {
+  background: var(--fond);
+  color: var(--texte);
 }
 
 /* Paramètres d'affichage : taille et espacement du texte (critère RGAA 10.12). */
@@ -157,6 +180,14 @@ html {
   text-size-adjust: 100%;
 }
 
+/* En-tête collant sur grand écran : les éléments atteints au clavier ou par
+   une ancre ne doivent jamais passer dessous (WCAG 2.4.11). */
+@media (min-width: 64em) and (min-height: 40em) {
+  html {
+    scroll-padding-top: 6.5rem;
+  }
+}
+
 body {
   margin: 0;
   background: var(--fond);
@@ -203,11 +234,11 @@ main:focus {
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
-  z-index: 10;
+  z-index: 200;
   padding: 0.5rem 1rem;
   background: var(--fond);
   color: var(--primaire);
-  transform: translateY(-200%);
+  transform: translateY(-300%);
 }
 
 .liens-evitement button {
@@ -230,38 +261,33 @@ main:focus {
   padding-inline: 1.25rem;
 }
 
+@media (min-width: 40em) {
+  .conteneur {
+    padding-inline: 2rem;
+  }
+}
+
+/* --- En-tête ------------------------------------------------------------- */
+
 .entete {
   position: relative;
-  overflow: hidden;
-  border-bottom: 1px solid var(--bordure);
-  background: var(--fond-entete);
+  z-index: 100;
+  border-bottom: 1px solid var(--bordure-douce);
+  background: var(--fond);
 }
 
-/* Formes décoratives de l'en-tête (purement visuelles). */
-.entete::before,
-.entete::after {
-  content: "";
-  position: absolute;
-  z-index: 0;
-  border-radius: 50%;
-  pointer-events: none;
-}
+@media (min-width: 64em) and (min-height: 40em) {
+  .entete {
+    position: sticky;
+    top: 0;
+  }
 
-.entete::before {
-  top: -7rem;
-  right: -4rem;
-  width: 16rem;
-  height: 16rem;
-  background: var(--fond-alt);
-}
-
-.entete::after {
-  bottom: -3.5rem;
-  right: 9rem;
-  width: 6rem;
-  height: 6rem;
-  border: 0.75rem solid var(--accent);
-  opacity: 0.35;
+  @supports (backdrop-filter: blur(1px)) {
+    .entete {
+      background: rgb(11 23 17 / 0.92);
+      backdrop-filter: blur(12px);
+    }
+  }
 }
 
 .entete__interieur {
@@ -269,10 +295,33 @@ main:focus {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  position: relative;
-  z-index: 1;
-  gap: 1rem 2rem;
-  padding-block: 1.75rem;
+  gap: 0.75rem 2rem;
+  padding-block: 1rem;
+}
+
+@media (min-width: 75em) {
+  .entete__interieur {
+    flex-wrap: nowrap;
+  }
+
+  .logo,
+  .interrupteur {
+    flex: none;
+  }
+
+  .navigation {
+    margin-inline-start: auto;
+  }
+
+  .entete .navigation__liste {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+  }
+
+  .entete .navigation a,
+  .interrupteur {
+    white-space: nowrap;
+  }
 }
 
 .logo {
@@ -290,18 +339,18 @@ main:focus {
 
 .logo__marque {
   grid-row: span 2;
-  width: 3rem;
-  height: 3rem;
+  width: 2.75rem;
+  height: 2.75rem;
   color: var(--primaire);
 }
 
 .logo__nom {
-  font-size: 1.375rem;
-  color: var(--primaire);
+  font-size: 1.3125rem;
+  line-height: 1.2;
 }
 
 .logo__accroche {
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--texte-doux);
 }
 
@@ -319,45 +368,112 @@ main:focus {
   list-style: none;
 }
 
+.navigation ul {
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
 .navigation a {
   display: inline-block;
-  padding: 0.5rem 0.25rem;
-  text-decoration: none;
+  padding: 0.5rem 0.625rem;
   border-bottom: 3px solid transparent;
+  color: var(--texte-doux);
+  text-decoration: none;
 }
 
 .navigation a:hover {
+  color: var(--texte);
   text-decoration: underline;
 }
 
 /* L'état « page courante » est porté par aria-current ET par un indicateur
    visuel qui ne repose pas sur la couleur seule (soulignement épais). */
 .navigation a[aria-current="page"] {
-  border-bottom-color: currentColor;
+  border-bottom-color: var(--primaire);
+  color: var(--texte);
 }
 
-/* Fond discret : lignes courbes très claires (motif SVG utilisé comme
-   masque, coloré par la variable --deco-trait), fixes en arrière-plan pour
-   ne pas gêner la lecture. Purement décoratif. */
-.page::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-color: var(--deco-trait);
-  -webkit-mask: url("../img/fond-lignes.svg") right -18rem top 6rem / 44rem auto no-repeat,
-    url("../img/fond-lignes.svg") left -24rem bottom -16rem / 40rem auto no-repeat;
-  mask: url("../img/fond-lignes.svg") right -18rem top 6rem / 44rem auto no-repeat,
-    url("../img/fond-lignes.svg") left -24rem bottom -16rem / 40rem auto no-repeat;
+/* Dernier lien du menu (Contact) : présenté comme un bouton d'appel. */
+@media (min-width: 48em) {
+  .navigation li:last-child a {
+    margin-inline-start: 0.5rem;
+    padding-inline: 1.1rem;
+    border: 2px solid var(--primaire);
+    border-radius: var(--rayon-petit);
+    background: var(--primaire);
+    color: var(--fond);
+  }
+
+  .navigation li:last-child a:hover {
+    background: var(--primaire-fonce);
+    border-color: var(--primaire-fonce);
+    color: var(--fond);
+  }
+
+  .navigation li:last-child a[aria-current="page"] {
+    background: transparent;
+    color: var(--primaire);
+  }
 }
 
 .contenu {
-  padding-block: 1.5rem 4rem;
+  display: block;
 }
 
-.contenu > :where(p, ul, ol, dl, h2, h3, blockquote) {
+.corps {
+  padding-block: 3rem 5rem;
+}
+
+.corps > :where(p, ul, ol, dl, h2, h3, blockquote) {
   max-width: var(--largeur-texte);
+}
+
+/* --- Bandeau de titre des pages intérieures ------------------------------ */
+
+.intro {
+  position: relative;
+  overflow: hidden;
+  padding-block: 2.5rem 3.5rem;
+  border-bottom: 1px solid var(--bordure-douce);
+}
+
+.intro h1 {
+  max-width: 50rem;
+}
+
+.intro .chapo {
+  max-width: 44rem;
+  margin-bottom: 0;
+}
+
+/* Décor des bandes sombres : halo vert et lignes courbes (masque SVG). */
+.bande--deco::before,
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 80% at 90% 0%, var(--halo), transparent 70%);
+}
+
+.bande--deco::after,
+.intro::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: var(--deco-trait);
+  -webkit-mask: url("../img/fond-lignes.svg") right -14rem top -6rem / 40rem auto no-repeat;
+  mask: url("../img/fond-lignes.svg") right -14rem top -6rem / 40rem auto no-repeat;
+}
+
+.intro > .conteneur,
+.bande--deco > .conteneur {
+  position: relative;
+  z-index: 1;
 }
 
 /* --- Fil d'Ariane -------------------------------------------------------- */
@@ -365,7 +481,7 @@ main:focus {
 .fil-ariane ol {
   display: flex;
   flex-wrap: wrap;
-  margin: 0 0 1.5rem;
+  margin: 0 0 1.25rem;
   padding: 0;
   list-style: none;
   font-size: 0.9375rem;
@@ -387,20 +503,21 @@ main:focus {
 h1,
 h2,
 h3 {
-  line-height: 1.25;
+  line-height: 1.2;
   color: var(--texte);
 }
 
 /* Hiérarchie par la taille seule (une seule graisse sur le site). */
 h1 {
-  font-size: clamp(2.125rem, 1.6rem + 2vw, 3rem);
-  line-height: 1.15;
+  font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   margin-block: 0 1rem;
 }
 
 h2 {
-  font-size: 1.875rem;
-  margin-block: 2.75rem 0.75rem;
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  margin-block: 3rem 0.75rem;
 }
 
 h3 {
@@ -449,27 +566,51 @@ h3 .icone-titre {
 strong {
   padding-inline: 0.2em;
   border-radius: 0.2em;
-  background: var(--deco-2);
+  background: var(--surlignage);
   color: var(--texte);
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
 }
 
 .chapo {
-  font-size: 1.1875rem;
+  font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
   color: var(--texte-doux);
+}
+
+/* Surtitre : petit texte espacé, en vert, introduit par un trait décoratif. */
+.surtitre {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.75rem;
+  color: var(--primaire);
+  font-size: 0.9375rem;
+  letter-spacing: 0.08em;
+}
+
+.surtitre::before {
+  content: "";
+  flex: none;
+  width: 2rem;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--accent);
 }
 
 /* --- Composants ---------------------------------------------------------- */
 
 .bouton {
-  display: inline-block;
-  padding: 0.75rem 1.25rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
   border: 2px solid var(--primaire);
-  border-radius: 0.375rem;
+  border-radius: var(--rayon-petit);
   background: var(--primaire);
   color: var(--fond);
   text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .bouton:hover {
@@ -477,6 +618,8 @@ strong {
   border-color: var(--primaire-fonce);
   color: var(--fond);
   text-decoration: underline;
+  transform: translateY(-1px);
+  box-shadow: var(--ombre-survol);
 }
 
 .bouton--secondaire {
@@ -485,33 +628,42 @@ strong {
 }
 
 .bouton--secondaire:hover {
-  background: var(--fond-alt);
-  color: var(--primaire-fonce);
+  background: var(--primaire);
+  border-color: var(--primaire);
+  color: var(--fond);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-block: 1.5rem;
+  gap: 0.75rem 1rem;
+  margin-block: 2rem 0;
   padding: 0;
   list-style: none;
 }
 
 .cartes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
-  gap: 1.25rem;
-  margin: 1.5rem 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
   padding: 0;
   list-style: none;
 }
 
 .carte {
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--bordure);
-  border-radius: 0.5rem;
-  background: var(--fond-alt);
+  padding: 2rem 1.75rem;
+  border: 1px solid var(--bordure-douce);
+  border-radius: var(--rayon);
+  background: var(--carte);
+  box-shadow: var(--ombre);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.carte:hover {
+  border-color: var(--accent);
+  box-shadow: var(--ombre-survol);
+  transform: translateY(-4px);
 }
 
 .carte h3 {
@@ -591,14 +743,55 @@ dl.coordonnees dd {
 /* --- Pied de page -------------------------------------------------------- */
 
 .pied {
-  border-top: 1px solid var(--bordure);
-  background: var(--fond-alt);
-  padding-block: 1.5rem;
   font-size: 0.9375rem;
 }
 
-.pied p {
-  margin: 1rem 0 0;
+/* Fond encore plus profond que les autres bandes sombres. */
+.pied.encre {
+  --fond: #060e0a;
+  border-top: 1px solid var(--bordure-douce);
+}
+
+.pied__grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: 2rem 3rem;
+  padding-block: 3rem 2rem;
+}
+
+.pied__marque p {
+  margin: 0 0 0.75rem;
+  color: var(--texte-doux);
+}
+
+.pied .pied__nom {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--texte);
+  font-size: 1.1875rem;
+}
+
+.pied__nom svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--primaire);
+}
+
+.pied__liens ul {
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pied .liens-profil {
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.pied__bas p {
+  margin: 0;
+  padding-block: 1.25rem 1.75rem;
+  border-top: 1px solid var(--bordure-douce);
   color: var(--texte-doux);
 }
 
@@ -617,7 +810,7 @@ dl.coordonnees dd {
   min-height: 2.75rem;
   padding: 0.5rem 0.875rem;
   border: 2px solid var(--primaire);
-  border-radius: 0.375rem;
+  border-radius: var(--rayon-petit);
   background: var(--fond);
   color: var(--primaire);
   font: inherit;
@@ -640,6 +833,7 @@ dl.coordonnees dd {
 
   .js .navigation__liste {
     flex-direction: column;
+    align-items: flex-start;
     gap: 0;
     margin-top: 0.5rem;
   }
@@ -655,8 +849,9 @@ dl.coordonnees dd {
   padding: 0.25rem 0.5rem;
   border: 0;
   background: none;
-  color: var(--texte);
+  color: var(--texte-doux);
   font: inherit;
+  font-size: 0.9375rem;
   cursor: pointer;
 }
 
@@ -693,6 +888,7 @@ dl.coordonnees dd {
 }
 
 .interrupteur:hover .interrupteur__libelle {
+  color: var(--texte);
   text-decoration: underline;
 }
 
@@ -704,6 +900,7 @@ dl.coordonnees dd {
   background: none;
   color: var(--primaire);
   font: inherit;
+  text-align: start;
   text-decoration: underline;
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.18em;
@@ -975,75 +1172,220 @@ legend {
   color: var(--erreur);
 }
 
-/* --- Zone d'accueil (hero) ---------------------------------------------- */
+/* --- Accueil : héros et sections -------------------------------------- */
+
+.bande {
+  position: relative;
+}
+
+.section {
+  padding-block: clamp(3.5rem, 2.5rem + 4vw, 5.5rem);
+}
+
+.section--alt {
+  background: var(--fond-alt);
+}
+
+.section__entete {
+  max-width: 46rem;
+  margin-bottom: 2.5rem;
+}
+
+.section__entete h2 {
+  margin-top: 0;
+}
+
+.section__entete p:last-child {
+  margin-bottom: 0;
+}
 
 .hero {
+  overflow: hidden;
+  border-bottom: 1px solid var(--bordure-douce);
+  padding-block: clamp(3.5rem, 2rem + 6vw, 7rem);
+}
+
+.hero__grille {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  gap: 2rem;
-  margin-block: 1rem 3rem;
+  gap: 3rem;
 }
 
-@media (min-width: 52em) {
-  .hero {
+@media (min-width: 56em) {
+  .hero__grille {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 1.5rem + 2.2vw, 3.125rem);
-  line-height: 1.15;
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
 }
 
-/* Surtitre : simple texte introduit par un trait décoratif (rien qui
-   ressemble à un bouton). */
-.hero__surtitre {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0 0 0.75rem;
+.hero h1 .accent-texte {
   color: var(--primaire);
-  font-size: 1.125rem;
-  letter-spacing: 0.02em;
 }
 
-.hero__surtitre::before {
-  content: "";
-  flex: none;
-  width: 2.5rem;
-  height: 0.25rem;
-  border-radius: 0.25rem;
-  background: var(--accent);
+.hero .chapo {
+  max-width: 36rem;
 }
 
 .hero__illustration {
   width: 100%;
-  max-width: 22rem;
+  max-width: 24rem;
   height: auto;
   justify-self: center;
 }
 
-/* --- Cartes avec icône ---------------------------------------------------- */
+/* Petits indicateurs sous l'accroche du héros. */
+.reperes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
+  margin: 2.5rem 0 0;
+  padding: 1.5rem 0 0;
+  border-top: 1px solid var(--bordure-douce);
+  list-style: none;
+}
 
+.reperes li {
+  display: flex;
+  flex-direction: column;
+  color: var(--texte-doux);
+  font-size: 0.9375rem;
+}
+
+.reperes .reperes__valeur {
+  color: var(--texte);
+  font-size: 1.5rem;
+}
+
+/* Icône des cartes : pastille arrondie teintée. */
 .icone {
-  display: inline-grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  margin-bottom: 0.75rem;
-  border-radius: 0.75rem;
-  background: var(--primaire);
-  color: var(--fond);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin-bottom: 1.25rem;
+  border-radius: var(--rayon-petit);
+  background: var(--halo);
+  color: var(--primaire);
 }
 
 .icone svg {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: 1.875rem;
+  height: 1.875rem;
 }
 
-.carte {
-  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.06);
+.carte__lien {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+/* Points forts numérotés (01, 02, 03) : liste ordonnée, numéros décoratifs. */
+.points-forts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: point;
+}
+
+.points-forts > li {
+  counter-increment: point;
+  padding-top: 1.25rem;
+  border-top: 3px solid var(--accent);
+}
+
+.points-forts > li::before {
+  content: counter(point, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--primaire);
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.points-forts h3 {
+  margin-top: 0;
+}
+
+.points-forts p {
+  margin-bottom: 0;
+  color: var(--texte-doux);
+}
+
+/* Présentation : texte et liens côte à côte sur grand écran. */
+.presentation {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem 4rem;
+  align-items: start;
+}
+
+@media (min-width: 56em) {
+  .presentation {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.encart {
+  padding: 1.75rem;
+  border: 1px solid var(--bordure-douce);
+  border-radius: var(--rayon);
+  background: var(--carte);
+  box-shadow: var(--ombre);
+}
+
+.encart + .encart {
+  margin-top: 1.5rem;
+}
+
+.encart h2,
+.encart h3 {
+  margin-top: 0;
+  font-size: 1.375rem;
+}
+
+.encart > :last-child {
+  margin-bottom: 0;
+}
+
+/* Bande d'appel à l'action. */
+.appel {
+  text-align: center;
+}
+
+.appel .section__entete {
+  margin-inline: auto;
+}
+
+.appel .actions {
+  justify-content: center;
+}
+
+/* --- Contact : formulaire et encarts ------------------------------------- */
+
+.contact-grille {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3rem 4rem;
+  align-items: start;
+}
+
+@media (min-width: 60em) {
+  .contact-grille {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+}
+
+.contact-formulaire > h2:first-child {
+  margin-top: 0;
 }
 
 /* --- Exemples de livrables ------------------------------------------------- */
@@ -1255,4 +1597,26 @@ thead th {
   gap: 0.75rem 2rem;
   padding: 0;
   list-style: none;
+}
+
+.liens-profil--colonne {
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.note-perimetre {
+  max-width: var(--largeur-texte);
+  margin-top: 2.5rem;
+}
+
+/* Coordonnées dans un encart étroit : intitulé au-dessus de la valeur. */
+.encart dl.coordonnees {
+  grid-template-columns: 1fr;
+  gap: 0.25rem;
+}
+
+.encart dl.coordonnees dd {
+  margin-bottom: 0.75rem;
+  padding-inline-start: 1.75rem;
 }

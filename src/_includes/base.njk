@@ -1,12 +1,15 @@
+{#- Pages PHP (formulaire de contact) : le traitement a lieu avant tout affichage. -#}
+{%- set urlPage = page.url | replace("index.php", "") -%}
+{%- if prologuePhp %}{{ prologuePhp | safe }}{% endif -%}
 <!DOCTYPE html>
 <html lang="{{ site.langue }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if page.url == "/" %}{{ site.nom }} – {{ site.accroche }}{% else %}{{ title }} – {{ site.nom }}{% endif %}</title>
+  <title>{% if prologuePhp %}<?= $formulaire->prefixeTitre() ?>{% endif %}{% if page.url == "/" %}{{ site.nom }} – {{ site.accroche }}{% else %}{{ title }} – {{ site.nom }}{% endif %}</title>
   <meta name="description" content="{{ description }}">
-  {#- GitHub Pages ne permet pas d'en-têtes HTTP personnalisés : la politique de sécurité est déclarée ici. -#}
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self' {{ site.formulaireContact.action | origine }}; base-uri 'self'">
+  {#- Politique de sécurité du contenu, doublée par un en-tête HTTP dans .htaccess (LWS/Apache). -#}
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'">
   {#- Script bloquant volontairement : applique les préférences d'affichage avant le rendu (pas de flash). -#}
   <script src="/assets/js/preferences-init.js"></script>
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -21,7 +24,7 @@
     </ul>
   </nav>
 
-  <header class="entete">
+  <header class="entete encre">
     <div class="conteneur entete__interieur">
       <p class="logo">
         <a href="/">
@@ -40,7 +43,7 @@
         </button>
         <ul id="menu-principal" class="navigation__liste">
           {%- for lien in site.navigation %}
-          <li><a href="{{ lien.url }}"{% if page.url == lien.url %} aria-current="page"{% endif %}>{{ lien.libelle }}</a></li>
+          <li><a href="{{ lien.url }}"{% if urlPage == lien.url %} aria-current="page"{% endif %}>{{ lien.libelle }}</a></li>
           {%- endfor %}
         </ul>
       </nav>
@@ -54,27 +57,43 @@
     </div>
   </header>
 
-  <main id="contenu" class="conteneur contenu" tabindex="-1">
-    {%- if page.url != "/" %}
-    <nav class="fil-ariane" aria-label="Fil d'Ariane">
-      <ol>
-        <li><a href="/">Accueil</a></li>
-        {%- if parent %}
-        <li><a href="{{ parent.url }}">{{ parent.titre }}</a></li>
-        {%- endif %}
-        <li><a href="{{ page.url }}" aria-current="page">{{ titreCourt or title }}</a></li>
-      </ol>
-    </nav>
-    {%- endif %}
+  <main id="contenu" class="contenu{% if page.url == '/' %} contenu--accueil{% endif %}" tabindex="-1">
+    {%- if page.url == "/" %}
     {{ content | safe }}
+    {%- else %}
+    <div class="intro encre">
+      <div class="conteneur">
+        <nav class="fil-ariane" aria-label="Fil d'Ariane">
+          <ol>
+            <li><a href="/">Accueil</a></li>
+            {%- if parent %}
+            <li><a href="{{ parent.url }}">{{ parent.titre }}</a></li>
+            {%- endif %}
+            <li><a href="{{ urlPage }}" aria-current="page">{{ titreCourt or title }}</a></li>
+          </ol>
+        </nav>
+        <h1>{{ h1 or title }}</h1>
+        {%- if chapo %}
+        <p class="chapo">{{ chapo | safe }}</p>
+        {%- endif %}
+      </div>
+    </div>
+    <div class="conteneur corps">
+      {{ content | safe }}
+    </div>
+    {%- endif %}
   </main>
 
-  <footer class="pied">
-    <div class="conteneur">
-      <nav aria-label="Liens de pied de page">
+  <footer class="pied encre">
+    <div class="conteneur pied__grille">
+      <div class="pied__marque">
+        <p class="pied__nom">{%- include "logo.svg.njk" %}<span>{{ site.nom }}</span></p>
+        <p>{{ site.accroche }}. Audits RGAA et accompagnement pour les sites et applications web.</p>
+      </div>
+      <nav class="pied__liens" aria-label="Liens de pied de page">
         <ul>
           {%- for lien in site.piedDePage %}
-          <li><a href="{{ lien.url }}"{% if page.url == lien.url %} aria-current="page"{% endif %}>{{ lien.libelle }}</a></li>
+          <li><a href="{{ lien.url }}"{% if urlPage == lien.url %} aria-current="page"{% endif %}>{{ lien.libelle }}</a></li>
           {%- endfor %}
           <li><button type="button" class="lien-bouton" data-ouvre-dialogue="parametres-affichage" aria-haspopup="dialog" hidden>Paramètres d'affichage</button></li>
         </ul>
@@ -82,7 +101,10 @@
       <ul class="liens-profil pied__profil">
         <li><a class="avec-icone" href="{{ site.liens.linkedin }}">{% include "icones/linkedin.svg" %}<span>LinkedIn</span></a></li>
         <li><a class="avec-icone" href="{{ site.liens.cv }}">{% include "icones/cv.svg" %}<span>CV</span></a></li>
+        <li><a class="avec-icone" href="/contact/">{% include "icones/courriel.svg" %}<span>Contact</span></a></li>
       </ul>
+    </div>
+    <div class="conteneur pied__bas">
       <p>© {{ "" | annee }} {{ site.nom }}</p>
     </div>
   </footer>

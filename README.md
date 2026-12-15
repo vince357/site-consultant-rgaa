@@ -2,7 +2,7 @@
 
 Site professionnel de Vincent de La Fonchais, consultant et auditeur en accessibilité numérique (RGAA).
 
-Site 100 % statique généré avec [Eleventy](https://www.11ty.dev/) : le résultat n'est que du HTML, du CSS et un peu de JavaScript en amélioration progressive, sans cookie ni outil de mesure d'audience. Aucun code ne s'exécute sur le serveur : le site est publié sur GitHub Pages, et pourrait l'être sur n'importe quel hébergement. Le formulaire de contact est un formulaire HTML classique dont l'envoi est traité par un service externe (voir plus bas).
+Site statique généré avec [Eleventy](https://www.11ty.dev/) : HTML, CSS et un peu de JavaScript en amélioration progressive, sans cookie ni outil de mesure d'audience. Seul le formulaire de contact s'exécute sur le serveur, en PHP, pour garder la maîtrise des messages sans service tiers. Le site est hébergé en France chez [LWS](https://www.lws.fr/hebergement_web.php) (hébergement mutualisé Apache + PHP).
 
 ## Pages
 
@@ -12,13 +12,13 @@ Site 100 % statique généré avec [Eleventy](https://www.11ty.dev/) : le résul
 | Offre (onglets + FAQ en accordéon) | `src/offre.md` |
 | Méthode d'audit | `src/methode.md` |
 | Exemples de livrables (société fictive ACME) | `src/exemples/` |
-| Contact (formulaire) | `src/contact.md`, `src/contact/merci.md` |
+| Contact (formulaire traité en PHP) | `src/contact.njk` → `contact/index.php`, `src/contact/merci.md` |
 | Mentions légales | `src/mentions-legales.md` |
 | Déclaration d'accessibilité | `src/accessibilite.md` |
 | Plan du site | `src/plan-du-site.md` |
 | Page 404 | `src/404.md` |
 
-Le gabarit commun (en-tête, menu, interrupteur de thème, fil d'Ariane, pied de page) est dans `src/_includes/base.njk`, la fenêtre « Paramètres d'affichage » dans `src/_includes/parametres-affichage.njk`. Le nom du site, le menu et les liens de pied de page sont dans `src/_data/site.json`.
+Le gabarit commun (en-tête, menu, interrupteur de thème, bandeau de titre avec fil d'Ariane, pied de page) est dans `src/_includes/base.njk`. Le titre principal et le chapô des pages intérieures sont dans leur en-tête (`title`, ou `h1` s'il diffère, et `chapo`), la fenêtre « Paramètres d'affichage » dans `src/_includes/parametres-affichage.njk`. Le nom du site, le menu et les liens de pied de page sont dans `src/_data/site.json`.
 
 ## Composants (motifs ARIA Authoring Practices Guide)
 
@@ -35,17 +35,17 @@ Chaque composant est fonctionnel sans JavaScript (contenu visible, formulaire en
 
 Thème : sans choix explicite, le site suit le réglage du système (`prefers-color-scheme`), y compris s'il change pendant la visite. Un choix fait avec l'interrupteur ou dans les paramètres d'affichage est mémorisé dans le navigateur (`localStorage`) ; « Identique au système » dans les paramètres annule ce choix.
 
-## Formulaire de contact
+## Formulaire de contact (PHP)
 
-Le formulaire fonctionne « à l'ancienne » : envoi HTML classique en `POST`, rechargement de page, et donc sans JavaScript. Le traitement est assuré par [Formward](https://formward.eu/) (données hébergées en Suède, offre gratuite jusqu'à 50 messages par mois), qui envoie chaque message par courriel puis redirige vers `/contact/merci/`.
+Le formulaire fonctionne « à l'ancienne » : envoi HTML classique en `POST` vers `/contact/`, donc aussi sans JavaScript. La page `contact/index.php` (générée par Eleventy à partir de `src/contact.njk`) inclut `prive/contact.php` avant tout affichage :
 
-Mise en service :
+- **validation côté serveur**, identique à celle du navigateur : chaque erreur indique le problème, le format attendu et un exemple (critère RGAA 11.11), est reliée à son champ (`aria-describedby`, `aria-invalid`) et reprise dans un récapitulatif avec liens ; le titre de la page signale les erreurs ; les valeurs saisies sont conservées ;
+- **envoi** par la fonction `mail()` de PHP, puis redirection vers `/contact/merci/` (Post/Redirect/Get) ;
+- **anti-spam** sans cookie ni service tiers : champ piège invisible, jeton signé qui refuse les envois en moins de 3 secondes ou après 2 heures, 5 envois au plus par heure et par connexion, 3 liens au plus par message.
 
-1. Créer un compte et un formulaire sur formward.eu, avec l'adresse de réception des messages.
-2. Dans ses réglages, déclarer l'adresse publique du site dans les origines autorisées (`https://vince357.github.io`, puis le nom de domaine), sinon la redirection vers `/contact/merci/` est refusée.
-3. Dans `src/_data/site.json`, remplacer `FORM_ID` dans `formulaireContact.action`.
+Configuration : `src/prive/config.exemple.php` décrit les réglages. Le vrai fichier `prive/config.php` n'est **jamais versionné** (le dépôt est public) : en production, il est écrit par le workflow à partir des secrets GitHub ; en local, on peut le créer en copiant le modèle. Sans `config.php`, les messages sont enregistrés dans `prive/messages/` au lieu d'être envoyés. Le dossier `prive/` est fermé au Web par son `.htaccess`.
 
-Champs spéciaux utilisés : `email` (adresse de réponse), `_subject` (objet du courriel), `_redirect` (page de confirmation), `_gotcha` (champ piège anti-robots, placé hors écran). Pour changer de service, il suffit de modifier l'adresse `action` et ces noms de champs.
+Les blocs PHP du gabarit (`<?= … ?>`) sont protégés des retouches typographiques automatiques (espaces insécables, liens vers les critères).
 
 ## Adresse électronique protégée
 
@@ -85,11 +85,12 @@ Avant la mise en ligne, aucun de ces marqueurs ne doit subsister. Pensez aussi �
 
 ## Développement
 
-Prérequis : Node.js 20 ou plus.
+Prérequis : Node.js 20 ou plus et PHP 8.1 ou plus (sur Mac : `brew install php`), utilisé par `npm run php` et par les tests.
 
 ```sh
 npm install
-npm start          # serveur local avec rechargement : http://localhost:8080
+npm start          # serveur Eleventy avec rechargement : http://localhost:8080 (sans PHP : le formulaire n'y fonctionne pas)
+npm run php        # site complet avec le formulaire, via le serveur intégré de PHP : http://localhost:8000
 npm run build      # génère le site dans _site/
 npm run check      # build + validation HTML + tests d'accessibilité + tests des composants
 ```
@@ -98,9 +99,12 @@ npm run check      # build + validation HTML + tests d'accessibilité + tests de
 
 - **html-validate** avec les règles recommandées et d'accessibilité ;
 - **axe-core** sur chaque page, en thème clair et sombre (règles WCAG A et AA), et absence de défilement horizontal à 320 px ;
-- **tests des composants** au clavier : rôles et états ARIA, flèches/Début/Fin des onglets, Échap et retour du focus de la modale et du menu, erreurs du formulaire, envoi en POST classique, fonctionnement sans JavaScript, puis axe-core sur chaque état ouvert.
+- **tests des composants** au clavier : rôles et états ARIA, flèches/Début/Fin des onglets, Échap et retour du focus de la modale et du menu, erreurs du formulaire, envoi en POST classique, fonctionnement sans JavaScript, puis axe-core sur chaque état ouvert ;
+- **formulaire PHP** : validation par le serveur (erreurs, valeurs conservées et échappées, html-validate sur la page renvoyée), robots ignorés, dossier `prive/` inaccessible.
 
-Les mêmes vérifications tournent à chaque envoi sur `master` (GitHub Actions), avant la publication. Elles ne remplacent pas un audit manuel RGAA.
+Les tests servent le site avec le serveur intégré de PHP (`scripts/serveur.js`, `scripts/routeur-php.php`, qui reproduit les règles du `.htaccess`).
+
+Les mêmes vérifications tournent à chaque envoi sur `master` (GitHub Actions), avant la mise en ligne. Elles ne remplacent pas un audit manuel RGAA.
 
 ## Choix d'accessibilité
 
@@ -112,11 +116,25 @@ Les mêmes vérifications tournent à chaque envoi sur `master` (GitHub Actions)
 - Unités relatives, recomposition sans défilement horizontal à 320 px, respect de `prefers-reduced-motion`.
 - Paramètres d'affichage : taille du texte et espacement du texte (critère RGAA 10.12).
 
-## Mise en ligne (GitHub Pages)
+## Mise en ligne (LWS)
 
-Chaque envoi sur `master` lance `.github/workflows/deploiement.yml` : vérifications, puis publication si tout passe.
+Chaque envoi sur `master` lance `.github/workflows/deploiement.yml` : vérifications, puis, si tout passe, génération du site, écriture de `prive/config.php` à partir des secrets et envoi des fichiers dans `/htdocs` par FTP chiffré (FTPS) ou SFTP, avec `lftp`. Les messages et compteurs du formulaire présents sur le serveur ne sont jamais touchés. Les fichiers supprimés du site ne sont pas effacés du serveur : les retirer à la main si besoin.
 
-- **Activation (une seule fois)** : Settings › Pages › Build and deployment › Source : **GitHub Actions**.
-- Adresse sans domaine : https://vince357.github.io/site-consultant-rgaa/ (le préfixe de chemin est géré automatiquement).
-- **Nom de domaine personnalisé** : le saisir dans Settings › Pages › Custom domain, puis chez le registraire créer les enregistrements DNS indiqués par la [documentation GitHub](https://docs.github.com/fr/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) (un `CNAME` `www` vers `vince357.github.io`, et pour le domaine nu les enregistrements `A`/`AAAA` de GitHub). Cocher ensuite « Enforce HTTPS ». Les liens du site s'adaptent seuls au nouveau domaine au déploiement suivant ; penser à ajouter le domaine dans les origines autorisées de Formward.
-- GitHub Pages n'accepte pas d'en-têtes HTTP personnalisés : la politique de sécurité du contenu (CSP) est déclarée dans une balise `<meta>` de `src/_includes/base.njk`.
+À faire une seule fois, dans GitHub › Settings › Secrets and variables › Actions :
+
+| Type | Nom | Contenu |
+| --- | --- | --- |
+| Secret | `FTP_HOTE` | serveur FTP indiqué dans l'espace client LWS (par exemple `ftp.votre-domaine.fr`) |
+| Secret | `FTP_UTILISATEUR`, `FTP_MOT_DE_PASSE` | identifiants FTP LWS |
+| Secret | `CONTACT_DESTINATAIRE` | adresse qui reçoit les messages |
+| Secret | `CONTACT_EXPEDITEUR` | adresse d'envoi, sur le domaine hébergé chez LWS (par exemple `site@votre-domaine.fr`) |
+| Secret | `CONTACT_SECRET` | longue chaîne aléatoire : `php -r 'echo bin2hex(random_bytes(32)), "\n";'` |
+| Variable | `SITE_URL` | adresse publique, par exemple `https://votre-domaine.fr` |
+| Variable (facultative) | `FTP_PROTOCOLE` | `ftp` (FTPS, par défaut) ou `sftp` si l'offre LWS le permet |
+| Variable (facultative) | `FTP_DOSSIER` | dossier du site sur le serveur, `/htdocs` par défaut |
+
+Tant que `FTP_HOTE` n'est pas renseigné, le déploiement est ignoré (les vérifications tournent quand même).
+
+Côté LWS : activer le certificat SSL gratuit du domaine, puis décommenter dans `src/.htaccess` la redirection vers HTTPS. Le `.htaccess` déclare aussi la politique de sécurité du contenu (CSP) et d'autres en-têtes de sécurité, la page 404 et la mise en cache.
+
+L'ancienne publication sur GitHub Pages n'est plus mise à jour : la désactiver dans Settings › Pages une fois le site en ligne chez LWS.

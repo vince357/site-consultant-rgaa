@@ -2,11 +2,9 @@
 title: Méthode d'audit
 description: Les étapes d'un audit de conformité RGAA, de la définition de l'échantillon à la déclaration d'accessibilité.
 permalink: /methode/
+h1: "Méthode d'audit RGAA"
+chapo: "Une démarche rigoureuse et transparente, fondée sur la méthodologie officielle du RGAA."
 ---
-
-# Méthode d'audit RGAA
-
-<p class="chapo">Une démarche rigoureuse et transparente, fondée sur la méthodologie officielle du RGAA.</p>
 
 ## <span class="icone-titre">{% include "icones/livre.svg" %}</span>Le référentiel
 

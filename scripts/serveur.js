@@ -1,29 +1,41 @@
-// Petit serveur statique pour les tests (sert le dossier _site).
-import { createServer } from "node:http";
-import { readFile } from "node:fs/promises";
-import { extname, join } from "node:path";
+// Serveur de test : le serveur intégré de PHP sert le dossier _site, comme
+// l'hébergement LWS (pages statiques + formulaire de contact en PHP).
+// Les messages du formulaire sont enregistrés dans un dossier temporaire au
+// lieu d'être envoyés par courriel.
+import { spawn } from "node:child_process";
+import { mkdtempSync } from "node:fs";
+import { createServer } from "node:net";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
-const types = {
-  ".html": "text/html; charset=utf-8",
-  ".css": "text/css",
-  ".js": "text/javascript",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-};
-
-export async function demarrerServeur(racine) {
-  const serveur = createServer(async (req, res) => {
-    let chemin = decodeURIComponent(new URL(req.url, "http://x").pathname);
-    if (chemin.endsWith("/")) chemin += "index.html";
-    try {
-      const corps = await readFile(join(racine, chemin));
-      res.writeHead(200, { "Content-Type": types[extname(chemin)] ?? "application/octet-stream" });
-      res.end(corps);
-    } catch {
-      res.writeHead(404).end("Introuvable");
-    }
+async function portLibre() {
+  return new Promise((ok) => {
+    const s = createServer().listen(0, "127.0.0.1", () => {
+      const { port } = s.address();
+      s.close(() => ok(port));
+    });
   });
-  await new Promise((ok) => serveur.listen(0, "127.0.0.1", ok));
-  return { base: `http://127.0.0.1:${serveur.address().port}`, fermer: () => serveur.close() };
+}
+
+export async function demarrerServeur(racine, { delaiMin = "0" } = {}) {
+  const port = await portLibre();
+  const routeur = new URL("./routeur-php.php", import.meta.url).pathname;
+  const processus = spawn("php", ["-S", `127.0.0.1:${port}`, "-t", racine, routeur], {
+    env: { ...process.env, CONTACT_MODE: "fichier", CONTACT_DELAI_MIN: delaiMin, CONTACT_TMP: mkdtempSync(join(tmpdir(), "contact-")) },
+    stdio: ["ignore", "ignore", "pipe"],
+  });
+  processus.on("error", (e) => {
+    console.error(`Impossible de lancer PHP (${e.message}). PHP 8.1 ou plus doit être installé.`);
+    process.exit(1);
+  });
+  const base = `http://127.0.0.1:${port}`;
+  for (let i = 0; i < 50; i++) {
+    try {
+      await fetch(base + "/");
+      break;
+    } catch {
+      await new Promise((ok) => setTimeout(ok, 100));
+    }
+  }
+  return { base, fermer: () => processus.kill() };
 }

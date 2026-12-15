@@ -38,10 +38,6 @@
       "libelle": "Plan du site"
     }
   ],
-  "formulaireContact": {
-    "_commentaire": "Formulaire traité par un service externe (Formward, données hébergées en Suède). Remplacer FORM_ID par l'identifiant du formulaire créé sur formward.eu, et déclarer l'adresse publique du site dans ses origines autorisées.",
-    "action": "https://forms.formward.eu/f/FORM_ID"
-  },
   "liens": {
     "linkedin": "https://www.linkedin.com/in/vincent-de-la-fonchais/",
     "cv": "https://vince357.github.io/mon-cv-et-linkedin/cv-sources/cv.html",

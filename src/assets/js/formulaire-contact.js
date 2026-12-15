@@ -1,7 +1,8 @@
 // Formulaire de contact : validation accessible avant l'envoi.
-// L'envoi reste un envoi HTML classique (POST + rechargement de page) vers le
-// service de formulaires, qui redirige ensuite vers /contact/merci/.
-// - Sans JavaScript : validation native du navigateur, puis envoi.
+// L'envoi reste un envoi HTML classique (POST + rechargement de page) vers
+// /contact/ : le serveur (PHP) valide à nouveau, envoie le message puis
+// redirige vers /contact/merci/, ou réaffiche la page avec les erreurs.
+// - Sans JavaScript : validation native du navigateur, puis validation serveur.
 // - Avec JavaScript : messages d'erreur liés à chaque champ (aria-describedby
 //   + aria-invalid), récapitulatif des erreurs avec liens vers les champs et
 //   focus sur ce récapitulatif ; si tout est valide, l'envoi se fait normalement.
@@ -43,6 +44,16 @@ export function initFormulaireContact() {
   if (!formulaire) return;
   const recapitulatif = formulaire.querySelector("[data-recapitulatif-erreurs]");
   formulaire.noValidate = true;
+
+  // Page réaffichée par le serveur avec des erreurs : le focus va au
+  // récapitulatif, une fois le défilement vers l'ancre #formulaire terminé
+  // (le navigateur remettrait sinon le focus au début de la page).
+  if (!recapitulatif.hidden) {
+    const titre = recapitulatif.querySelector("h2");
+    const focaliser = () => setTimeout(() => titre?.focus(), 0);
+    if (document.readyState === "complete") focaliser();
+    else window.addEventListener("load", focaliser, { once: true });
+  }
 
   // Une fois signalée, une erreur est mise à jour pendant la correction.
   formulaire.addEventListener("input", (evenement) => {

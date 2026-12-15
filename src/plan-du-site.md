@@ -4,8 +4,6 @@ description: Liste de toutes les pages du site.
 permalink: /plan-du-site/
 ---
 
-# Plan du site
-
 - [Accueil](/)
 - [Offre](/offre/)
 - [Méthode d'audit](/methode/)

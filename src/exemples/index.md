@@ -2,11 +2,8 @@
 title: Exemples de livrables
 description: Exemples de grille et de rapport d'audit RGAA, de déclaration d'accessibilité et de schéma pluriannuel, réalisés pour une société fictive.
 permalink: /exemples/
+chapo: "Pour savoir à quoi vous attendre, voici des exemples de documents remis à l'issue d'une mission, réalisés pour ACME, une société fictive."
 ---
-
-# Exemples de livrables
-
-<p class="chapo">Pour savoir à quoi vous attendre, voici des exemples de documents remis à l'issue d'une mission, réalisés pour ACME, une société fictive.</p>
 
 <p class="mention-fictive"><strong>Exemples fictifs.</strong> La société ACME, son site et les résultats présentés sont inventés pour l'illustration. Seuls les intitulés des critères sont ceux du RGAA 4.1.2.</p>
 

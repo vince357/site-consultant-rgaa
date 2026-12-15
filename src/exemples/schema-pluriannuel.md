@@ -4,9 +4,8 @@ titreCourt: Schéma pluriannuel
 description: Exemple fictif de schéma pluriannuel de mise en accessibilité 2027-2029 pour la société ACME.
 permalink: /exemples/schema-pluriannuel/
 parent: { url: "/exemples/", titre: "Exemples de livrables" }
+h1: "Exemple de schéma pluriannuel de mise en accessibilité"
 ---
-
-# Exemple de schéma pluriannuel de mise en accessibilité
 
 <p class="mention-fictive"><strong>Exemple fictif.</strong> La société ACME, ses services et les chiffres de ce schéma sont inventés pour l'illustration.</p>
 

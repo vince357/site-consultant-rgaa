@@ -171,24 +171,21 @@ await test("Formulaire de contact : erreurs liées aux champs, récapitulatif, f
   verifier((await attr(page, "#nom", "aria-invalid")) === null, "l'erreur doit disparaître une fois corrigée");
 });
 
-await test("Formulaire de contact : envoi HTML classique (POST) vers le service, champs attendus", grand, async (page) => {
+await test("Formulaire de contact : envoi HTML classique (POST) traité en PHP, puis page de confirmation", grand, async (page) => {
   let requete = null;
-  await page.route("https://forms.formward.eu/**", async (route) => {
-    requete = route.request();
-    await route.fulfill({ status: 302, headers: { Location: base + "/contact/merci/" } });
-  });
+  page.on("request", (r) => { if (r.method() === "POST") requete = r; });
   await page.goto(base + "/contact/");
   await page.locator("#nom").fill("Camille Test");
   await page.locator("#courriel").fill("camille@example.org");
   await page.locator("#message").fill("Bonjour, ceci est un test.");
   await page.locator("form [type='submit']").click();
-  await page.waitForURL("**/contact/merci/");
-  verifier(requete?.method() === "POST", "un POST classique est attendu");
+  await page.waitForURL("**/contact/merci/**");
+  verifier(requete?.url().startsWith(base + "/contact/"), "un POST classique vers /contact/ est attendu");
   const donnees = new URLSearchParams(requete.postData());
-  for (const [cle, valeur] of [["nom", "Camille Test"], ["email", "camille@example.org"], ["_gotcha", ""]]) {
+  for (const [cle, valeur] of [["nom", "Camille Test"], ["email", "camille@example.org"], ["site_internet", ""]]) {
     verifier(donnees.get(cle) === valeur, `champ ${cle} : « ${donnees.get(cle)} » au lieu de « ${valeur} »`);
   }
-  verifier(donnees.get("_redirect")?.endsWith("/contact/merci/"), "champ _redirect attendu");
+  verifier(/^\d{10}\.[a-f0-9]{64}$/.test(donnees.get("jeton") ?? ""), "jeton anti-robots attendu");
   await axe(page, "page de confirmation");
 });
 
@@ -197,6 +194,56 @@ await test("Formulaire de contact : fonctionne sans JavaScript (validation nativ
   const valide = await page.locator("form").evaluate((f) => f.checkValidity());
   verifier(!valide, "le formulaire vide doit être bloqué par la validation native");
   verifier(await page.locator("#menu-principal").isVisible(), "le menu doit rester visible sans JavaScript");
+});
+
+await test("Formulaire de contact : validation par le serveur (PHP), erreurs accessibles et valeurs conservées", grand, async (page) => {
+  // On contourne la validation du navigateur et le JavaScript du site pour
+  // vérifier ce que renvoie le serveur seul.
+  await page.route("**/assets/js/main.js", (route) => route.fulfill({ contentType: "text/javascript", body: "" }));
+  await page.goto(base + "/contact/");
+  await page.locator("form").evaluate((f) => (f.noValidate = true));
+  await page.locator("#nom").fill("Camille Test");
+  await page.locator("#courriel").fill("pas-une-adresse");
+  await page.locator("#message").fill("Un message <b>avec</b> des « guillemets » & caractères spéciaux.");
+  await page.locator("form [type='submit']").click();
+  await page.waitForLoadState();
+  verifier(/^Erreur – Contact/.test(await page.title()), `le titre doit signaler l'erreur : « ${await page.title()} »`);
+  const recap = page.locator("[data-recapitulatif-erreurs]");
+  verifier(await recap.isVisible(), "le récapitulatif des erreurs doit s'afficher");
+  verifier((await recap.locator("li a[href='#courriel']").count()) === 1, "lien vers le champ en erreur attendu");
+  verifier((await attr(page, "#courriel", "aria-invalid")) === "true", "aria-invalid sur le champ courriel");
+  verifier((await attr(page, "#nom", "aria-invalid")) === null, "pas d'aria-invalid sur un champ correct");
+  const erreur = await page.locator("#courriel-erreur").textContent();
+  verifier(/valide/.test(erreur) && /Format attendu/.test(erreur) && /Exemple/.test(erreur), "erreur + format + exemple attendus (RGAA 11.11)");
+  verifier((await page.locator("#nom").inputValue()) === "Camille Test", "la valeur du nom doit être conservée");
+  verifier((await page.locator("#message").inputValue()).includes("<b>avec</b> des « guillemets » &"), "le message doit être conservé tel quel (et échappé)");
+  verifier((await page.locator("main b").count()) === 0, "le HTML saisi ne doit pas être interprété");
+  await axe(page, "erreurs renvoyées par le serveur");
+});
+
+await test("Formulaire de contact : avec JavaScript, le focus va au récapitulatif renvoyé par le serveur", grand, async (page) => {
+  await page.goto(base + "/contact/");
+  await Promise.all([
+    page.waitForURL("**/contact/#formulaire"),
+    page.locator("form").evaluate((f) => HTMLFormElement.prototype.submit.call(f)).catch(() => {}),
+  ]);
+  await page.waitForFunction(() => document.activeElement?.id === "titre-erreurs", null, { timeout: 3000 }).catch(() => {});
+  verifier(await page.evaluate(() => document.activeElement?.id === "titre-erreurs"), "le focus doit être sur le titre du récapitulatif");
+});
+
+await test("Formulaire de contact : robots ignorés (champ piège), dossier privé inaccessible", grand, async (page) => {
+  const html = await (await fetch(base + "/contact/")).text();
+  const jeton = /name="jeton" value="([^"]+)"/.exec(html)[1];
+  const reponse = await fetch(base + "/contact/", {
+    method: "POST",
+    redirect: "manual",
+    body: new URLSearchParams({ jeton, nom: "Robot", email: "robot@example.org", message: "Achetez", site_internet: "https://spam.example" }),
+  });
+  verifier(reponse.status === 303 && reponse.headers.get("location") === "/contact/merci/", "le robot doit être redirigé comme si l'envoi avait réussi");
+  const prive = await fetch(base + "/prive/contact.php");
+  verifier(prive.status === 403, `prive/ doit être inaccessible (statut ${prive.status})`);
+  const sansJeton = await (await fetch(base + "/contact/", { method: "POST", body: new URLSearchParams({ nom: "A", email: "a@example.org", message: "B" }) })).text();
+  verifier(sansJeton.includes("n'a pas été envoyé") || sansJeton.includes("n&apos;a pas été envoyé"), "un envoi sans jeton valide doit être refusé avec un message");
 });
 
 await test("Paramètres d'affichage depuis les liens d'évitement (clavier)", grand, async (page) => {

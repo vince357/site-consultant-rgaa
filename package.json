@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "start": "eleventy --serve",
+    "php": "eleventy && php -S localhost:8000 -t _site scripts/routeur-php.php",
     "build": "eleventy",
     "lint:html": "html-validate \"_site/**/*.html\"",
     "test:a11y": "node scripts/check-a11y.js",

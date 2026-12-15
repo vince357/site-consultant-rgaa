@@ -1,0 +1,3 @@
+# Dossier privé : code PHP, configuration et messages enregistrés.
+# Jamais accessible depuis le Web (Apache 2.4, utilisé par LWS).
+Require all denied

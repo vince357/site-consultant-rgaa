@@ -4,8 +4,6 @@ description: Déclaration d'accessibilité du site, état de conformité au RGAA
 permalink: /accessibilite/
 ---
 
-# Déclaration d'accessibilité
-
 {{ site.nom }} s'engage à rendre son site internet accessible conformément à l'[article 47 de la loi n° 2005-102 du 11 février 2005]({{ site.liens.loi2005 }}).
 
 Cette déclaration d'accessibilité s'applique au site {% todo "adresse du site" %}.

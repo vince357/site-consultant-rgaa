@@ -2,11 +2,9 @@
 title: Offre
 description: Audit RGAA, audit de contrôle et accompagnement à la mise en conformité en accessibilité numérique.
 permalink: /offre/
+h1: "Offre de services"
+chapo: "Des prestations adaptées à la maturité de votre organisation, du premier diagnostic jusqu'à la conformité, pour vos sites et applications web, sur ordinateur comme sur téléphone."
 ---
-
-# Offre de services
-
-<p class="chapo">Des prestations adaptées à la maturité de votre organisation, du premier diagnostic jusqu'à la conformité, pour vos sites et applications web, sur ordinateur comme sur téléphone.</p>
 
 ## <span class="icone-titre">{% include "icones/liste.svg" %}</span>Les prestations
 

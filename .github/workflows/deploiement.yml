@@ -1,8 +1,15 @@
 name: Vérifications et déploiement
 
-# À chaque envoi sur master : vérifications (HTML, accessibilité, composants),
-# puis publication sur GitHub Pages si tout passe. Sur une pull request :
-# vérifications seulement.
+# À chaque envoi sur master : vérifications (HTML, accessibilité, composants,
+# formulaire PHP), puis publication sur l'hébergement LWS par FTP sécurisé
+# (FTPS) ou SFTP si tout passe. Sur une pull request : vérifications seulement.
+#
+# Réglages à créer dans Settings › Secrets and variables › Actions :
+#   Secrets  : FTP_HOTE, FTP_UTILISATEUR, FTP_MOT_DE_PASSE,
+#              CONTACT_DESTINATAIRE, CONTACT_EXPEDITEUR, CONTACT_SECRET
+#   Variables (facultatives) : SITE_URL (https://votre-domaine.fr),
+#              FTP_PROTOCOLE (ftp par défaut, ou sftp), FTP_DOSSIER (/htdocs par défaut)
+# Tant que FTP_HOTE n'est pas renseigné, le déploiement est simplement ignoré.
 on:
   push:
     branches: [master]
@@ -11,11 +18,9 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: deploiement
   cancel-in-progress: false
 
 jobs:
@@ -23,6 +28,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          extensions: mbstring
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -31,35 +40,68 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run check
 
-  construire:
+  deployer:
     if: github.event_name != 'pull_request'
     needs: verifier
     runs-on: ubuntu-latest
+    environment:
+      name: lws
+    env:
+      FTP_HOTE: ${{ secrets.FTP_HOTE }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - if: env.FTP_HOTE == ''
+        run: |
+          echo "::notice::Déploiement ignoré : le secret FTP_HOTE n'est pas encore renseigné."
+      - if: env.FTP_HOTE != ''
+        uses: actions/checkout@v4
+      - if: env.FTP_HOTE != ''
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - id: pages
-        uses: actions/configure-pages@v5
-      # base_path vaut « /site-consultant-rgaa » sans domaine personnalisé, et
-      # devient vide dès qu'un domaine est configuré : rien à modifier ici.
-      - run: npm run build
+      - if: env.FTP_HOTE != ''
+        run: npm ci
+      - if: env.FTP_HOTE != ''
+        run: npm run build
         env:
-          PATH_PREFIX: ${{ steps.pages.outputs.base_path }}/
-          SITE_URL: ${{ steps.pages.outputs.base_url }}
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
+          SITE_URL: ${{ vars.SITE_URL }}
 
-  deployer:
-    needs: construire
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
-    steps:
-      - id: deploiement
-        uses: actions/deploy-pages@v4
+      # Configuration du formulaire, écrite à partir des secrets : l'adresse
+      # de réception n'apparaît jamais dans le dépôt.
+      - name: Configuration du formulaire de contact
+        if: env.FTP_HOTE != ''
+        env:
+          CONTACT_DESTINATAIRE: ${{ secrets.CONTACT_DESTINATAIRE }}
+          CONTACT_EXPEDITEUR: ${{ secrets.CONTACT_EXPEDITEUR }}
+          CONTACT_SECRET: ${{ secrets.CONTACT_SECRET }}
+        run: |
+          for v in CONTACT_DESTINATAIRE CONTACT_EXPEDITEUR CONTACT_SECRET; do
+            [ -n "${!v}" ] || { echo "::error::Secret $v manquant"; exit 1; }
+          done
+          php -r '
+            $config = ["mode" => "courriel", "destinataire" => getenv("CONTACT_DESTINATAIRE"),
+                       "expediteur" => getenv("CONTACT_EXPEDITEUR"), "secret" => getenv("CONTACT_SECRET")];
+            file_put_contents("_site/prive/config.php", "<?php\nreturn " . var_export($config, true) . ";\n");
+          '
+          rm -f _site/prive/config.exemple.php
+
+      - name: Envoi des fichiers sur LWS
+        if: env.FTP_HOTE != ''
+        env:
+          FTP_UTILISATEUR: ${{ secrets.FTP_UTILISATEUR }}
+          FTP_MOT_DE_PASSE: ${{ secrets.FTP_MOT_DE_PASSE }}
+          FTP_PROTOCOLE: ${{ vars.FTP_PROTOCOLE || 'ftp' }}
+          FTP_DOSSIER: ${{ vars.FTP_DOSSIER || '/htdocs' }}
+        run: |
+          sudo apt-get install -y -qq lftp > /dev/null
+          # FTP : chiffrement TLS obligatoire (FTPS explicite).
+          # Les messages et compteurs du formulaire, sur le serveur, ne sont jamais touchés.
+          lftp -u "$FTP_UTILISATEUR","$FTP_MOT_DE_PASSE" "$FTP_PROTOCOLE://$FTP_HOTE" -e "
+            set ftp:ssl-force true;
+            set ftp:ssl-protect-data true;
+            set sftp:auto-confirm yes;
+            set net:max-retries 3;
+            mirror --reverse --verbose --parallel=4 \
+              --exclude-glob prive/messages/ --exclude-glob prive/limites/ \
+              _site/ $FTP_DOSSIER/;
+            quit"

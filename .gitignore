@@ -1,3 +1,6 @@
 node_modules/
 _site/
 .DS_Store
+src/prive/config.php
+src/prive/messages/
+src/prive/limites/

@@ -6,8 +6,6 @@ permalink: /exemples/declaration-accessibilite/
 parent: { url: "/exemples/", titre: "Exemples de livrables" }
 ---
 
-# Exemple de déclaration d'accessibilité
-
 <p class="mention-fictive"><strong>Exemple fictif.</strong> La société ACME, son site, ses coordonnées et les résultats présentés sont inventés pour l'illustration.</p>
 
 <ul class="telechargements">

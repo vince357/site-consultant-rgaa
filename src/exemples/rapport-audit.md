@@ -6,8 +6,6 @@ permalink: /exemples/rapport-audit/
 parent: { url: "/exemples/", titre: "Exemples de livrables" }
 ---
 
-# Exemple de rapport d'audit RGAA
-
 <p class="mention-fictive"><strong>Exemple fictif.</strong> La société ACME, son site et les résultats de cet audit sont inventés pour l'illustration. Les intitulés des critères sont ceux du RGAA 4.1.2.</p>
 
 <ul class="telechargements">
