@@ -16,7 +16,7 @@ return [
     // refusé ou classé en indésirable. La personne qui écrit est mise en Reply-To.
     'expediteur' => 'site@exemple.fr',
 
-    // Clé secrète qui signe le jeton anti-robots : longue chaîne aléatoire,
+    // Clé secrète qui sert à anonymiser les adresses IP (limite d'envois) : longue chaîne aléatoire,
     // par exemple : php -r 'echo bin2hex(random_bytes(32)), "\n";'
     'secret' => 'a-remplacer-par-une-longue-chaine-aleatoire',
 ];

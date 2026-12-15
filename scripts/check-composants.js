@@ -180,12 +180,11 @@ await test("Formulaire de contact : envoi HTML classique (POST) traité en PHP, 
   await page.locator("#message").fill("Bonjour, ceci est un test.");
   await page.locator("form [type='submit']").click();
   await page.waitForURL("**/contact/merci/**");
-  verifier(requete?.url().startsWith(base + "/contact/"), "un POST classique vers /contact/ est attendu");
+  verifier(requete?.url().startsWith(base + "/contact/envoi.php"), "un POST classique vers /contact/envoi.php est attendu");
   const donnees = new URLSearchParams(requete.postData());
   for (const [cle, valeur] of [["nom", "Camille Test"], ["email", "camille@example.org"], ["site_internet", ""]]) {
     verifier(donnees.get(cle) === valeur, `champ ${cle} : « ${donnees.get(cle)} » au lieu de « ${valeur} »`);
   }
-  verifier(/^\d{10}\.[a-f0-9]{64}$/.test(donnees.get("jeton") ?? ""), "jeton anti-robots attendu");
   await axe(page, "page de confirmation");
 });
 
@@ -224,26 +223,25 @@ await test("Formulaire de contact : validation par le serveur (PHP), erreurs acc
 await test("Formulaire de contact : avec JavaScript, le focus va au récapitulatif renvoyé par le serveur", grand, async (page) => {
   await page.goto(base + "/contact/");
   await Promise.all([
-    page.waitForURL("**/contact/#formulaire"),
+    page.waitForURL("**/contact/envoi.php#formulaire"),
     page.locator("form").evaluate((f) => HTMLFormElement.prototype.submit.call(f)).catch(() => {}),
   ]);
   await page.waitForFunction(() => document.activeElement?.id === "titre-erreurs", null, { timeout: 3000 }).catch(() => {});
   verifier(await page.evaluate(() => document.activeElement?.id === "titre-erreurs"), "le focus doit être sur le titre du récapitulatif");
 });
 
-await test("Formulaire de contact : robots ignorés (champ piège), dossier privé inaccessible", grand, async (page) => {
-  const html = await (await fetch(base + "/contact/")).text();
-  const jeton = /name="jeton" value="([^"]+)"/.exec(html)[1];
-  const reponse = await fetch(base + "/contact/", {
+await test("Formulaire de contact : robots ignorés (champ piège), dossier privé inaccessible, page de contact statique", grand, async (page) => {
+  const reponse = await fetch(base + "/contact/envoi.php", {
     method: "POST",
     redirect: "manual",
-    body: new URLSearchParams({ jeton, nom: "Robot", email: "robot@example.org", message: "Achetez", site_internet: "https://spam.example" }),
+    body: new URLSearchParams({ nom: "Robot", email: "robot@example.org", message: "Achetez", site_internet: "https://spam.example" }),
   });
-  verifier(reponse.status === 303 && reponse.headers.get("location") === "/contact/merci/", "le robot doit être redirigé comme si l'envoi avait réussi");
+  verifier(reponse.status === 303 && reponse.headers.get("location") === "merci/", "le robot doit être redirigé comme si l'envoi avait réussi");
   const prive = await fetch(base + "/prive/contact.php");
   verifier(prive.status === 403, `prive/ doit être inaccessible (statut ${prive.status})`);
-  const sansJeton = await (await fetch(base + "/contact/", { method: "POST", body: new URLSearchParams({ nom: "A", email: "a@example.org", message: "B" }) })).text();
-  verifier(sansJeton.includes("n'a pas été envoyé") || sansJeton.includes("n&apos;a pas été envoyé"), "un envoi sans jeton valide doit être refusé avec un message");
+  const get = await fetch(base + "/contact/envoi.php", { redirect: "manual" });
+  verifier(get.status === 303 && get.headers.get("location") === "./", "un accès direct à envoi.php doit renvoyer vers le formulaire");
+  verifier((await fetch(base + "/contact/")).headers.get("content-type")?.startsWith("text/html"), "la page de contact doit être du HTML statique");
 });
 
 await test("Paramètres d'affichage depuis les liens d'évitement (clavier)", grand, async (page) => {

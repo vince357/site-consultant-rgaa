@@ -1,56 +1,55 @@
 ---
 title: Contact
 description: Contacter le consultant pour un audit RGAA ou un accompagnement en accessibilité numérique.
-permalink: /contact/index.php
+permalink: /contact/
 chapo: "Un projet d'audit, une question sur vos obligations ou un besoin d'accompagnement ? Écrivez-moi, je vous réponds sous <span class=\"a-completer\">[À compléter : délai de réponse]</span>."
-prologuePhp: "<?php require __DIR__ . '/../prive/contact.php'; $formulaire = new FormulaireContact(); $formulaire->traiter(); ?>"
 ---
-{#- Page générée en PHP : le formulaire est validé et envoyé par le serveur
-    (prive/contact.php). Sans erreur, le serveur redirige vers /contact/merci/ ;
-    sinon, la page est réaffichée avec les valeurs saisies et les erreurs.
-    Avec JavaScript, la même validation a lieu avant l'envoi (formulaire-contact.js). -#}
+{#- Page statique. Seul l'envoi est traité en PHP (contact/envoi.php) : sans
+    erreur, le serveur envoie le message et redirige vers /contact/merci/ ;
+    sinon, il renvoie cette même page complétée des valeurs saisies et des
+    erreurs. Avec JavaScript, la même validation a lieu avant l'envoi. -#}
 <div class="contact-grille">
 <section class="contact-formulaire" aria-labelledby="titre-formulaire">
 <h2 id="titre-formulaire"><span class="icone-titre">{% include "icones/courriel.svg" %}</span>Formulaire de contact</h2>
 
 {#- L'ancre #formulaire ramène directement au formulaire quand le serveur le réaffiche avec des erreurs. -#}
-<form id="formulaire" class="formulaire" action="/contact/#formulaire" method="post" data-formulaire-contact>
-  <input type="hidden" name="jeton" value="<?= $formulaire->jeton() ?>">
-  <div class="recapitulatif-erreurs" role="group" aria-labelledby="titre-erreurs" data-recapitulatif-erreurs<?= $formulaire->masque() ?>>
-    <?= $formulaire->recapitulatif() ?>
+<form id="formulaire" class="formulaire" action="/contact/envoi.php#formulaire" method="post" data-formulaire-contact>
+  <div class="recapitulatif-erreurs" role="group" aria-labelledby="titre-erreurs" data-recapitulatif-erreurs hidden>
+    <h2 id="titre-erreurs" tabindex="-1">Le formulaire contient des erreurs</h2>
+    <ul></ul>
   </div>
   <p class="formulaire__aide">Les champs marqués d'un astérisque (<span aria-hidden="true">*</span>) sont obligatoires. Tous les autres champs sont facultatifs.</p>
   <div class="champ">
     <label for="nom" data-libelle="Nom">Nom <span class="obligatoire" aria-hidden="true">*</span></label>
     <p id="nom-aide" class="champ__aide">Format attendu : prénom et nom. Exemple : Marie Dupont.</p>
-    <input type="text" id="nom" name="nom" autocomplete="name" required maxlength="200" aria-describedby="nom-aide nom-erreur" data-format="prénom et nom" data-exemple="Marie Dupont" value="<?= $formulaire->valeur('nom') ?>"<?= $formulaire->invalide('nom') ?>>
-    <p id="nom-erreur" class="champ__erreur"<?= $formulaire->masque('nom') ?>><?= $formulaire->erreur('nom') ?></p>
+    <input type="text" id="nom" name="nom" autocomplete="name" required maxlength="200" aria-describedby="nom-aide nom-erreur" data-format="prénom et nom" data-exemple="Marie Dupont">
+    <p id="nom-erreur" class="champ__erreur" hidden></p>
   </div>
   <div class="champ">
     <label for="courriel" data-libelle="Adresse électronique">Adresse électronique <span class="obligatoire" aria-hidden="true">*</span></label>
     <p id="courriel-aide" class="champ__aide">Format attendu : nom@domaine.fr. Exemple : marie.dupont@example.org.</p>
-    <input type="email" id="courriel" name="email" autocomplete="email" required maxlength="200" aria-describedby="courriel-aide courriel-erreur" data-format="nom@domaine.fr" data-exemple="marie.dupont@example.org" value="<?= $formulaire->valeur('email') ?>"<?= $formulaire->invalide('email') ?>>
-    <p id="courriel-erreur" class="champ__erreur"<?= $formulaire->masque('email') ?>><?= $formulaire->erreur('email') ?></p>
+    <input type="email" id="courriel" name="email" autocomplete="email" required maxlength="200" aria-describedby="courriel-aide courriel-erreur" data-format="nom@domaine.fr" data-exemple="marie.dupont@example.org">
+    <p id="courriel-erreur" class="champ__erreur" hidden></p>
   </div>
   <div class="champ">
     <label for="organisation">Organisation</label>
-    <input type="text" id="organisation" name="organisation" autocomplete="organization" maxlength="200" aria-describedby="organisation-erreur" value="<?= $formulaire->valeur('organisation') ?>"<?= $formulaire->invalide('organisation') ?>>
-    <p id="organisation-erreur" class="champ__erreur"<?= $formulaire->masque('organisation') ?>><?= $formulaire->erreur('organisation') ?></p>
+    <input type="text" id="organisation" name="organisation" autocomplete="organization" maxlength="200" aria-describedby="organisation-erreur">
+    <p id="organisation-erreur" class="champ__erreur" hidden></p>
   </div>
   <div class="champ">
     <label for="objet">Objet de la demande</label>
-    <select id="objet" name="objet" aria-describedby="objet-erreur"<?= $formulaire->invalide('objet') ?>>
-      <option value="Audit RGAA"<?= $formulaire->selectionne('objet', 'Audit RGAA') ?>>Audit RGAA</option>
-      <option value="Accompagnement"<?= $formulaire->selectionne('objet', 'Accompagnement') ?>>Accompagnement</option>
-      <option value="Autre demande"<?= $formulaire->selectionne('objet', 'Autre demande') ?>>Autre demande</option>
+    <select id="objet" name="objet" aria-describedby="objet-erreur">
+      <option value="Audit RGAA">Audit RGAA</option>
+      <option value="Accompagnement">Accompagnement</option>
+      <option value="Autre demande">Autre demande</option>
     </select>
-    <p id="objet-erreur" class="champ__erreur"<?= $formulaire->masque('objet') ?>><?= $formulaire->erreur('objet') ?></p>
+    <p id="objet-erreur" class="champ__erreur" hidden></p>
   </div>
   <div class="champ">
     <label for="message" data-libelle="Message">Message <span class="obligatoire" aria-hidden="true">*</span></label>
     <p id="message-aide" class="champ__aide">Format attendu : texte libre, 5 000 caractères au maximum. Exemple : Bonjour, je souhaite un devis pour l'audit RGAA de notre site.</p>
-    <textarea id="message" name="message" rows="8" required maxlength="5000" aria-describedby="message-aide message-erreur" data-format="texte libre, 5 000 caractères au maximum" data-exemple="Bonjour, je souhaite un devis pour l'audit RGAA de notre site"<?= $formulaire->invalide('message') ?>><?= $formulaire->valeur('message') ?></textarea>
-    <p id="message-erreur" class="champ__erreur"<?= $formulaire->masque('message') ?>><?= $formulaire->erreur('message') ?></p>
+    <textarea id="message" name="message" rows="8" required maxlength="5000" aria-describedby="message-aide message-erreur" data-format="texte libre, 5 000 caractères au maximum" data-exemple="Bonjour, je souhaite un devis pour l'audit RGAA de notre site"></textarea>
+    <p id="message-erreur" class="champ__erreur" hidden></p>
   </div>
   {#- Champ piège : invisible et hors de la tabulation ; un robot qui le remplit est ignoré. -#}
   <div class="champ-piege" aria-hidden="true">

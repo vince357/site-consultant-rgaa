@@ -1,7 +1,7 @@
 # Réglages Apache pour l'hébergement LWS.
 
-# Page d'accueil des dossiers : index.php (contact) puis index.html.
-DirectoryIndex index.php index.html
+# Site statique : seule l'adresse /contact/envoi.php exécute du PHP.
+DirectoryIndex index.html
 Options -Indexes
 
 # Page d'erreur personnalisée.

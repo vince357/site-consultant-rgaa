@@ -9,18 +9,9 @@ if (str_starts_with($chemin, '/prive/') || str_contains($chemin, '/.')) {
     http_response_code(403);
     exit('Accès interdit');
 }
-// Dossier : index.php, puis index.html.
-if (str_ends_with($chemin, '/')) {
-    foreach (['index.php', 'index.html'] as $index) {
-        if (is_file($racine . $chemin . $index)) {
-            if ($index === 'index.php') {
-                chdir($racine . $chemin);
-                require $racine . $chemin . $index;
-                return true;
-            }
-            return false; // Fichier statique servi par php -S.
-        }
-    }
+// Dossier : index.html.
+if (str_ends_with($chemin, '/') && is_file($racine . $chemin . 'index.html')) {
+    return false; // Fichier statique servi par php -S.
 }
 if (is_file($racine . $chemin)) {
     return false;

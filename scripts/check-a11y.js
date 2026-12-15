@@ -1,8 +1,8 @@
 // Tests automatisés d'accessibilité sur le site généré (_site).
 // - axe-core (règles WCAG 2.0 / 2.1 / 2.2 A et AA) en thème clair et sombre ;
 // - absence de défilement horizontal à 320 px de large (critère RGAA 10.11) ;
-// - validation HTML des pages produites par PHP (formulaire vide et avec erreurs),
-//   que « npm run lint:html » ne peut pas vérifier sur les fichiers .php.
+// - validation HTML de la page de contact renvoyée par PHP avec des erreurs
+//   (« npm run lint:html » ne vérifie que les fichiers statiques).
 // Ces tests ne remplacent pas un audit manuel : ils détectent seulement
 // une partie des non-conformités.
 import { readFile, readdir } from "node:fs/promises";
@@ -21,8 +21,8 @@ const { base, fermer } = await demarrerServeur(racine);
 async function pagesHtml(dossier) {
   const entrees = await readdir(dossier, { withFileTypes: true, recursive: true });
   return entrees
-    .filter((e) => e.isFile() && (e.name === "index.html" || e.name === "index.php") && !e.parentPath.includes(`${sep}prive`))
-    .map((e) => "/" + relative(racine, join(e.parentPath, e.name)).split(sep).join("/").replace(/index\.(html|php)$/, ""));
+    .filter((e) => e.isFile() && (e.name === "index.html") && !e.parentPath.includes(`${sep}prive`))
+    .map((e) => "/" + relative(racine, join(e.parentPath, e.name)).split(sep).join("/").replace(/index\.html$/, ""));
 }
 
 const pages = await pagesHtml(racine);
@@ -30,11 +30,8 @@ let erreurs = 0;
 
 // Validation HTML des pages PHP, telles que le serveur les envoie.
 const validateur = new HtmlValidate();
-const contact = await (await fetch(base + "/contact/")).text();
-const jeton = /name="jeton" value="([^"]+)"/.exec(contact)?.[1] ?? "";
 const pagesPhp = {
-  "/contact/ (vide)": contact,
-  "/contact/ (avec erreurs)": await (await fetch(base + "/contact/", { method: "POST", body: new URLSearchParams({ jeton, nom: "", email: "x", message: "" }) })).text(),
+  "/contact/envoi.php (avec erreurs)": await (await fetch(base + "/contact/envoi.php", { method: "POST", body: new URLSearchParams({ nom: "", email: "x", organisation: "Ville & co", objet: "Accompagnement", message: "" }) })).text(),
 };
 for (const [nom, html] of Object.entries(pagesPhp)) {
   if (html.includes("<?")) {

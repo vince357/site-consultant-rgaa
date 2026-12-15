@@ -1,12 +1,10 @@
-{#- Pages PHP (formulaire de contact) : le traitement a lieu avant tout affichage. -#}
-{%- set urlPage = page.url | replace("index.php", "") -%}
-{%- if prologuePhp %}{{ prologuePhp | safe }}{% endif -%}
+{%- set urlPage = page.url -%}
 <!DOCTYPE html>
 <html lang="{{ site.langue }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% if prologuePhp %}<?= $formulaire->prefixeTitre() ?>{% endif %}{% if page.url == "/" %}{{ site.nom }} – {{ site.accroche }}{% else %}{{ title }} – {{ site.nom }}{% endif %}</title>
+  <title>{% if page.url == "/" %}{{ site.nom }} – {{ site.accroche }}{% else %}{{ title }} – {{ site.nom }}{% endif %}</title>
   <meta name="description" content="{{ description }}">
   {#- Politique de sécurité du contenu, doublée par un en-tête HTTP dans .htaccess (LWS/Apache). -#}
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'self'">

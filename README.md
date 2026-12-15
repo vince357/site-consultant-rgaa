@@ -2,7 +2,7 @@
 
 Site professionnel de Vincent de La Fonchais, consultant et auditeur en accessibilité numérique (RGAA).
 
-Site statique généré avec [Eleventy](https://www.11ty.dev/) : HTML, CSS et un peu de JavaScript en amélioration progressive, sans cookie ni outil de mesure d'audience. Seul le formulaire de contact s'exécute sur le serveur, en PHP, pour garder la maîtrise des messages sans service tiers. Le site est hébergé en France chez [LWS](https://www.lws.fr/hebergement_web.php) (hébergement mutualisé Apache + PHP).
+Site statique généré avec [Eleventy](https://www.11ty.dev/) : HTML, CSS et un peu de JavaScript en amélioration progressive, sans cookie ni outil de mesure d'audience. Toutes les pages sont du HTML statique ; seul l'envoi du formulaire de contact est traité sur le serveur, en PHP (`contact/envoi.php`), pour garder la maîtrise des messages sans service tiers. Le site est hébergé en France chez [LWS](https://www.lws.fr/hebergement_web.php) (hébergement mutualisé Apache + PHP).
 
 ## Pages
 
@@ -12,7 +12,7 @@ Site statique généré avec [Eleventy](https://www.11ty.dev/) : HTML, CSS et un
 | Offre (onglets + FAQ en accordéon) | `src/offre.md` |
 | Méthode d'audit | `src/methode.md` |
 | Exemples de livrables (société fictive ACME) | `src/exemples/` |
-| Contact (formulaire traité en PHP) | `src/contact.njk` → `contact/index.php`, `src/contact/merci.md` |
+| Contact (page statique, envoi traité en PHP) | `src/contact.njk`, `src/contact/envoi.php`, `src/contact/merci.md` |
 | Mentions légales | `src/mentions-legales.md` |
 | Déclaration d'accessibilité | `src/accessibilite.md` |
 | Plan du site | `src/plan-du-site.md` |
@@ -37,15 +37,15 @@ Thème : sans choix explicite, le site suit le réglage du système (`prefers-co
 
 ## Formulaire de contact (PHP)
 
-Le formulaire fonctionne « à l'ancienne » : envoi HTML classique en `POST` vers `/contact/`, donc aussi sans JavaScript. La page `contact/index.php` (générée par Eleventy à partir de `src/contact.njk`) inclut `prive/contact.php` avant tout affichage :
+Le formulaire fonctionne « à l'ancienne » : la page `/contact/` est du HTML statique, et l'envoi part en `POST` classique vers `/contact/envoi.php`, donc aussi sans JavaScript. Ce seul fichier PHP public s'appuie sur `prive/contact.php` :
 
-- **validation côté serveur**, identique à celle du navigateur : chaque erreur indique le problème, le format attendu et un exemple (critère RGAA 11.11), est reliée à son champ (`aria-describedby`, `aria-invalid`) et reprise dans un récapitulatif avec liens ; le titre de la page signale les erreurs ; les valeurs saisies sont conservées ;
+- **validation côté serveur**, identique à celle du navigateur : en cas d'erreur, le serveur renvoie la page statique de contact complétée des valeurs saisies, de chaque erreur (le problème, le format attendu et un exemple, critère RGAA 11.11) reliée à son champ (`aria-describedby`, `aria-invalid`), d'un récapitulatif avec liens et d'un titre de page qui signale l'erreur ;
 - **envoi** par la fonction `mail()` de PHP, puis redirection vers `/contact/merci/` (Post/Redirect/Get) ;
-- **anti-spam** sans cookie ni service tiers : champ piège invisible, jeton signé qui refuse les envois en moins de 3 secondes ou après 2 heures, 5 envois au plus par heure et par connexion, 3 liens au plus par message.
+- **anti-spam** sans cookie ni service tiers : champ piège invisible, 5 envois au plus par heure et par connexion, 3 liens au plus par message.
 
 Configuration : `src/prive/config.exemple.php` décrit les réglages. Le vrai fichier `prive/config.php` n'est **jamais versionné** (le dépôt est public) : en production, il est écrit par le workflow à partir des secrets GitHub ; en local, on peut le créer en copiant le modèle. Sans `config.php`, les messages sont enregistrés dans `prive/messages/` au lieu d'être envoyés. Le dossier `prive/` est fermé au Web par son `.htaccess`.
 
-Les blocs PHP du gabarit (`<?= … ?>`) sont protégés des retouches typographiques automatiques (espaces insécables, liens vers les critères).
+Les liens internes sont écrits en relatif à la génération (`../offre/` plutôt que `/offre/`) : le site fonctionne à la racine d'un domaine comme dans un sous-dossier (par exemple `http://localhost/~vince/site-consultant-rgaa/_site/` avec l'Apache du Mac).
 
 ## Adresse électronique protégée
 
@@ -100,7 +100,7 @@ npm run check      # build + validation HTML + tests d'accessibilité + tests de
 - **html-validate** avec les règles recommandées et d'accessibilité ;
 - **axe-core** sur chaque page, en thème clair et sombre (règles WCAG A et AA), et absence de défilement horizontal à 320 px ;
 - **tests des composants** au clavier : rôles et états ARIA, flèches/Début/Fin des onglets, Échap et retour du focus de la modale et du menu, erreurs du formulaire, envoi en POST classique, fonctionnement sans JavaScript, puis axe-core sur chaque état ouvert ;
-- **formulaire PHP** : validation par le serveur (erreurs, valeurs conservées et échappées, html-validate sur la page renvoyée), robots ignorés, dossier `prive/` inaccessible.
+- **envoi du formulaire en PHP** : validation par le serveur (erreurs, valeurs conservées et échappées, html-validate sur la page renvoyée), robots ignorés, dossier `prive/` inaccessible, page de contact statique.
 
 Les tests servent le site avec le serveur intégré de PHP (`scripts/serveur.js`, `scripts/routeur-php.php`, qui reproduit les règles du `.htaccess`).
 
@@ -128,7 +128,7 @@ Chaque envoi sur `master` lance `.github/workflows/deploiement.yml` : vérificat
 | Secret | `FTP_UTILISATEUR`, `FTP_MOT_DE_PASSE` | identifiants FTP LWS |
 | Secret | `CONTACT_DESTINATAIRE` | adresse qui reçoit les messages |
 | Secret | `CONTACT_EXPEDITEUR` | adresse d'envoi, sur le domaine hébergé chez LWS (par exemple `site@votre-domaine.fr`) |
-| Secret | `CONTACT_SECRET` | longue chaîne aléatoire : `php -r 'echo bin2hex(random_bytes(32)), "\n";'` |
+| Secret | `CONTACT_SECRET` | longue chaîne aléatoire, qui anonymise les adresses IP : `php -r 'echo bin2hex(random_bytes(32)), "\n";'` |
 | Variable | `SITE_URL` | adresse publique, par exemple `https://votre-domaine.fr` |
 | Variable (facultative) | `FTP_PROTOCOLE` | `ftp` (FTPS, par défaut) ou `sftp` si l'offre LWS le permet |
 | Variable (facultative) | `FTP_DOSSIER` | dossier du site sur le serveur, `/htdocs` par défaut |

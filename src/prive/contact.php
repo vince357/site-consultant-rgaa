@@ -1,22 +1,21 @@
 <?php
 // Traitement du formulaire de contact, côté serveur.
 //
-// La page /contact/ (contact/index.php, générée par Eleventy) inclut ce fichier
-// avant tout affichage :
-//   - en GET : formulaire vide ;
-//   - en POST : validation ; si tout est correct, envoi du message puis
-//     redirection vers /contact/merci/ (motif Post/Redirect/Get) ; sinon, la
-//     page est réaffichée avec les valeurs saisies, chaque erreur reliée à son
-//     champ et un récapitulatif avec des liens vers les champs.
+// La page /contact/ est du HTML statique (générée par Eleventy). Seul l'envoi
+// est traité en PHP, par contact/envoi.php, qui appelle ce fichier :
+//   - si tout est correct : envoi du message puis redirection vers
+//     /contact/merci/ (motif Post/Redirect/Get) ;
+//   - sinon : la page statique contact/index.html est renvoyée, complétée des
+//     valeurs saisies, de chaque erreur reliée à son champ (aria-invalid,
+//     aria-describedby) et d'un récapitulatif avec des liens vers les champs.
 //
 // Messages d'erreur (critère RGAA 11.11) : l'erreur, puis le format attendu
 // et un exemple, mot pour mot comme dans la validation JavaScript
 // (assets/js/formulaire-contact.js).
 //
 // Anti-spam, sans cookie ni service tiers :
-//   - champ piège invisible (« site_internet ») ;
-//   - jeton signé (HMAC) portant l'heure d'affichage : un envoi en moins de
-//     3 secondes est ignoré, un jeton de plus de 2 heures est refusé ;
+//   - champ piège invisible (« site_internet ») : un robot qui le remplit est
+//     redirigé comme si l'envoi avait réussi, sans que rien soit envoyé ;
 //   - au plus 5 envois par heure et par adresse IP (stockée sous forme d'empreinte) ;
 //   - au plus 3 liens dans le message.
 
@@ -25,8 +24,6 @@ declare(strict_types=1);
 final class FormulaireContact
 {
     public const OBJETS = ['Audit RGAA', 'Accompagnement', 'Autre demande'];
-    private const DELAI_MIN = 3;          // secondes
-    private const DELAI_MAX = 7200;       // secondes
     private const ENVOIS_PAR_HEURE = 5;
     private const LIENS_MAX = 3;
 
@@ -73,86 +70,110 @@ final class FormulaireContact
         }
     }
 
-    /** Point d'entrée : à appeler avant tout affichage. */
-    public function traiter(): void
+    /** Point d'entrée : traite l'envoi, puis redirige ou renvoie la page avec les erreurs. */
+    public function traiter(string $page): void
     {
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') !== 'POST') {
-            return;
+            $this->rediriger('./');
         }
         foreach (array_keys($this->valeurs) as $nom) {
             $valeur = $_POST[$nom] ?? '';
             $this->valeurs[$nom] = is_string($valeur) ? $this->nettoyer($valeur, $nom === 'message') : '';
         }
-
-        // Robot probable (champ piège rempli, envoi trop rapide) : on fait
-        // comme si tout s'était bien passé, sans rien envoyer.
-        $piege = $_POST['site_internet'] ?? '';
-        $age = $this->ageJeton(is_string($_POST['jeton'] ?? null) ? $_POST['jeton'] : '');
-        if ($piege !== '' || ($age !== null && $age < $this->delaiMin())) {
-            $this->rediriger();
+        // Robot probable (champ piège rempli) : on fait comme si tout s'était
+        // bien passé, sans rien envoyer.
+        if (($_POST['site_internet'] ?? '') !== '') {
+            $this->rediriger('merci/');
         }
 
         $this->valider();
-        if ($age === null || $age > self::DELAI_MAX) {
-            $this->erreurGenerale = "La page est restée ouverte trop longtemps ou n'a pas pu être vérifiée. Vos informations ont été conservées : relisez-les puis renvoyez le formulaire.";
-            return;
+        if (!$this->erreurs) {
+            if (!$this->limiteRespectee()) {
+                $this->erreurGenerale = "Trop de messages ont été envoyés depuis votre connexion au cours de la dernière heure. Réessayez plus tard ou écrivez directement par courriel.";
+            } elseif (!$this->envoyer()) {
+                $this->erreurGenerale = "Le message n'a pas pu être envoyé à cause d'un problème technique. Vos informations ont été conservées : réessayez dans quelques minutes.";
+            } else {
+                $this->rediriger('merci/');
+            }
         }
-        if ($this->erreurs) {
-            return;
+
+        $html = @file_get_contents($page);
+        if ($html === false) {
+            http_response_code(500);
+            exit('Page de contact introuvable.');
         }
-        if (!$this->limiteRespectee()) {
-            $this->erreurGenerale = "Trop de messages ont été envoyés depuis votre connexion au cours de la dernière heure. Réessayez plus tard ou écrivez directement par courriel.";
-            return;
+        header('Content-Type: text/html; charset=UTF-8');
+        echo $this->completerPage($html);
+        exit;
+    }
+
+    // --- Page renvoyée en cas d'erreur ----------------------------------------
+
+    /** Complète la page statique : titre, récapitulatif, valeurs, erreurs. */
+    private function completerPage(string $html): string
+    {
+        // Le titre de la page signale l'erreur (critère RGAA 8.6).
+        $nombre = count($this->erreurs);
+        $prefixe = $nombre > 1 ? "$nombre erreurs – " : 'Erreur – ';
+        $html = preg_replace('~<title>~', '<title>' . $this->echapper($prefixe), $html, 1);
+
+        // Récapitulatif : visible, avec titre et liste des erreurs.
+        $html = preg_replace_callback(
+            '~(<div[^>]*data-recapitulatif-erreurs[^>]*?)\s+hidden(\s*>).*?</div>~s',
+            fn (array $m) => $m[1] . $m[2] . $this->recapitulatif() . '</div>',
+            $html,
+            1
+        );
+
+        foreach (self::CHAMPS as $nom => $champ) {
+            $id = $champ['id'];
+            $valeur = $this->echapper($this->valeurs[$nom]);
+            $invalide = isset($this->erreurs[$nom]) ? ' aria-invalid="true"' : '';
+            // Champ (input) : valeur et état invalide.
+            $html = preg_replace_callback(
+                '~<input([^>]*\sid="' . $id . '"[^>]*)>~',
+                fn (array $m) => '<input' . $m[1] . ' value="' . $valeur . '"' . $invalide . '>',
+                $html,
+                1
+            );
+            // Zone de texte : contenu et état invalide.
+            $html = preg_replace_callback(
+                '~<textarea([^>]*\sid="' . $id . '"[^>]*)></textarea>~',
+                fn (array $m) => '<textarea' . $m[1] . $invalide . '>' . $valeur . '</textarea>',
+                $html,
+                1
+            );
+            // Liste déroulante : option choisie et état invalide.
+            $html = preg_replace_callback(
+                '~<select([^>]*\sid="' . $id . '"[^>]*)>(.*?)</select>~s',
+                function (array $m) use ($nom, $invalide) {
+                    $options = preg_replace_callback(
+                        '~<option value="([^"]*)"~',
+                        fn (array $o) => $o[0] . (html_entity_decode($o[1], ENT_QUOTES | ENT_HTML5, 'UTF-8') === $this->valeurs[$nom] ? ' selected' : ''),
+                        $m[2]
+                    );
+                    return '<select' . $m[1] . $invalide . '>' . $options . '</select>';
+                },
+                $html,
+                1
+            );
+            // Message d'erreur du champ.
+            if (isset($this->erreurs[$nom])) {
+                $message = $this->echapper($this->erreurs[$nom]);
+                $html = preg_replace_callback(
+                    '~<p id="' . $id . '-erreur"([^>]*?)\s+hidden>\s*</p>~',
+                    fn (array $m) => '<p id="' . $id . '-erreur"' . $m[1] . '>' . $message . '</p>',
+                    $html,
+                    1
+                );
+            }
         }
-        if (!$this->envoyer()) {
-            $this->erreurGenerale = "Le message n'a pas pu être envoyé à cause d'un problème technique. Vos informations ont été conservées : réessayez dans quelques minutes.";
-            return;
-        }
-        $this->rediriger();
-    }
-
-    // --- Affichage (appelé depuis le gabarit) ------------------------------
-
-    public function aDesErreurs(): bool
-    {
-        return $this->erreurs !== [] || $this->erreurGenerale !== null;
-    }
-
-    public function valeur(string $nom): string
-    {
-        return $this->echapper($this->valeurs[$nom] ?? '');
-    }
-
-    public function selectionne(string $nom, string $option): string
-    {
-        return ($this->valeurs[$nom] ?? '') === $option ? ' selected' : '';
-    }
-
-    /** Attribut aria-invalid pour un champ en erreur. */
-    public function invalide(string $nom): string
-    {
-        return isset($this->erreurs[$nom]) ? ' aria-invalid="true"' : '';
-    }
-
-    public function erreur(string $nom): string
-    {
-        return $this->echapper($this->erreurs[$nom] ?? '');
-    }
-
-    /** Attribut hidden tant qu'il n'y a pas d'erreur à afficher. */
-    public function masque(?string $nom = null): string
-    {
-        $visible = $nom === null ? $this->aDesErreurs() : isset($this->erreurs[$nom]);
-        return $visible ? '' : ' hidden';
+        return $html;
     }
 
     /** Contenu du récapitulatif des erreurs : titre puis liste de liens vers les champs. */
-    public function recapitulatif(): string
+    private function recapitulatif(): string
     {
-        if (!$this->aDesErreurs()) {
-            // Gabarit vide, rempli par la validation JavaScript.
-            return '<h2 id="titre-erreurs" tabindex="-1">Le formulaire contient des erreurs</h2><ul></ul>';
-        }
         $nombre = count($this->erreurs);
         if ($this->erreurGenerale !== null && $nombre === 0) {
             return '<h2 id="titre-erreurs" tabindex="-1">Le message n\'a pas été envoyé</h2><ul><li>' . $this->echapper($this->erreurGenerale) . '</li></ul>';
@@ -166,23 +187,6 @@ final class FormulaireContact
             $html .= '<li><a href="#' . self::CHAMPS[$nom]['id'] . '">' . $this->echapper($message) . '</a></li>';
         }
         return $html . '</ul>';
-    }
-
-    /** Préfixe du titre de la page (critère RGAA 8.6 : titre pertinent). */
-    public function prefixeTitre(): string
-    {
-        if (!$this->aDesErreurs()) {
-            return '';
-        }
-        $nombre = count($this->erreurs);
-        return $nombre > 1 ? "$nombre erreurs – " : 'Erreur – ';
-    }
-
-    /** Jeton anti-robots : heure d'affichage signée. */
-    public function jeton(): string
-    {
-        $heure = (string) time();
-        return $heure . '.' . hash_hmac('sha256', $heure, (string) $this->config['secret']);
     }
 
     // --- Validation ---------------------------------------------------------
@@ -217,21 +221,6 @@ final class FormulaireContact
         $valeur = str_replace("\r\n", "\n", $valeur);
         $motif = $multiligne ? '/[\x00-\x09\x0B-\x1F\x7F]/u' : '/[\x00-\x1F\x7F]/u';
         return trim((string) preg_replace($motif, '', $valeur));
-    }
-
-    private function ageJeton(string $jeton): ?int
-    {
-        if (!preg_match('/^(\d{10})\.([a-f0-9]{64})$/', $jeton, $m)) {
-            return null;
-        }
-        $attendu = hash_hmac('sha256', $m[1], (string) $this->config['secret']);
-        return hash_equals($attendu, $m[2]) ? time() - (int) $m[1] : null;
-    }
-
-    private function delaiMin(): int
-    {
-        $test = getenv('CONTACT_DELAI_MIN');
-        return $test !== false ? (int) $test : self::DELAI_MIN;
     }
 
     private function limiteRespectee(): bool
@@ -300,9 +289,10 @@ final class FormulaireContact
         return file_put_contents($dossier . '/' . date('Y-m-d') . '.txt', $texte, FILE_APPEND | LOCK_EX) !== false;
     }
 
-    private function rediriger(): never
+    /** Redirection relative à /contact/ : fonctionne aussi dans un sous-dossier. */
+    private function rediriger(string $adresse): never
     {
-        header('Location: /contact/merci/', true, 303);
+        header('Location: ' . $adresse, true, 303);
         exit;
     }
 
